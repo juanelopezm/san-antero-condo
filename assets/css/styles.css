@@ -1417,14 +1417,17 @@ section[id] {
         background-size: auto 100vw;
     }
 
-    /* Sand haze that melts the photo's bottom edge (at 100vw) into the sea */
-    .swiper-container .swiper-slide.hero-jacuzzi::before {
+    /* Sand haze that melts the photo's bottom edge (at 100vw) into the sea.
+       On the content box: the slide's own ::before/::after are the palms. */
+    .hero-section .hero-jacuzzi .hero-content::before {
         content: '';
         position: absolute;
-        top: 80vw;
-        left: 0;
-        width: 100%;
+        z-index: -1;
+        top: 73vw; /* 80vw from the slide top, less its 7vw padding */
+        left: 50%;
+        width: 100vw;
         height: 50vw;
+        margin-left: -50vw;
         background: linear-gradient(rgba(226, 208, 168, 0), rgb(226, 208, 168) 36%, rgb(226, 208, 168) 44%, rgba(226, 208, 168, 0));
         pointer-events: none;
     }
