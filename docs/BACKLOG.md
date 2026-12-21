@@ -28,11 +28,8 @@ priority band unless dependencies force otherwise.
 Agents: when you hit one of these, don't guess — leave the item flagged and note it
 in your completion summary.
 
-- [ ] Canonical WhatsApp number: **applied default** — the hero "Reserva Ahora"/
-      "Book Now" button now points to `+573015382699` (matching the other 18 of 20
-      links) and `+573014109986` was removed from the funnel entirely. If
-      `+573014109986` was actually a second manager's line rather than a typo,
-      tell us and we'll revert + route it deliberately. (PRD-004)
+- [x] WhatsApp numbers: the owner confirmed `+573014109986` is also official. It is
+      listed in the anti-scam notice; every CTA still uses `+573015382699`. (PRD-004)
 - [ ] Real pricing per unit/season for `pricing.json` (PRD-004)
 - [ ] Analytics: **applied default** — instrumentation built for GA4 (per this
       PRD's own recommendation), fully inert until a real Measurement ID

@@ -18,12 +18,10 @@ const ENFORCE = {
   sharedAssetsOnly: true,  // PRD-001: en/ must use shared assets/css + assets/js (Done)
   mediaBudget: false,      // PRD-002: referenced media within size budget
   seoFiles: true,          // PRD-003: sitemap/robots/404/favicon/manifest exist (Done)
-  singlePhone: true,       // PRD-004: one canonical WhatsApp number (Done)
 };
 
-// PRD-004: +573014109986 was a duplicate hero-button number; consolidated onto
-// the canonical +573015382699 (18 of 20 links already used it).
-const ALLOWED_PHONES = new Set(['573015382699']);
+// Official numbers, both confirmed by the owner. +573015382699 is the primary for every CTA.
+const ALLOWED_PHONES = new Set(['573015382699', '573014109986']);
 
 const PAGES = ['index.html', 'en/index.html'];
 const errors = [];
@@ -171,9 +169,6 @@ for (const [file, text] of sources) {
       errors.push(`${file}: unknown WhatsApp number +${m[1]} (allowed: ${[...ALLOWED_PHONES].join(', ')})`);
     }
   }
-}
-if (phones.size > 1) {
-  flag(ENFORCE.singlePhone, `[PRD-004] ${phones.size} different WhatsApp numbers in the funnel: ${[...phones].map((p) => '+' + p).join(', ')}`);
 }
 if (phones.size === 0) errors.push('No WhatsApp links found — the booking funnel is gone');
 
