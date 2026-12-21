@@ -1,1 +1,364 @@
-// This file is intentionally left blank.
+// Shared site enhancements: hero carousel, availability form handler, WhatsApp deep links,
+// analytics event tracking (structured data / JSON-LD lives statically in each
+// page's <head> — see PRD-003)
+
+(function() {
+    // Captured synchronously so it's still valid inside async callbacks below (PRD-004).
+    var THIS_SCRIPT_URL = document.currentScript && document.currentScript.src;
+
+    // Canonical booking number (PRD-004): the site previously split traffic across
+    // two numbers; +573015382699 was already used by 18 of 20 wa.me links.
+    var BOOKING_PHONE = '+573015382699';
+
+    // Studios sleep 5 or 6 depending on the unit; allow 6 for all until the owner says which is which.
+    var UNIT_CAPACITY = { '101': 6, '102': 6, '103': 6, '104': 6, '201': 10, '202': 10 };
+    var MAX_GUESTS_ANY_UNIT = 10;
+
+    var pricingByUnit = null; // populated by loadPricing() if assets/data/pricing.json has usable numbers
+
+    // PRD-007: inert until the owner creates a GA4 property and this is filled in
+    // (format "G-XXXXXXXXXX") — with it empty, nothing loads and no events fire
+    // anywhere, so this is always safe to leave as-is. See docs/prds/PRD-007.
+    var GA_MEASUREMENT_ID = '';
+
+    function initAnalytics() {
+        if (!GA_MEASUREMENT_ID) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_MEASUREMENT_ID);
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+        document.head.appendChild(s);
+    }
+
+    // Works whether or not GA4 is configured yet — pushes to dataLayer if gtag.js
+    // is loaded, otherwise just logs, so instrumentation can land now and start
+    // producing real data the moment GA_MEASUREMENT_ID is filled in.
+    function trackEvent(name, params) {
+        if (window.dataLayer) {
+            window.dataLayer.push(Object.assign({ event: name }, params || {}));
+        } else {
+            try { console.log('Event:', name, params || {}); } catch (e) { /* noop */ }
+        }
+    }
+
+    // PRD-002: hero slides 2+ carry their background image in data-bg instead of
+    // an inline style, so only the first (already-visible, preloaded) slide's
+    // image downloads on page load. This applies the real background just before
+    // a slide can be seen — on init (for the starting neighbors) and on every
+    // transition — instead of every slide's photo loading eagerly.
+    function applyLazyHeroBackgrounds(swiper) {
+        const indices = [swiper.activeIndex - 1, swiper.activeIndex, swiper.activeIndex + 1];
+        indices.forEach((i) => {
+            const el = swiper.slides[i];
+            if (el && el.dataset && el.dataset.bg && !el.style.backgroundImage) {
+                el.style.backgroundImage = `url('${el.dataset.bg}')`;
+            }
+        });
+    }
+
+    function initHeroCarousel() {
+        if (typeof Swiper === 'undefined' || !document.querySelector('.swiper-container')) return;
+        // PRD-006: an auto-advancing carousel is exactly what prefers-reduced-motion
+        // asks sites to stop doing. Controls (prev/next/pagination) still work either way.
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const carousel = new Swiper('.swiper-container', {
+            direction: 'horizontal',
+            loop: true,
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            speed: reduceMotion ? 0 : 1000,
+            autoplay: reduceMotion ? false : { delay: 7000, disableOnInteraction: true, pauseOnMouseEnter: true },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+            on: {
+                init: function() { applyLazyHeroBackgrounds(this); },
+                slideChangeTransitionStart: function() { applyLazyHeroBackgrounds(this); },
+            },
+        });
+
+        // Never slide the booking form away while someone is filling it in.
+        const form = document.getElementById('availability-form');
+        if (form && carousel.autoplay) form.addEventListener('focusin', () => carousel.autoplay.stop());
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        try { return new Date(dateStr).toISOString().slice(0,10); } catch(e) { return ''; }
+    }
+
+    function todayISO() {
+        // Property-local date: UTC is already tomorrow in the Colombian evening.
+        return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+    }
+
+    function buildWhatsAppText(locale, data) {
+        const { apartmentId, checkin, checkout, guests, price } = data;
+        const priceLine = price
+            ? (locale === 'en' ? ` (rate shown: ${price})` : ` (tarifa mostrada: ${price})`)
+            : '';
+        if (!checkin) {
+            return locale === 'en'
+                ? "Hello! I'd like information about availability and rates."
+                : '¡Hola! Quisiera información sobre disponibilidad y tarifas.';
+        }
+        if (locale === 'en') {
+            return `Hello! I'm interested in booking ${apartmentId ? `Apartment ${apartmentId}` : 'an apartment'} from ${checkin} to ${checkout} for ${guests} guests.${priceLine}`.trim();
+        }
+        return `¡Hola! Estoy interesado en reservar ${apartmentId ? `el Apartamento ${apartmentId}` : 'un apartamento'} del ${checkin} al ${checkout} para ${guests} personas.${priceLine}`.trim();
+    }
+
+    function getLocale() {
+        const html = document.documentElement;
+        return (html && html.lang && html.lang.startsWith('en')) ? 'en' : 'es';
+    }
+
+    function getPhoneForLocale() {
+        return BOOKING_PHONE;
+    }
+
+    // PRD-004: reject impossible dates/guest counts before a WhatsApp message is ever built.
+    function validateAvailability(locale, { checkin, checkout, guests, apartmentId }) {
+        const errors = [];
+        const t = locale === 'en'
+            ? {
+                pastCheckin: 'Check-in date must be today or later.',
+                order: 'Check-out date must be after check-in date.',
+                guestsRange: 'Number of guests must be between 1 and 10.',
+                capacity: (id, max) => `Apartment ${id} holds up to ${max} guests. Choose a smaller party or a different unit.`,
+              }
+            : {
+                pastCheckin: 'La fecha de llegada debe ser hoy o una fecha futura.',
+                order: 'La fecha de salida debe ser posterior a la fecha de llegada.',
+                guestsRange: 'El número de huéspedes debe estar entre 1 y 10.',
+                capacity: (id, max) => `El Apartamento ${id} admite hasta ${max} personas. Elige un grupo más pequeño u otra unidad.`,
+              };
+
+        if (checkin && checkin < todayISO()) errors.push(t.pastCheckin);
+        if (checkin && checkout && checkout <= checkin) errors.push(t.order);
+
+        const guestsNum = parseInt(guests, 10);
+        if (!guestsNum || guestsNum < 1 || guestsNum > MAX_GUESTS_ANY_UNIT) {
+            errors.push(t.guestsRange);
+        } else if (apartmentId && UNIT_CAPACITY[apartmentId] && guestsNum > UNIT_CAPACITY[apartmentId]) {
+            errors.push(t.capacity(apartmentId, UNIT_CAPACITY[apartmentId]));
+        }
+        return errors;
+    }
+
+    function ensureFormErrorBox(form) {
+        let box = form.querySelector('.form-error');
+        if (!box) {
+            box = document.createElement('div');
+            box.className = 'form-error';
+            box.setAttribute('role', 'alert');
+            box.setAttribute('aria-live', 'polite');
+            form.appendChild(box);
+        }
+        return box;
+    }
+
+    function showFormErrors(form, errors) {
+        const box = ensureFormErrorBox(form);
+        box.replaceChildren(...errors.map((e) => {
+            const p = document.createElement('p');
+            p.textContent = e;
+            return p;
+        }));
+        box.hidden = errors.length === 0;
+        if (errors.length) box.scrollIntoView({ block: 'center' });
+    }
+
+    function attachAvailabilityHandler() {
+        const form = document.querySelector('#availability-form');
+        if (!form) return;
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const checkin = formatDate(form.querySelector('[name="checkin"]').value);
+            const checkout = formatDate(form.querySelector('[name="checkout"]').value);
+            const guests = form.querySelector('[name="guests"]').value || '';
+            const apartmentId = form.querySelector('[name="apartment"]').value || '';
+            const locale = getLocale();
+
+            const errors = validateAvailability(locale, { checkin, checkout, guests, apartmentId });
+            if (errors.length) {
+                showFormErrors(form, errors);
+                return;
+            }
+            showFormErrors(form, []);
+
+            const price = apartmentId && pricingByUnit ? pricingByUnit[apartmentId] : null;
+            const text = encodeURIComponent(buildWhatsAppText(locale, { apartmentId, checkin, checkout, guests, price }));
+            const phone = getPhoneForLocale();
+            // PRD-007: only counts genuinely valid submissions (past the errors.length
+            // check above) — a rejected submission isn't a real funnel event.
+            trackEvent('availability_submit', { apartment: apartmentId || 'any', guests });
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
+        });
+    }
+
+    function ensureFloatingWhatsApp() {
+        if (document.querySelector('.whatsapp-float')) return;
+        const a = document.createElement('a');
+        a.className = 'whatsapp-float';
+        a.href = `https://wa.me/${getPhoneForLocale()}?text=${encodeURIComponent(buildWhatsAppText(getLocale(), {}))}`;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', 'WhatsApp');
+        a.dataset.ctaLocation = 'floating_button';
+        a.innerHTML = '<i class="fab fa-whatsapp"></i>';
+        document.body.appendChild(a);
+    }
+
+    // PRD-004: assets/data/pricing.json carries owner-supplied nightly rates. Until the
+    // owner fills them in every price is null, so we deliberately render nothing rather
+    // than ship a visible table full of "TBD" to guests — see docs/prds/PRD-004.
+    function loadPricing() {
+        if (!THIS_SCRIPT_URL) return;
+        let dataUrl;
+        try {
+            dataUrl = new URL('../data/pricing.json', THIS_SCRIPT_URL).href;
+        } catch (e) {
+            return;
+        }
+        fetch(dataUrl).then((r) => (r.ok ? r.json() : null)).then((data) => {
+            if (!data || !Array.isArray(data.units) || !Array.isArray(data.seasons)) return;
+            const hasRealPrice = data.seasons.some((s) => s.studioPricePerNight != null || s.apartmentPricePerNight != null);
+            if (!hasRealPrice) return; // nothing to show yet
+
+            const byId = {};
+            data.units.forEach((u) => {
+                const season = data.seasons[0];
+                const nightly = u.type === 'studio' ? season.studioPricePerNight : season.apartmentPricePerNight;
+                if (nightly != null) byId[u.id] = `${nightly} ${data.currency || 'COP'}/${getLocale() === 'en' ? 'night' : 'noche'}`;
+            });
+            pricingByUnit = byId;
+            renderPricingTable(data);
+        }).catch(() => { /* offline or file:// — keep the existing static CTA */ });
+    }
+
+    function renderPricingTable(data) {
+        const mount = document.querySelector('#pricing-table');
+        if (!mount) return;
+        const locale = getLocale();
+        const rows = data.seasons.map((season) => {
+            const label = (season.label && season.label[locale]) || season.id;
+            const studio = season.studioPricePerNight != null ? `${season.studioPricePerNight} ${data.currency}` : '—';
+            const apt = season.apartmentPricePerNight != null ? `${season.apartmentPricePerNight} ${data.currency}` : '—';
+            return `<tr><th scope="row">${label}</th><td>${studio}</td><td>${apt}</td></tr>`;
+        }).join('');
+        const studioHead = locale === 'en' ? 'Studio (101–104)' : 'Apartaestudio (101–104)';
+        const aptHead = locale === 'en' ? 'Apartment (201–202)' : 'Apartamento (201–202)';
+        mount.innerHTML = `<table class="pricing-rates-table"><thead><tr><th scope="col"></th><th scope="col">${studioHead}</th><th scope="col">${aptHead}</th></tr></thead><tbody>${rows}</tbody></table>`;
+        mount.hidden = false;
+    }
+
+    // PRD-007: every WhatsApp CTA on the page (hero, apartment cards, pricing,
+    // footer, sticky mobile bar, plus the floating button) fires the same event
+    // with a cta_location so conversions can be compared by placement. Uses
+    // data-cta-location where set on the markup, falls back to the element's
+    // visible text for the few links that don't carry it.
+    function attachCtaTracking() {
+        document.querySelectorAll('a[href*="wa.me"]').forEach((el) => {
+            el.addEventListener('click', () => {
+                trackEvent('whatsapp_click', {
+                    cta_location: el.dataset.ctaLocation || el.textContent.trim().slice(0, 40) || 'unknown',
+                });
+            });
+        });
+    }
+
+    function attachLanguageSwitchTracking() {
+        document.querySelectorAll('.language-selector a:not(.active)').forEach((el) => {
+            el.addEventListener('click', () => {
+                trackEvent('language_switch', { to: getLocale() === 'es' ? 'en' : 'es' });
+            });
+        });
+    }
+
+    function attachScrollCue() {
+        const cue = document.querySelector('.scroll-cue');
+        if (!cue) return;
+        const update = () => cue.classList.toggle('is-hidden', window.scrollY > 60);
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
+
+    // Tap a photo to see it large; arrows, swipe or the keyboard move through its set.
+    function initPhotoViewer() {
+        const sets = Array.from(document.querySelectorAll('.gallery-grid, .terrace-moments'))
+            .map((set) => Array.from(set.querySelectorAll('img'))).filter((set) => set.length);
+        if (!sets.length || typeof HTMLDialogElement === 'undefined') return;
+        const es = getLocale() === 'es';
+        const dialog = document.createElement('dialog');
+        dialog.className = 'photo-viewer';
+        dialog.setAttribute('aria-label', es ? 'Foto ampliada' : 'Enlarged photo');
+        const button = (name, symbol, label) => {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'photo-viewer-' + name;
+            el.textContent = symbol;
+            el.setAttribute('aria-label', label);
+            return el;
+        };
+        const image = document.createElement('img');
+        const caption = document.createElement('p');
+        caption.setAttribute('aria-live', 'polite');
+        const close = button('close', '\u00d7', es ? 'Cerrar' : 'Close');
+        const prev = button('prev', '\u2039', es ? 'Foto anterior' : 'Previous photo');
+        const next = button('next', '\u203a', es ? 'Foto siguiente' : 'Next photo');
+        dialog.append(image, caption, prev, next, close);
+        document.body.appendChild(dialog);
+
+        let set = [];
+        let index = 0;
+        const show = (i) => {
+            index = (i + set.length) % set.length;
+            image.src = set[index].currentSrc || set[index].src;
+            image.alt = set[index].alt;
+            caption.textContent = `${set[index].alt} (${index + 1}/${set.length})`;
+        };
+        prev.addEventListener('click', () => show(index - 1));
+        next.addEventListener('click', () => show(index + 1));
+        close.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') show(index - 1);
+            if (e.key === 'ArrowRight') show(index + 1);
+        });
+        let startX = null;
+        dialog.addEventListener('touchstart', (e) => {
+            startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+        }, { passive: true });
+        dialog.addEventListener('touchend', (e) => {
+            if (startX === null) return;
+            const moved = e.changedTouches[0].clientX - startX;
+            if (Math.abs(moved) > 45) show(index + (moved < 0 ? 1 : -1));
+            startX = null;
+        });
+
+        sets.forEach((photos) => photos.forEach((photo, i) => {
+            const open = document.createElement('button');
+            open.type = 'button';
+            open.className = 'photo-open';
+            open.setAttribute('aria-label', (es ? 'Ampliar foto: ' : 'Enlarge photo: ') + photo.alt);
+            photo.replaceWith(open);
+            open.appendChild(photo);
+            open.addEventListener('click', () => { set = photos; show(i); dialog.showModal(); });
+        }));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initPhotoViewer();
+        attachScrollCue();
+        initAnalytics();
+        initHeroCarousel();
+        attachAvailabilityHandler();
+        ensureFloatingWhatsApp();
+        loadPricing();
+        attachCtaTracking();
+        attachLanguageSwitchTracking();
+    });
+})();

@@ -3,61 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cabañas Mi Pequeño Paraíso - Alojamiento de lujo frente al mar en San Antero, Córdoba. Apartamentos con vista al océano, piscina privada, jacuzzi y comodidades modernas para 6-12 personas. Perfecto para vacaciones familiares y eventos.">
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <meta name="description" content="Cabañas Mi Pequeño Paraíso - Alojamiento en Playa Blanca, San Antero, Córdoba, a 90 metros de la playa. Terraza privada con jacuzzi y vista al mar, piscina en el condominio y cocina en cada apartamento, con capacidad de hasta 10 personas por apartamento. Perfecto para vacaciones familiares y eventos.">
     <meta name="keywords" content="cabañas san antero, córdoba colombia, vacaciones playa, alojamiento lujo, piscina, jacuzzi, apartamentos, vista al mar, vacaciones familiares, eventos">
     <meta name="author" content="Cabañas Mi Pequeño Paraíso">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Cabañas Mi Pequeño Paraíso - Alojamiento de Lujo en San Antero">
-    <meta property="og:description" content="Alojamiento de lujo frente al mar con vistas al océano, piscina privada y comodidades modernas. Perfecto para familias y grupos de 6-12 personas.">
-    <meta property="og:image" content="assets/images/atardecer.jpg">
+    <meta property="og:title" content="Cabañas Mi Pequeño Paraíso - Playa Blanca, San Antero">
+    <meta property="og:description" content="A 90 metros de la playa, caminando. Terraza privada con jacuzzi y vista al mar, solo para los huéspedes de la casa. Hasta 10 personas por apartamento. Reserva directo por WhatsApp.">
+    <meta property="og:image" content="https://san-antero-condo.vercel.app/assets/images/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://juanelopezm.github.io/san-antero-condo/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CO">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://san-antero-condo.vercel.app/assets/images/compartir.jpg">
     <meta name="geo.region" content="CO-COR">
     <meta name="geo.placename" content="San Antero, Córdoba">
     <link rel="canonical" href="https://juanelopezm.github.io/san-antero-condo/">
+    <link rel="alternate" hreflang="es" href="https://juanelopezm.github.io/san-antero-condo/">
     <link rel="alternate" hreflang="en" href="https://juanelopezm.github.io/san-antero-condo/en/">
     <link rel="alternate" hreflang="x-default" href="https://juanelopezm.github.io/san-antero-condo/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" as="style">
-    <link rel="preload" href="assets/css/styles.css" as="style">
-    <link rel="preload" href="assets/images/atardecer.jpg" as="image">
-    <link rel="preload" href="https://unpkg.com/swiper/swiper-bundle.min.css" as="style">
-    <link rel="preload" href="https://unpkg.com/swiper/swiper-bundle.min.js" as="script">
+    <link rel="preload" href="assets/css/styles.css?v=17" as="style">
+    <link rel="preload" href="assets/images/playa.jpeg" as="image">
+    <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css" as="style">
+    <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" as="script">
     <title>Cabañas Mi Pequeño Paraíso - Tu Paraíso en Playa Blanca, San Antero</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=17">
+    <!-- Font Awesome loaded async (PRD-002): preload + onload swap so its CSS
+         doesn't block first render; icons pop in a beat later instead of
+         delaying the page. -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"></noscript>
     <!-- Add Swiper's CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-    <style>
-        /* Ensure consistent size for images and videos in the gallery */
-        .gallery-item img {
-            width: 100%;
-            height: auto;
-            max-height: 40vh;
-            object-fit: cover;
+    <link rel="stylesheet" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css">
+    <!-- PRD-003: static JSON-LD so crawlers that don't execute JS still see it.
+         Keep in sync with #reviews (.review-card count) and #faq (.faq-item) by hand
+         if those sections change — this replaced the old client-side injector. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": "Cabañas Mi Pequeño Paraíso",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "San Antero",
+            "addressRegion": "Córdoba",
+            "addressCountry": "CO"
+        },
+        "amenityFeature": [
+            { "@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Swimming Pool", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true }
+        ],
+        "telephone": "+57 301 538 2699",
+        "url": "https://juanelopezm.github.io/san-antero-condo/",
+        "offers": {
+            "@type": "AggregateOffer",
+            "offerCount": 6,
+            "priceCurrency": "COP",
+            "availability": "https://schema.org/InStock",
+            "url": "https://juanelopezm.github.io/san-antero-condo/"
         }
-
-        .gallery-item video {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-        }
-
-        @media (max-width: 768px) {
-            .gallery-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "¿Cuál es el horario de check-in y check-out?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Check-in: 3:00 PM. Check-out: 11:00 AM." }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Qué métodos de pago aceptan?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Aceptamos efectivo, transferencias bancarias y pagos por Nequi." }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Tienen parqueadero?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Sí, contamos con parqueadero público dentro del condominio sin costo adicional." }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Se permiten mascotas?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Consulta con nosotros sobre nuestra política de mascotas." }
             }
-        }
-    </style>
+        ]
+    }
+    </script>
 </head>
 <body>
-    <header role="banner">
-        <nav role="navigation" aria-label="Navegación principal">
+    <header>
+        <nav aria-label="Navegación principal">
+            <ul class="quick-links">
+                <li><a href="#terrace">Terraza</a></li>
+                <li><a href="#apartments">Apartamentos</a></li>
+                <li><a href="#tours">Paseos</a></li>
+                <li><a href="#photos">Fotos</a></li>
+                <li><a href="#location">Ubicación</a></li>
+            </ul>
             <div class="language-selector" role="region" aria-label="Selector de idioma">
                 <a href="#" class="active">Español</a> |
                 <a href="en/index.html">English</a>
@@ -69,46 +128,83 @@
         <!-- Slider main container -->
         <div class="swiper-container" role="region" aria-label="Carrusel de imágenes principales">
             <div class="swiper-wrapper">
-                <div class="swiper-slide" style="background-image: url('assets/images/beach-background.jpg')">
+                <div class="swiper-slide hero-house" style="background-image: url('assets/images/playa.jpeg')">
                     <div class="hero-content">
-                        <h1>Cabañas Mi Pequeño Paraíso</h1>
+                        <img src="assets/images/atardecer.jpg" alt="" class="hero-badge" width="180" height="180">
+                        <h1><span class="logo-small">Cabañas</span> <span class="logo-script">Mi Pequeño</span> <span class="logo-block">Paraíso</span></h1>
                         <p class="tagline">Tu escape perfecto en Playa Blanca, San Antero, Córdoba</p>
-                        <div class="hero-features">
-                            <span><i class="fas fa-home"></i> 4 Apartaestudios y 2 Apartamentos Modernos</span>
-                            <span><i class="fas fa-users"></i> Capacidad de hasta 5 personas en cada Apartaestudio</span>
-                            <span><i class="fas fa-water"></i> Capacidad de hasta 10 personas en cada Apartamento</span>
-                        </div>
-                        <a href="https://wa.me/+573014109986" class="cta-button primary" target="_blank">
+                        <a href="https://wa.me/+573014109986" class="cta-button primary" data-cta-location="hero" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp"></i> Reserva Ahora
                         </a>
+                        <div class="hero-panel">
+                        <div class="hero-features">
+                            <span><i class="fas fa-umbrella-beach"></i> <strong>A 90 metros de la playa, caminando</strong></span>
+                            <span><i class="fas fa-home"></i> 4 Apartaestudios y 2 Apartamentos Modernos</span>
+                            <span><i class="fas fa-users"></i> Apartaestudios para 5 o 6 personas, según la unidad</span>
+                            <span><i class="fas fa-water"></i> Capacidad de hasta 10 personas en cada Apartamento</span>
+                        </div>
+                        <div class="availability-form">
+                            <form id="availability-form">
+                                <div class="form-field">
+                                    <label for="checkin">Llegada</label>
+                                    <input type="date" id="checkin" name="checkin" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="checkout">Salida</label>
+                                    <input type="date" id="checkout" name="checkout" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="guests">Huéspedes</label>
+                                    <input type="number" id="guests" name="guests" min="1" max="10" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="apartment">Apartamento</label>
+                                    <select id="apartment" name="apartment">
+                                        <option value="">Cualquiera</option>
+                                        <option value="101">101</option>
+                                        <option value="102">102</option>
+                                        <option value="103">103</option>
+                                        <option value="104">104</option>
+                                        <option value="201">201</option>
+                                        <option value="202">202</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="cta-button primary"><i class="fab fa-whatsapp"></i> Consultar por WhatsApp</button>
+                            </form>
+                        </div>
+                        </div>
                     </div>
                 </div>
-                <div class="swiper-slide" style="background-image: url('assets/images/jacuzzi.jpg')">
+                <div class="swiper-slide hero-photo hero-jacuzzi" data-bg="assets/images/jacuzzi-hero.jpg">
                     <div class="hero-content">
-                        <h1>Jacuzzi</h1>
-                        <p class="tagline">Relájate en nuestro jacuzzi de 10 personas</p>
+                        <h1><span class="logo-script">Relájate en el</span> <span class="logo-block">Jacuzzi</span></h1>
+                        <p class="tagline">Solo para los huéspedes de la casa</p>
+                        <a href="#terrace" class="cta-button primary">
+                            <i class="fas fa-info-circle"></i> Ver la Terraza
+                        </a>
+                        <div class="hero-panel">
                         <div class="hero-features">
                             <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
                             <span><i class="fas fa-umbrella-beach"></i> Vista Panorámica</span>
                             <span><i class="fas fa-sun"></i> Terraza Privada</span>
                         </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide hero-photo" data-bg="assets/images/pool1.jpg">
+                    <div class="hero-content">
+                        <h1><span class="logo-script">Disfruta la</span> <span class="logo-block">Piscina</span></h1>
+                        <p class="tagline">Piscina y áreas comunes para toda la familia</p>
                         <a href="#amenities" class="cta-button primary">
                             <i class="fas fa-info-circle"></i> Ver Amenidades
                         </a>
-                    </div>
-                </div>
-                <div class="swiper-slide" style="background-image: url('assets/images/pool1.jpg')">
-                    <div class="hero-content">
-                        <h1>Piscina y Áreas Comunes</h1>
-                        <p class="tagline">Disfruta de nuestras instalaciones de primer nivel</p>
+                        <div class="hero-panel">
                         <div class="hero-features">
                             <span><i class="fas fa-swimming-pool"></i> Piscina para adultos y niños como parte del condominio</span>
                             <span><i class="fas fa-couch"></i> Área de Hamacas</span>
                             <span><i class="fas fa-umbrella-beach"></i> Kiosco</span>
                         </div>
-                        <a href="#amenities" class="cta-button primary">
-                            <i class="fas fa-info-circle"></i> Ver Amenidades
-                        </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -120,8 +216,100 @@
         </div>
     </div>
 
-    <main class="container" role="main">
-        <section id="apartments" role="region" aria-labelledby="apartments-heading">
+    <a href="#terrace" class="scroll-cue">Ver terraza, apartamentos y fotos</a>
+
+    <main class="container">
+        <aside class="scam-notice" aria-label="Aviso contra estafas">
+            <p><strong>¡No caigas en estafas!</strong> Reserva únicamente por nuestros WhatsApp oficiales: <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" data-cta-location="scam-notice">+57 301 538 2699</a> o <a href="https://wa.me/+573014109986" target="_blank" rel="noopener noreferrer" data-cta-location="scam-notice-2">+57 301 410 9986</a>. No reserves en otras páginas web ni con otros números de teléfono.</p>
+        </aside>
+
+        <section id="terrace" aria-labelledby="terrace-heading">
+            <h2 id="terrace-heading">La terraza que enamora</h2>
+            <p class="private-badge"><i class="fas fa-lock"></i> Terraza privada: solo para los huéspedes de la casa</p>
+            <p class="section-lede">En el tercer piso te espera lo mejor de la casa: sol, brisa, jacuzzi y una cocina para todos. Aquí es donde tus vacaciones se vuelven recuerdos.</p>
+            <div class="terrace-layout">
+                <video controls aria-label="Recorrido en video de la terraza" preload="none" poster="assets/images/terraza-tour-poster.jpg" width="464" height="832">
+                <source src="assets/images/terraza-tour.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+                    </video>
+                <ul class="terrace-moments">
+                    <li>
+                        <img src="assets/images/terraza-mar.jpg" alt="Vista al mar entre palmeras desde la terraza" width="464" height="464" loading="lazy">
+                        <h3>Mira el mar</h3>
+                        <p>El Caribe se ve desde aquí arriba.</p>
+                    </li>
+                    <li>
+                        <img src="assets/images/terraza-jacuzzi.jpg" alt="Jacuzzi redondo con fuente en la terraza" width="464" height="464" loading="lazy">
+                        <h3>Métete al jacuzzi</h3>
+                        <p>Con fuente y espacio para 10 personas.</p>
+                    </li>
+                    <li>
+                        <img src="assets/images/terraza-sol.jpg" alt="Asoleadoras de madera junto al jacuzzi" width="464" height="464" loading="lazy">
+                        <h3>Tírate al sol</h3>
+                        <p>Asoleadoras bajo el cielo abierto.</p>
+                    </li>
+                    <li>
+                        <img src="assets/images/terraza-cocina.jpg" alt="Fogón de ladrillo al aire libre en la terraza" width="464" height="464" loading="lazy">
+                        <h3>Cocina en grupo</h3>
+                        <p>Fogón de leña, fogón a gas y parrilla.</p>
+                    </li>
+                    <li>
+                        <img src="assets/images/terraza-comedor.jpg" alt="Mesas largas de madera bajo techo en la terraza" width="464" height="464" loading="lazy">
+                        <h3>Cenen todos juntos</h3>
+                        <p>Mesas largas con la brisa de la noche.</p>
+                    </li>
+                    <li>
+                        <img src="assets/images/terraza-hamacas.jpg" alt="Hamacas colgadas en la terraza" width="464" height="464" loading="lazy">
+                        <h3>Descansa en hamaca</h3>
+                        <p>Hamacas a la sombra y televisor.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="terrace-more">
+                <video controls aria-label="Video de la terraza" preload="none" poster="assets/images/terraza-poster.jpg" width="480" height="768">
+                <source src="assets/images/terraza.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+                <video controls aria-label="Video de la terraza, segunda vista" preload="none" poster="assets/images/terraza-2-poster.jpg" width="640" height="350">
+                <source src="assets/images/terraza-2.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            </div>
+            <p class="section-cta"><a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="terrace"><i class="fab fa-whatsapp"></i> Quiero estar en esta terraza</a></p>
+        </section>
+
+        <section id="why-us" aria-labelledby="why-us-heading">
+            <h2 id="why-us-heading">¿Por qué escogernos?</h2>
+            <p class="section-lede">Casas de condominio hay muchas. Una con esta terraza, no.</p>
+            <div class="why-layout">
+                <img src="assets/images/casa2.jpeg" alt="Fachada blanca de la casa de tres pisos con balcones y terraza" width="1024" height="768" loading="lazy">
+                <ul>
+                    <li>
+                        <h3><i class="fas fa-shield-alt"></i> Privacidad y seguridad</h3>
+                        <p>Condominio privado con entrada controlada y cámaras. También hay vigilante; pregúntanos por los horarios.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-utensils"></i> Cocinas a tu gusto</h3>
+                        <p>Cada apartamento tiene su cocina equipada.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-users"></i> Cabe toda la familia</h3>
+                        <p>Hasta 10 personas juntas en un mismo apartamento.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-swimming-pool"></i> Más para disfrutar</h3>
+                        <p>Terraza privada con jacuzzi, solo para los huéspedes de la casa, y piscina para adultos y niños en el condominio.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-comments"></i> Hablas con nosotros</h3>
+                        <p>Reservas directo por WhatsApp, sin intermediarios.</p>
+                    </li>
+                </ul>
+            </div>
+            <p class="section-cta"><a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="why-us"><i class="fab fa-whatsapp"></i> Consultar mis fechas</a></p>
+        </section>
+
+        <section id="apartments" aria-labelledby="apartments-heading">
             <h2 id="apartments-heading">Nuestros Apartamentos</h2>
             
             <div class="apartment-type">
@@ -129,7 +317,7 @@
                 <p class="apartment-description">Cuatro acogedores apartamentos tipo estudio, perfectos para familias o grupos de amigos.</p>
                 <div class="apartment">
                     <div class="media-gallery">
-                        <video controls>
+                        <video controls aria-label="Recorrido en video del Apartamento 101" preload="none" poster="assets/images/101-poster.jpg" width="472" height="850">
                             <source src="assets/images/101.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
@@ -138,15 +326,15 @@
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
-                        <p><i class="fas fa-kitchen-set"></i> Cocina equipada</p>
+                        <p><i class="fas fa-utensils"></i> Cocina equipada</p>
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" class="cta-button">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-101">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
-                        <video controls>
+                        <video controls aria-label="Recorrido en video del Apartamento 102" preload="none" poster="assets/images/102-poster.jpg" width="480" height="848">
                             <source src="assets/images/102.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
@@ -155,15 +343,15 @@
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
-                        <p><i class="fas fa-kitchen-set"></i> Cocina equipada</p>
+                        <p><i class="fas fa-utensils"></i> Cocina equipada</p>
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" class="cta-button">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-102">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
-                        <video controls>
+                        <video controls aria-label="Recorrido en video del Apartamento 103" preload="none" poster="assets/images/103-poster.jpg" width="472" height="850">
                             <source src="assets/images/103.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
@@ -172,15 +360,15 @@
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
-                        <p><i class="fas fa-kitchen-set"></i> Cocina equipada</p>
+                        <p><i class="fas fa-utensils"></i> Cocina equipada</p>
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" class="cta-button">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-103">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
-                        <video controls>
+                        <video controls aria-label="Recorrido en video del Apartamento 104" preload="none" poster="assets/images/104-poster.jpg" width="472" height="850">
                             <source src="assets/images/104.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
@@ -189,20 +377,20 @@
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
-                        <p><i class="fas fa-kitchen-set"></i> Cocina equipada</p>
+                        <p><i class="fas fa-utensils"></i> Cocina equipada</p>
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" class="cta-button">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-104">Consultar Disponibilidad</a>
                 </div>
             </div>
 
             <div class="apartment-type">
                 <h3>Apartamentos Segundo Piso</h3>
-                <p class="apartment-description">Dos amplios apartamentos tipo estudio, ideales para grupos grandes o reuniones familiares.</p>
+                <p class="apartment-description">Dos amplios apartamentos, ideales para grupos grandes o reuniones familiares.</p>
                 <div class="apartment">
                     <div class="media-gallery">
-                        <video controls>
+                        <video controls aria-label="Recorrido en video del Apartamento 201" preload="none" poster="assets/images/201-poster.jpg" width="472" height="850">
                             <source src="assets/images/201.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
@@ -211,15 +399,15 @@
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: hasta 10 personas</p>
                         <p><i class="fas fa-bed"></i> Amplias habitaciones</p>
-                        <p><i class="fas fa-kitchen-set"></i> Cocina completa</p>
+                        <p><i class="fas fa-utensils"></i> Cocina completa</p>
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" class="cta-button">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-201">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
-                        <video controls>
+                        <video controls aria-label="Recorrido en video del Apartamento 202" preload="none" poster="assets/images/202-poster.jpg" width="472" height="850">
                             <source src="assets/images/202.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
@@ -228,39 +416,16 @@
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: hasta 10 personas</p>
                         <p><i class="fas fa-bed"></i> Amplias habitaciones</p>
-                        <p><i class="fas fa-kitchen-set"></i> Cocina completa</p>
+                        <p><i class="fas fa-utensils"></i> Cocina completa</p>
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" class="cta-button">Consultar Disponibilidad</a>
-                </div>
-            </div>
-
-            <div class="apartment-type highlight">
-                <h3>Terraza - Tercer Piso</h3>
-                <p class="apartment-description">Un espacio común espectacular para relajarse y socializar con una vista increíble.</p>
-                <div class="features-grid">
-                    <div class="feature-item">
-                        <i class="fas fa-hot-tub"></i>
-                        <p>Jacuzzi para 10 personas</p>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-couch"></i>
-                        <p>Área de hamacas</p>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-restroom"></i>
-                        <p>Baño completo</p>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-utensils"></i>
-                        <p>Mesas de comedor para todos</p>
-                    </div>
+                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-202">Consultar Disponibilidad</a>
                 </div>
             </div>
         </section>
 
-        <section id="amenities" role="region" aria-labelledby="amenities-heading">
+        <section id="amenities" aria-labelledby="amenities-heading">
             <h2 id="amenities-heading">Servicios y Comodidades</h2>
             <div class="amenities-grid">
                 <div class="amenities-column">
@@ -269,7 +434,7 @@
                         <li><i class="fas fa-snowflake"></i> Aire acondicionado en todos los apartamentos</li>
                         <li><i class="fas fa-fan"></i> Ventiladores</li>
                         <li><i class="fas fa-wifi"></i> Wi-Fi Gratis</li>
-                        <li><i class="fas fa-parking"></i> Parqueadero Publico en el Condominio</li>
+                        <li><i class="fas fa-parking"></i> Parqueadero público en el condominio</li>
                         <li><i class="fas fa-tv"></i> TV por cable</li>
                     </ul>
                 </div>
@@ -297,21 +462,23 @@
         <section id="special-events" class="highlight-section">
             <h2>Eventos Especiales</h2>
             <div class="event-card">
-                <img src="assets/images/festival-del-burro.jpg" alt="Festival Nacional del Burro">
-                <h3><i class="fas fa-calendar-star"></i> Festival Nacional del Burro 2025</h3>
-                <p>¡No te lo pierdas! Ven y disfruta del festival nacional del burro. ¡Reserva ya!</p>
+                <img src="assets/images/festival-del-burro.jpg" alt="Afiche del Festival Nacional del Burro, edición 2026" width="1100" height="1515" loading="lazy">
+                <h3><i class="fas fa-calendar-alt"></i> Festival Nacional del Burro 2027</h3>
+                <p>¡No te lo pierdas! El festival se celebra cada año en Semana Santa, que en 2027 va del 21 al 28 de marzo. ¡Reserva ya!</p>
+                <p><small>El afiche es de la edición 2026. La programación oficial de 2027 está por confirmar.</small></p>
                 <a href="#contact" class="cta-button">Reservar para el Festival</a>
             </div>
         </section>
 
-        <section id="location" role="region" aria-labelledby="location-heading">
+        <section id="location" aria-labelledby="location-heading">
             <h2 id="location-heading">Ubicación</h2>
-            <p>Ubicados en la Vía a Bahía de Cispatá, Playa Blanca, San Antero, Córdoba. Un lugar estratégico para disfrutar de lo mejor de la región.</p>
+            <p>Ubicados en la Vía a Bahía de Cispatá, Playa Blanca, San Antero, Córdoba. <strong>La playa queda a 90 metros caminando.</strong></p>
             <div class="location-container">
                 <div class="map-container">
-                    <iframe 
+                    <iframe
+                        title="Mapa de ubicación de Cabañas Mi Pequeño Paraíso"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d987.2168342135846!2d-75.76596989999999!3d9.4041326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e59a7a5723aabb7%3A0x63f83c4b1480306b!2sCaba%C3%B1as%20mi%20peque%C3%B1o%20paraiso!5e0!3m2!1sen!2sus!4v1710644753274!5m2!1sen!2sus"
-                        width="100%" 
+                        width="100%"
                         height="450" 
                         style="border:0;" 
                         allowfullscreen="" 
@@ -324,12 +491,36 @@
                         <h3><i class="fas fa-map-marked-alt"></i> Ubicación Privilegiada</h3>
                         <p>Estamos ubicados en la Vía a Bahía de Cispatá, a pocos minutos del centro de San Antero. Disfruta de una ubicación tranquila y segura, perfecta para unas vacaciones relajantes.</p>
                         <a href="https://www.google.com/maps/place/Caba%C3%B1as+mi+peque%C3%B1o+paraiso/@9.4041326,-75.7659699,17z" 
-                           target="_blank" 
+                           target="_blank" rel="noopener noreferrer" 
                            class="cta-button">
                             <i class="fas fa-directions"></i> Ver Ruta en Google Maps
                         </a>
                     </div>
-                    <img src="assets/images/atardecer.jpg" alt="Vista de la Bahía de Cispatá" class="location-image">
+                    <img src="assets/images/atardecer.jpg" alt="Vista de la Bahía de Cispatá" class="location-image" width="1024" height="768" loading="lazy">
+                </div>
+            </div>
+            <div class="island-tour" id="sunsets">
+                <h3><i class="fas fa-sun"></i> Días de playa y atardeceres</h3>
+                <p>A 90 metros de la casa. De día, sol y mar. Al caer la tarde, el cielo se pinta de colores sobre el agua.</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/playa-descanso.jpg" alt="Personas descansando en asoleadoras frente al mar" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/atardecer-silueta.jpg" alt="Silueta con sombrero mirando el atardecer sobre el mar" width="640" height="480" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/atardecer-manglar.jpg" alt="Sol rojo escondiéndose detrás de los árboles, sobre el agua" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/atardecer-kioscos.jpg" alt="Atardecer en la playa, con kioscos de palma y olas suaves" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/atardecer-sol.jpg" alt="Sol rojo bajando sobre el mar y las palmeras" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/atardecer-mar.jpg" alt="Atardecer sobre el mar desde la orilla de piedras" width="1024" height="768" loading="lazy">
+                    </div>
                 </div>
             </div>
         </section>
@@ -370,7 +561,7 @@
                 </div>
 
                 <div class="attraction-category">
-                    <h3><i class="fas fa-ship"></i> Islas de San Anofre</h3>
+                    <h3><i class="fas fa-ship"></i> Islas de San Bernardo</h3>
                     <div class="attraction-items">
                         <div class="attraction-item">
                             <h4>Isla Tintipán</h4>
@@ -395,6 +586,80 @@
                     </div>
                 </div>
             </div>
+            <div class="island-tour" id="tours">
+                <h3><i class="fas fa-tree"></i> Tour por los manglares</h3>
+                <p>Sal en lancha entre los manglares y mira de cerca las aves que viven en ellos: fragatas de pecho rojo, cormoranes y aves marinas. En este paseo también vimos una tortuga.</p>
+                <video class="tour-video" controls aria-label="Video del tour por los manglares: aves marinas y una tortuga" preload="none" poster="assets/images/manglar-tour-poster.jpg" width="1280" height="720">
+                    <source src="assets/images/manglar-tour.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/manglar.jpg" alt="Manglar visto desde la lancha, con aves en las ramas" width="1024" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/manglar-aves.jpg" alt="Cormoranes y fragatas posados en el manglar" width="1024" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/manglar-fragatas.jpg" alt="Fragata de pecho rojo y fragata de cabeza blanca entre las hojas" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/manglar-vuelo.jpg" alt="Fragatas volando sobre el manglar a contraluz" width="1024" height="757" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/manglar-cormoranes.jpg" alt="Cormoranes en lo alto de los manglares" width="1024" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/manglar-fragata-roja.jpg" alt="Fragata macho escondida entre las hojas del manglar" width="1024" height="768" loading="lazy">
+                    </div>
+                </div>
+                <p class="tour-note"><small>Las fotos y el video son del paseo, no de la casa. Los animales son libres de aparecer o no: cada salida es distinta.</small></p>
+                <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="mangrove-tour"><i class="fab fa-whatsapp"></i> Preguntar por el tour de manglares</a>
+            </div>
+            <div class="island-tour">
+                <h3><i class="fas fa-ship"></i> Tour a las Islas de San Bernardo</h3>
+                <p>Las islas quedan en el mar, fuera de Playa Blanca: estas fotos son del paseo, no de la casa. Se visitan en un tour en lancha que incluye:</p>
+                <ul>
+                    <li>Transporte marítimo</li>
+                    <li>Seguro náutico</li>
+                    <li>Almuerzo típico</li>
+                    <li>Vista panorámica por las islas</li>
+                    <li>Visita al Islote</li>
+                    <li>Uso de playa en Múcura o Tintipán</li>
+                </ul>
+                <video class="tour-video" controls aria-label="Video del paseo a Tintipán" preload="none" poster="assets/images/tintinpan-poster.jpg" width="640" height="352">
+                    <source src="assets/images/tintinpan.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/isla-aerea.jpg" alt="Vista aérea de las Islas de San Bernardo" width="1024" height="696" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mucura-playa.jpg" alt="Playa de Isla Múcura" width="1024" height="843" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mucura-mar.jpg" alt="Isla Múcura vista desde el mar" width="960" height="540" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mucura-muelle.jpg" alt="Muelle de Isla Múcura" width="576" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/tintipan-playa.jpg" alt="Playa de Isla Tintipán" width="1024" height="748" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/tintipan-aerea.jpg" alt="Vista aérea de Isla Tintipán" width="1024" height="747" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/islote-aerea.jpg" alt="Vista aérea de Santa Cruz del Islote" width="1024" height="922" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/isla-muelle.jpg" alt="Muelle con kiosco en las Islas de San Bernardo" width="720" height="491" loading="lazy">
+                    </div>
+                </div>
+                <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="island-tour"><i class="fab fa-whatsapp"></i> Preguntar por el tour</a>
+            </div>
+            <p class="attractions-video"><a href="https://vt.tiktok.com/ZSp2GGH2n/" target="_blank" rel="noopener noreferrer" class="cta-button"><i class="fas fa-play"></i> Ver video de San Antero en TikTok</a></p>
         </section>
 
         <section id="reviews">
@@ -417,89 +682,92 @@
             </div>
         </section>
 
-        <section class="gallery" role="region" aria-labelledby="videos-heading">
-            <h2 id="videos-heading">Videos</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <video controls>
-                        <source src="assets/images/entrada-casa.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                </div>
-                <div class="gallery-item">
-                    <video controls>
-                        <source src="assets/images/terraza-2.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                </div>
-                <div class="gallery-item">
-                    <video controls>
-                        <source src="assets/images/terraza.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                </div>
-                <div class="gallery-item">
-                    <video controls>
-                        <source src="assets/images/tintinpan.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                </div>
-            </div>
-        </section>
-
-        <section class="gallery" role="region" aria-labelledby="photos-heading">
+        <section id="photos" class="gallery" aria-labelledby="photos-heading">
             <h2 id="photos-heading">Galería de Fotos</h2>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <img src="assets/images/pool1.jpg" alt="Piscina Principal" loading="lazy">
+                    <img src="assets/images/pool1.jpg" alt="Piscina Principal" width="768" height="576" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/pool2.jpg" alt="Área de Piscina" loading="lazy">
+                    <img src="assets/images/pool2.jpg" alt="Área de Piscina" width="768" height="576" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/pool3.jpg" alt="Zona de Descanso" loading="lazy">
+                    <img src="assets/images/pool3.jpg" alt="Zona de Descanso" width="768" height="576" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/pool4.jpg" alt="Vista de la Piscina" loading="lazy">
+                    <img src="assets/images/pool4.jpg" alt="Vista de la Piscina" width="768" height="576" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/pool5.jpg" alt="Área Recreativa" loading="lazy">
+                    <img src="assets/images/pool5.jpg" alt="Área Recreativa" width="768" height="576" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/atardecer2.jpg" alt="Atardecer en San Antero" loading="lazy">
+                    <img src="assets/images/atardecer2.jpg" alt="Atardecer en San Antero" width="960" height="720" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/casa.jpeg" alt="Vista de la Casa 1" loading="lazy">
+                    <img src="assets/images/casa.jpeg" alt="Vista de la Casa 1" width="1249" height="900" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/casa2.jpeg" alt="Vista de la Casa 2" loading="lazy">
+                    <img src="assets/images/casa2.jpeg" alt="Vista de la Casa 2" width="1024" height="768" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/102-2.jpeg" alt="Apartamento 102 Vista 2" loading="lazy">
+                    <img src="assets/images/condominio-entrada.jpg" alt="Entrada del condominio Cabañas Playa Blanca" width="1280" height="740" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/102-3.jpeg" alt="Apartamento 102 Vista 3" loading="lazy">
+                    <img src="assets/images/comedor-1.jpg" alt="Comedor y sofá cama" width="1024" height="768" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/201-2.jpeg" alt="Apartamento 201 Vista 2" loading="lazy">
+                    <img src="assets/images/comedor-balcon.jpg" alt="Comedor con salida al balcón" width="1024" height="768" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/201-3.jpeg" alt="Apartamento 201 Vista 3" loading="lazy">
+                    <img src="assets/images/cocina-comedor.jpg" alt="Cocina con nevera y comedor" width="768" height="1024" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/201-4.jpeg" alt="Apartamento 201 Vista 4" loading="lazy">
+                    <img src="assets/images/habitacion-tv.jpg" alt="Habitación con dos camas y televisor" width="1024" height="768" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/201-5.jpeg" alt="Apartamento 201 Vista 5" loading="lazy">
+                    <img src="assets/images/habitacion-1.jpg" alt="Habitación con aire acondicionado" width="768" height="1024" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/201-6.jpeg" alt="Apartamento 201 Vista 6" loading="lazy">
+                    <img src="assets/images/habitacion-2.jpg" alt="Habitación con cama doble y sofá cama" width="1024" height="768" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/201-7.jpeg" alt="Apartamento 201 Vista 7" loading="lazy">
+                    <img src="assets/images/habitacion-3.jpg" alt="Habitación con dos camas y aire acondicionado" width="768" height="1024" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="assets/images/202.jpeg" alt="Apartamento 202" loading="lazy">
+                    <img src="assets/images/habitacion-4.jpg" alt="Habitación con cama doble y cama auxiliar" width="768" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/bano-1.jpg" alt="Baño con lavamanos metálico" width="768" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/bano-2.jpg" alt="Baño con ducha" width="768" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/102-2.jpeg" alt="Apartamento 102 Vista 2" width="768" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/102-3.jpeg" alt="Apartamento 102 Vista 3" width="768" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/201-2.jpeg" alt="Apartamento 201 Vista 2" width="1024" height="682" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/201-3.jpeg" alt="Apartamento 201 Vista 3" width="576" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/201-4.jpeg" alt="Apartamento 201 Vista 4" width="1024" height="682" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/201-5.jpeg" alt="Apartamento 201 Vista 5" width="1024" height="576" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/201-6.jpeg" alt="Apartamento 201 Vista 6" width="576" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/201-7.jpeg" alt="Apartamento 201 Vista 7" width="768" height="1024" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/202.jpeg" alt="Apartamento 202" width="1024" height="576" loading="lazy">
                 </div>
             </div>
         </section>
@@ -507,9 +775,19 @@
         <section id="pricing" class="pricing-section">
             <h2>Disponibilidad</h2>
             <p>Para consultar disponibilidad y reservas, contáctanos por WhatsApp.</p>
-            <a href="https://wa.me/+573015382699" class="cta-button primary" target="_blank">
+            <a href="https://wa.me/+573015382699" class="cta-button primary" data-cta-location="pricing" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-whatsapp"></i> Consultar Disponibilidad
             </a>
+            <div id="pricing-table" class="pricing-table" hidden></div>
+            <div class="how-to-book">
+                <h3>Cómo reservar</h3>
+                <ul>
+                    <li>Escríbenos por WhatsApp con tus fechas y número de huéspedes; te confirmamos disponibilidad y tarifa directamente.</li>
+                    <li>Check-in: 3:00 PM · Check-out: 11:00 AM.</li>
+                    <li>Aceptamos efectivo, transferencias bancarias y pagos por Nequi.</li>
+                    <li>Consulta con nosotros sobre depósito y política de cancelación al momento de reservar.</li>
+                </ul>
+            </div>
         </section>
 
         <section id="faq" class="faq-section">
@@ -535,69 +813,29 @@
         </section>
     </main>
 
-    <footer role="contentinfo">
-        <p>&copy; 2025 Cabañas Mi Pequeño Paraiso. Todos los derechos reservados.</p>
+    <footer>
+        <p>&copy; 2026 Cabañas Mi Pequeño Paraíso. Todos los derechos reservados.</p>
         <div class="social-links">
-            <a href="https://www.facebook.com/p/Cabañas-Mi-pequeño-paraíso-Playa-Blanca-100063705289407/" target="_blank" class="social-link">
+            <a href="https://www.facebook.com/p/Cabañas-Mi-pequeño-paraíso-Playa-Blanca-100063705289407/" target="_blank" rel="noopener noreferrer" class="social-link">
                 <i class="fab fa-facebook"></i> Síguenos en Facebook
             </a>
-            <a href="https://www.instagram.com/mipequeno.paraiso" target="_blank" class="social-link">
+            <a href="https://www.instagram.com/mipequeno.paraiso" target="_blank" rel="noopener noreferrer" class="social-link">
                 <i class="fab fa-instagram"></i> Síguenos en Instagram
             </a>
         </div>
         <div id="contact" class="contact-info">
             <h3>Reservas y Contacto</h3>
-            <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/+573015382699" target="_blank">+57 301 538 2699</a></p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" data-cta-location="footer-contact">+57 301 538 2699</a> o <a href="https://wa.me/+573014109986" target="_blank" rel="noopener noreferrer" data-cta-location="footer-contact-2">+57 301 410 9986</a></p>
             <p><i class="fas fa-map-marker-alt"></i> Vía a Bahía de Cispatá, San Antero, Córdoba, Colombia</p>
             <p><i class="fas fa-clock"></i> Abierto 24/7</p>
         </div>
     </footer>
 
     <!-- Add scripts before closing body tag -->
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script>
-        // Popup Gallery Functions
-        function openGallery(galleryId) {
-            const gallery = document.getElementById(galleryId);
-            if (gallery) {
-                gallery.style.display = 'block';
-                document.body.style.overflow = 'hidden';
-                // Add event listeners for closing
-                gallery.addEventListener('click', function(e) {
-                    if (e.target === gallery) {
-                        closeGallery(galleryId);
-                    }
-                });
-            }
-        }
-
-        function closeGallery(galleryId) {
-            const gallery = document.getElementById(galleryId);
-            if (gallery) {
-                gallery.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        }
-
-        // Close gallery when clicking outside
-        document.addEventListener('click', function(event) {
-            if (event.target.classList.contains('popup-gallery')) {
-                event.target.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Close gallery with Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                const galleries = document.querySelectorAll('.popup-gallery');
-                galleries.forEach(gallery => {
-                    gallery.style.display = 'none';
-                });
-                document.body.style.overflow = '';
-            }
-        });
-    </script>
+    <script src="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js"></script>
+    <script src="assets/js/scripts.js?v=3"></script>
+    <div class="sticky-cta-mobile">
+        <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="sticky-mobile"><i class="fab fa-whatsapp"></i> Reserva Ahora</a>
+    </div>
 </body>
 </html> 
