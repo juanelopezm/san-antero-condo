@@ -2406,3 +2406,13 @@ main section[id],
         padding: 0.3rem;
     }
 }
+
+#sunsets .gallery-grid {
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+    main #tours .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
