@@ -2,6 +2,12 @@
 <html lang="es" dir="ltr">
 <head>
     <meta charset="UTF-8">
+    <!-- Served for any missing URL at any depth, so relative links need a fixed base. -->
+    <script>
+        var base = document.createElement('base');
+        base.href = location.hostname.endsWith('github.io') ? '/san-antero-condo/' : '/';
+        document.head.appendChild(base);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
     <title>Página no encontrada · Page not found — Cabañas Mi Pequeño Paraíso</title>

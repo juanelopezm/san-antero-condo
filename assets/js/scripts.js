@@ -84,7 +84,8 @@
     }
 
     function todayISO() {
-        return new Date().toISOString().slice(0, 10);
+        // Property-local date: UTC is already tomorrow in the Colombian evening.
+        return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
     }
 
     function buildWhatsAppText(locale, data) {
@@ -92,10 +93,15 @@
         const priceLine = price
             ? (locale === 'en' ? ` (rate shown: ${price})` : ` (tarifa mostrada: ${price})`)
             : '';
-        if (locale === 'en') {
-            return `Hello! I'm interested in booking Apartment ${apartmentId || ''} from ${checkin || 'N/A'} to ${checkout || 'N/A'} for ${guests || 'N/A'} guests.${priceLine}`.trim();
+        if (!checkin) {
+            return locale === 'en'
+                ? "Hello! I'd like information about availability and rates."
+                : '¡Hola! Quisiera información sobre disponibilidad y tarifas.';
         }
-        return `¡Hola! Estoy interesado en reservar el Apartamento ${apartmentId || ''} del ${checkin || 'N/A'} al ${checkout || 'N/A'} para ${guests || 'N/A'} personas.${priceLine}`.trim();
+        if (locale === 'en') {
+            return `Hello! I'm interested in booking ${apartmentId ? `Apartment ${apartmentId}` : 'an apartment'} from ${checkin} to ${checkout} for ${guests} guests.${priceLine}`.trim();
+        }
+        return `¡Hola! Estoy interesado en reservar ${apartmentId ? `el Apartamento ${apartmentId}` : 'un apartamento'} del ${checkin} al ${checkout} para ${guests} personas.${priceLine}`.trim();
     }
 
     function getLocale() {
@@ -150,7 +156,11 @@
 
     function showFormErrors(form, errors) {
         const box = ensureFormErrorBox(form);
-        box.innerHTML = errors.map((e) => `<p>${e}</p>`).join('');
+        box.replaceChildren(...errors.map((e) => {
+            const p = document.createElement('p');
+            p.textContent = e;
+            return p;
+        }));
         box.hidden = errors.length === 0;
     }
 
@@ -178,7 +188,7 @@
             // PRD-007: only counts genuinely valid submissions (past the errors.length
             // check above) — a rejected submission isn't a real funnel event.
             trackEvent('availability_submit', { apartment: apartmentId || 'any', guests });
-            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
         });
     }
 
@@ -188,6 +198,7 @@
         a.className = 'whatsapp-float';
         a.href = `https://wa.me/${getPhoneForLocale()}?text=${encodeURIComponent(buildWhatsAppText(getLocale(), {}))}`;
         a.target = '_blank';
+        a.rel = 'noopener noreferrer';
         a.setAttribute('aria-label', 'WhatsApp');
         a.dataset.ctaLocation = 'floating_button';
         a.innerHTML = '<i class="fab fa-whatsapp"></i>';

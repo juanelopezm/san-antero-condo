@@ -123,7 +123,14 @@ header {
 
 .swiper-container {
     width: 100%;
-    height: calc(100vh - 60px); /* Subtract header height */
+}
+
+/* Slides grow with their content: a fixed height hid the booking form's submit
+   button on phones. Two classes are needed to beat Swiper's own height rule. */
+.swiper-container .swiper-slide {
+    height: auto;
+    min-height: calc(100vh - 60px); /* Subtract header height */
+    padding: 1.5rem 0 3rem;
 }
 
 .swiper-slide {

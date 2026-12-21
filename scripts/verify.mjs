@@ -34,12 +34,7 @@ function read(rel) {
 
 function isLocalRef(url) {
   return url &&
-    !/^(https?:)?\/\//.test(url) &&
-    !url.startsWith('data:') &&
-    !url.startsWith('mailto:') &&
-    !url.startsWith('tel:') &&
-    !url.startsWith('#') &&
-    !url.startsWith('javascript:');
+    !/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url);
 }
 
 function normalizeRef(url) {
