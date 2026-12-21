@@ -82,7 +82,7 @@ body {
     color: var(--text-color);
     margin: 0;
     padding: 0;
-    background: var(--light-bg);
+    background: #fdf1d9; /* Sand */
 }
 
 /* PRD-006: explicit, high-contrast focus ring — the default browser outline can
@@ -103,7 +103,7 @@ header {
     /* PRD-006: 0.92 (was 0.8) so contrast holds regardless of what photo is
        behind the blur — a translucent bar over a busy background has no fixed
        contrast ratio, axe measured 1.72:1 against a mid-tone frame at 0.8. */
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 250, 240, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -134,7 +134,7 @@ header {
     padding-top: 60px; /* Add padding to account for fixed header */
     position: relative;
     overflow: hidden;
-    background: #000;
+    background: #fdf1d9;
 }
 
 .swiper-container {
@@ -1572,4 +1572,162 @@ section h2 {
         transition-duration: 0.001ms !important;
         scroll-behavior: auto !important;
     }
-} 
+}
+
+/* ==========================================================================
+   Warm beach theme: carries the look of the sign outside the house (blue
+   lettering, sand, sunset, palms) through the whole page.
+   ========================================================================== */
+
+/* Wave where the hero meets the sand */
+.hero-section::after {
+    content: '';
+    display: block;
+    height: 44px;
+    background: #fdf1d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v18c-150 26-300 26-450 8S450 4 300 20 80 40 0 24z' fill='%237dd3fc'/%3E%3Cpath d='M0 0h1200v8c-150 24-300 22-450 6S450-4 300 10 80 28 0 14z' fill='%230284c7'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+main section,
+main section.pricing-section,
+main section.faq-section,
+main section.highlight-section {
+    background: #fffaf0;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px rgba(146, 84, 14, 0.12);
+}
+
+main section > h2,
+main .gallery > h2 {
+    font-family: Pacifico, cursive;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #0062d6;
+}
+
+/* Sunset underline */
+main section > h2::after {
+    content: '';
+    display: block;
+    width: 90px;
+    height: 5px;
+    margin: 0.4rem auto 0;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #f59e0b, #f97316, #ec4899);
+}
+
+main section h3,
+main section h4 {
+    color: #075985;
+}
+
+.apartment-type,
+.apartment-type.highlight,
+.amenities-column,
+.attraction-category,
+.event-card,
+.how-to-book {
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(146, 84, 14, 0.1);
+}
+
+main .apartment {
+    background: #fff8e8;
+    border-radius: 16px;
+}
+
+.attraction-item,
+.amenities-column li,
+.feature-item,
+.review-card,
+.faq-item {
+    background: #fff8e8;
+    border: 0;
+    border-left: 4px solid var(--accent-color);
+    border-radius: 12px;
+}
+
+main .attraction-item p:last-child {
+    color: var(--primary-text);
+}
+
+.features i,
+.feature-item i,
+.amenities-column i,
+.attraction-category i,
+.review-content i {
+    color: #c2410c;
+}
+
+/* Same-size, rounded photos so the gallery reads as one set */
+.gallery-item img,
+.island-tour .gallery-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.gallery-item video,
+.location-image,
+.event-card img {
+    border-radius: 16px;
+}
+
+main .cta-button:not(.primary) {
+    background: #fff;
+}
+
+body > footer {
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 1rem 6rem;
+    background: linear-gradient(180deg, #0369a1, #0c4a6e);
+}
+
+body > footer::before,
+body > footer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 160px;
+    height: 120px;
+    background: url('../images/palma.png') no-repeat right top / contain;
+}
+
+body > footer::after {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+body > footer > * {
+    position: relative;
+    z-index: 1;
+}
+
+body > footer .contact-info {
+    max-width: 700px;
+    margin: 1.5rem auto 0;
+    background: rgba(8, 47, 73, 0.6);
+    border-radius: 18px;
+}
+
+@media (max-width: 768px) {
+    main section {
+        padding: 1.75rem 1rem;
+    }
+
+    footer {
+        padding-top: 6rem;
+    }
+
+    footer::before,
+    footer::after {
+        width: 120px;
+        height: 90px;
+    }
+}
