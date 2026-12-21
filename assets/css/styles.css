@@ -1262,6 +1262,23 @@ section[id] {
     margin-top: 2rem;
 }
 
+.tour-video {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 1.25rem auto;
+    border-radius: 16px;
+}
+
+.tour-note {
+    margin-top: 1rem;
+}
+
+.island-tour .tour-note + .cta-button {
+    margin-top: 1rem;
+}
+
 .attractions-video {
     margin-top: 2rem;
     text-align: center;
