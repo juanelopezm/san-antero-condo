@@ -10,8 +10,8 @@
     // two numbers; +573015382699 was already used by 18 of 20 wa.me links.
     var BOOKING_PHONE = '+573015382699';
 
-    // Studios (101-104) sleep up to 5; apartments (201-202) sleep up to 10 (matches hero copy).
-    var UNIT_CAPACITY = { '101': 5, '102': 5, '103': 5, '104': 5, '201': 10, '202': 10 };
+    // Studios sleep 5 or 6 depending on the unit; allow 6 for all until the owner says which is which.
+    var UNIT_CAPACITY = { '101': 6, '102': 6, '103': 6, '104': 6, '201': 10, '202': 10 };
     var MAX_GUESTS_ANY_UNIT = 10;
 
     var pricingByUnit = null; // populated by loadPricing() if assets/data/pricing.json has usable numbers
