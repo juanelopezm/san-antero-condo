@@ -1736,6 +1736,19 @@ main .apartment h4 {
     text-align: center;
 }
 
+.private-badge {
+    width: fit-content;
+    margin: 0 auto 1.25rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 24px;
+    background: #075985;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
 .section-lede {
     max-width: 720px;
     margin: 0 auto 2rem;
