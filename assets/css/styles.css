@@ -2412,6 +2412,7 @@ main section[id],
 }
 
 @media (min-width: 1024px) {
+    main #sunsets .gallery-grid,
     main #tours .gallery-grid {
         grid-template-columns: repeat(3, 1fr);
     }
