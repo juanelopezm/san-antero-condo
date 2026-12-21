@@ -128,12 +128,16 @@ direct `curl`, HTTP 403 at the proxy), and Lighthouse would score those as faile
 requests rather than reflect real-world performance. Recommend the owner or CI run
 `npx lighthouse` against the deployed Pages URL after this merges.
 
+**2026-12-21 update:** the owner supplied new apartment and terrace tours and asked
+for them at original quality with audio (3-7 MB each). They are not re-encoded, so
+`mediaBudget` stays a warning. `preload="none"` means nothing downloads before play.
+
 ## Acceptance criteria
 
 - [x] No referenced video downloads on initial load (`preload="none"` + `poster`; confirmed via headless-browser network monitoring — 0 `.mp4` requests pre-play)
 - [x] All referenced images ≤ 500 KB except at most the first hero image (≤ 800 KB) — all were already compliant
 - [x] Swiper CDN URLs are version-pinned (`@14.0.1`, verified against the real npm package before pinning)
 - [ ] Lighthouse mobile performance score ≥ 80 on the ES home page — not measurable in this sandbox (network policy blocks the CDN dependencies); flagged for the owner/CI to run post-deploy
-- [x] `node scripts/verify.mjs` passes including the new media-budget check (one documented warning: `201.mp4` at 3.7 MB)
+- [x] `node scripts/verify.mjs` passes including the new media-budget check (documented warnings: the owner-supplied tours)
 - [x] ES and EN pages remain in parity
 - [x] `docs/BACKLOG.md` row updated to Done with the completing commit hash

@@ -568,11 +568,19 @@ h2 {
 }
 
 /* Apartments Section */
-#apartments {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 4rem;
-    padding: 2rem;
+
+/* One card per floor, with its apartments side by side */
+.apartment-type:not(.highlight) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.apartment-type:not(.highlight) > h3,
+.apartment-type:not(.highlight) > .apartment-description {
+    flex: 0 0 100%;
+    margin-bottom: 0;
 }
 
 .apartment {
@@ -581,21 +589,28 @@ h2 {
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s ease;
-    margin-bottom: 3rem;
-    padding: 2rem;
+    flex: 1 1 210px;
+    max-width: 340px;
+    padding: 1rem;
 }
 
 .apartment:hover {
     transform: translateY(-6px);
 }
 
-.apartment img,
-.apartment video {
+.apartment video,
+.terrace-video video {
     width: 100%;
-    height: 250px;
+    height: auto;
+    aspect-ratio: 9 / 16; /* The tours are filmed vertically */
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.terrace-video {
+    max-width: 340px;
+    margin: 0 auto;
 }
 
 .apartment h3 {
@@ -1210,6 +1225,42 @@ section[id] {
         font-size: 0.95rem;
         justify-content: center;
     }
+}
+
+.island-tour {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.island-tour ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0 2rem;
+    list-style: none;
+}
+
+.island-tour li {
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    background: #e0f2fe;
+    color: #075985;
+    font-weight: 600;
+}
+
+.island-tour .gallery-item img {
+    height: 240px;
+    object-fit: cover;
+}
+
+.island-tour .cta-button {
+    margin-top: 2rem;
+}
+
+.attractions-video {
+    margin-top: 2rem;
+    text-align: center;
 }
 
 /* First slide: matches the sign outside the house (beach, sunset, blue lettering) */
