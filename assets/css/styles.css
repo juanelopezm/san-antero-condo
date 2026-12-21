@@ -1122,6 +1122,24 @@ footer p {
     }
 }
 
+/* Scam notice */
+.scam-notice {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem 1.25rem;
+    background: #fef3c7;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    color: #78350f;
+    text-align: center;
+}
+
+.scam-notice a {
+    color: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 /* Pricing Section */
 .pricing-section {
     text-align: center;
