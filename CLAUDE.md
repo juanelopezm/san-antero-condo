@@ -61,7 +61,7 @@ summary, and move on — never invent prices, phone numbers, or reviews.
   after CSS changes, sanity-check WebKit (`-webkit-backdrop-filter`, path
   resolution). This is also why `.stylelintrc.json` disables
   `property-no-vendor-prefix` — don't let a linter or `--fix` strip that prefix.
-- The hero jacuzzi slide uses `jacuzzi-hero.jpg`, `jacuzzi.jpg` with every face blurred
+- The hero jacuzzi slide uses `jacuzzi-hero.jpg`, a guest photo with every face blurred
   (bottles and glasses removed too). Owner's rule for photos and videos: people may
   appear, faces may not, not even in profile. The sign covers the blur, so keep it
   over the faces at every screen width.
