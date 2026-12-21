@@ -3,6 +3,22 @@
    before it can even request the actual font files. Covers Spanish accents/ñ (all
    within U+0000-00FF). */
 @font-face {
+    font-family: Pacifico;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/pacifico-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Bowlby One';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/bowlby-one-400.woff2') format('woff2');
+}
+
+@font-face {
     font-family: Poppins;
     font-style: normal;
     font-weight: 400;
@@ -1193,6 +1209,130 @@ section[id] {
     .hero-section .hero-features span {
         font-size: 0.95rem;
         justify-content: center;
+    }
+}
+
+/* First slide: matches the sign outside the house (beach, sunset, blue lettering) */
+.swiper-slide.hero-house {
+    background-position: center bottom;
+}
+
+/* Palm leaves in both top corners */
+.swiper-slide.hero-house::before,
+.swiper-slide.hero-house::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 266px;
+    height: 200px;
+    background: url('../images/palma.png') no-repeat right top / contain;
+    z-index: 1;
+}
+
+.swiper-slide.hero-house::after {
+    inset: 0 auto auto 0;
+    transform: scaleX(-1);
+}
+
+.hero-section .hero-house .hero-content {
+    padding: 0 1rem;
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #111827;
+}
+
+.hero-badge {
+    display: block;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto -1.5rem;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.hero-section .hero-house h1 {
+    position: relative;
+    margin-bottom: 0.75rem;
+    font-size: 4.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #0073f0;
+    text-shadow: 5px 0 0 #fff, -5px 0 0 #fff, 0 5px 0 #fff, 0 -5px 0 #fff, 3.5px 3.5px 0 #fff, -3.5px 3.5px 0 #fff, 3.5px -3.5px 0 #fff, -3.5px -3.5px 0 #fff, 4.6px 1.9px 0 #fff, -4.6px 1.9px 0 #fff, 4.6px -1.9px 0 #fff, -4.6px -1.9px 0 #fff, 1.9px 4.6px 0 #fff, -1.9px 4.6px 0 #fff, 1.9px -4.6px 0 #fff, -1.9px -4.6px 0 #fff;
+}
+
+.hero-house h1 span {
+    display: block;
+}
+
+.hero-house .logo-small {
+    font-family: Poppins, system-ui, sans-serif;
+    font-size: 0.35em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-house .logo-script {
+    position: relative;
+    z-index: 1;
+    font-family: Pacifico, cursive;
+    line-height: 1.35;
+}
+
+.hero-house .logo-block {
+    margin-top: -0.06em;
+    font-family: 'Bowlby One', Impact, sans-serif;
+    font-size: 1.15em;
+    text-transform: uppercase;
+}
+
+.hero-section .hero-house .tagline {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff, 1.4px 1.4px 0 #fff, -1.4px 1.4px 0 #fff, 1.4px -1.4px 0 #fff, -1.4px -1.4px 0 #fff, 1.8px 0.8px 0 #fff, -1.8px 0.8px 0 #fff, 1.8px -0.8px 0 #fff, -1.8px -0.8px 0 #fff, 0.8px 1.8px 0 #fff, -0.8px 1.8px 0 #fff, 0.8px -1.8px 0 #fff, -0.8px -1.8px 0 #fff;
+}
+
+.hero-panel {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 15px;
+}
+
+.hero-house .hero-features i {
+    color: #b45309;
+}
+
+.hero-house .form-field label {
+    color: var(--text-color);
+    text-shadow: none;
+}
+
+.hero-house .form-field input,
+.hero-house .form-field select {
+    border: 1px solid #64748b;
+}
+
+@media (max-width: 768px) {
+    .swiper-slide.hero-house::before,
+    .swiper-slide.hero-house::after {
+        width: 130px;
+        height: 98px;
+    }
+
+    .hero-badge {
+        width: 116px;
+        height: 116px;
+        margin-bottom: -0.75rem;
+        border-width: 4px;
+    }
+
+    .hero-section .hero-house h1 {
+        font-size: clamp(2.6rem, 13.5vw, 4rem);
+        text-shadow: 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff, 2.1px 2.1px 0 #fff, -2.1px 2.1px 0 #fff, 2.1px -2.1px 0 #fff, -2.1px -2.1px 0 #fff, 2.8px 1.1px 0 #fff, -2.8px 1.1px 0 #fff, 2.8px -1.1px 0 #fff, -2.8px -1.1px 0 #fff, 1.1px 2.8px 0 #fff, -1.1px 2.8px 0 #fff, 1.1px -2.8px 0 #fff, -1.1px -2.8px 0 #fff;
     }
 }
 
