@@ -20,7 +20,7 @@ const ENFORCE = {
   seoFiles: true,          // PRD-003: sitemap/robots/404/favicon/manifest exist (Done)
 };
 
-// Official numbers, both confirmed by the owner. +573015382699 is the primary for every CTA.
+// Official numbers, both confirmed by the owner. The hero button uses +573014109986.
 const ALLOWED_PHONES = new Set(['573015382699', '573014109986']);
 
 const PAGES = ['index.html', 'en/index.html'];

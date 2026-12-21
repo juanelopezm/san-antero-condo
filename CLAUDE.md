@@ -39,8 +39,8 @@ scripts/serve.sh    Local preview matching the Pages layout
   a leading `/` breaks production. Remember CSS `url()` resolves relative to the
   CSS file (`../images/...` from `assets/css/`), not the page.
 - **WhatsApp numbers** only from the allowlist in `scripts/verify.mjs`
-  (`+573015382699` primary, used by every CTA; `+573014109986` second official
-  number, listed in the anti-scam notice).
+  (`+573015382699` primary; `+573014109986` second official number, used by
+  the hero button and listed in the anti-scam notice and footer contact).
 - **No build step, no frameworks, no runtime dependencies.** `package.json` exists
   only for npx-run dev tooling. Never commit `node_modules` or add a bundler.
 - **Bilingual parity**: same section ids in the same order on both pages

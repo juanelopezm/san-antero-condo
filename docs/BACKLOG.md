@@ -29,7 +29,8 @@ Agents: when you hit one of these, don't guess — leave the item flagged and no
 in your completion summary.
 
 - [x] WhatsApp numbers: the owner confirmed `+573014109986` is also official. It is
-      listed in the anti-scam notice; every CTA still uses `+573015382699`. (PRD-004)
+      used by the hero button and listed in the anti-scam notice and footer contact;
+      every other CTA uses `+573015382699`. (PRD-004)
 - [ ] Real pricing per unit/season for `pricing.json` (PRD-004)
 - [ ] Analytics: **applied default** — instrumentation built for GA4 (per this
       PRD's own recommendation), fully inert until a real Measurement ID
