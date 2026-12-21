@@ -192,6 +192,28 @@ if (!existsSync(join(ROOT, pricingPath))) {
   }
 }
 
+// --- 8. Security: target="_blank" must carry rel="noopener" -----------------
+// Reverse-tabnabbing: without it, the opened page can redirect this tab via
+// window.opener. Found and fixed sitewide in a 2026-12-21 security sweep —
+// see SECURITY.md.
+for (const page of PAGES) {
+  const html = pageHtml[page];
+  if (!html) continue;
+  for (const m of html.matchAll(/<a\s+[^>]*target="_blank"[^>]*>/g)) {
+    if (!/rel="[^"]*noopener/.test(m[0])) {
+      errors.push(`${page}: <a target="_blank"> without rel="noopener" (reverse-tabnabbing risk): ${m[0].slice(0, 80)}...`);
+    }
+  }
+}
+if (existsSync(join(ROOT, '404.html'))) {
+  const html404 = read('404.html');
+  for (const m of html404.matchAll(/<a\s+[^>]*target="_blank"[^>]*>/g)) {
+    if (!/rel="[^"]*noopener/.test(m[0])) {
+      errors.push(`404.html: <a target="_blank"> without rel="noopener": ${m[0].slice(0, 80)}...`);
+    }
+  }
+}
+
 // --- Report -------------------------------------------------------------------
 for (const w of warnings) console.log(`WARN  ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);
