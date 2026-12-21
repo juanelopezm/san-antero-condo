@@ -5,18 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="only light">
     <meta name="darkreader-lock">
-    <meta name="description" content="Cabañas Mi Pequeño Paraíso - Alojamiento de lujo frente al mar en San Antero, Córdoba. Apartamentos con vista al océano, piscina privada, jacuzzi y comodidades modernas, con capacidad de hasta 10 personas por apartamento. Perfecto para vacaciones familiares y eventos.">
+    <meta name="description" content="Cabañas Mi Pequeño Paraíso - Alojamiento en Playa Blanca, San Antero, Córdoba. Terraza privada con jacuzzi y vista al mar, piscina en el condominio y cocina en cada apartamento, con capacidad de hasta 10 personas por apartamento. Perfecto para vacaciones familiares y eventos.">
     <meta name="keywords" content="cabañas san antero, córdoba colombia, vacaciones playa, alojamiento lujo, piscina, jacuzzi, apartamentos, vista al mar, vacaciones familiares, eventos">
     <meta name="author" content="Cabañas Mi Pequeño Paraíso">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Cabañas Mi Pequeño Paraíso - Alojamiento de Lujo en San Antero">
-    <meta property="og:description" content="Alojamiento de lujo frente al mar con vistas al océano, piscina privada y comodidades modernas. Perfecto para familias y grupos, con capacidad de hasta 10 personas por apartamento.">
-    <meta property="og:image" content="https://juanelopezm.github.io/san-antero-condo/assets/images/atardecer.jpg">
+    <meta property="og:title" content="Cabañas Mi Pequeño Paraíso - Playa Blanca, San Antero">
+    <meta property="og:description" content="Terraza privada con jacuzzi y vista al mar, solo para los huéspedes de la casa. Hasta 10 personas por apartamento. Reserva directo por WhatsApp.">
+    <meta property="og:image" content="https://san-antero-condo.vercel.app/assets/images/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://juanelopezm.github.io/san-antero-condo/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CO">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://juanelopezm.github.io/san-antero-condo/assets/images/atardecer.jpg">
+    <meta name="twitter:image" content="https://san-antero-condo.vercel.app/assets/images/compartir.jpg">
     <meta name="geo.region" content="CO-COR">
     <meta name="geo.placename" content="San Antero, Córdoba">
     <link rel="canonical" href="https://juanelopezm.github.io/san-antero-condo/">
@@ -31,14 +33,14 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preload" href="assets/css/styles.css?v=14" as="style">
+    <link rel="preload" href="assets/css/styles.css?v=15" as="style">
     <link rel="preload" href="assets/images/playa.jpeg" as="image">
     <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css" as="style">
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" as="script">
     <title>Cabañas Mi Pequeño Paraíso - Tu Paraíso en Playa Blanca, San Antero</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="assets/css/styles.css?v=15">
     <!-- Font Awesome loaded async (PRD-002): preload + onload swap so its CSS
          doesn't block first render; icons pop in a beat later instead of
          delaying the page. -->
@@ -108,6 +110,13 @@
 <body>
     <header>
         <nav aria-label="Navegación principal">
+            <ul class="quick-links">
+                <li><a href="#terrace">Terraza</a></li>
+                <li><a href="#apartments">Apartamentos</a></li>
+                <li><a href="#tours">Paseos</a></li>
+                <li><a href="#photos">Fotos</a></li>
+                <li><a href="#location">Ubicación</a></li>
+            </ul>
             <div class="language-selector" role="region" aria-label="Selector de idioma">
                 <a href="#" class="active">Español</a> |
                 <a href="en/index.html">English</a>
@@ -552,7 +561,7 @@
                     </div>
                 </div>
             </div>
-            <div class="island-tour">
+            <div class="island-tour" id="tours">
                 <h3><i class="fas fa-tree"></i> Tour por los manglares</h3>
                 <p>Sal en lancha entre los manglares y mira de cerca las aves que viven en ellos: fragatas de pecho rojo, cormoranes y aves marinas. En este paseo también vimos una tortuga.</p>
                 <video class="tour-video" controls aria-label="Video del tour por los manglares: aves marinas y una tortuga" preload="none" poster="assets/images/manglar-tour-poster.jpg" width="1280" height="720">
@@ -668,7 +677,7 @@
             </div>
         </section>
 
-        <section class="gallery" aria-labelledby="photos-heading">
+        <section id="photos" class="gallery" aria-labelledby="photos-heading">
             <h2 id="photos-heading">Galería de Fotos</h2>
             <div class="gallery-grid">
                 <div class="gallery-item">

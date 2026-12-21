@@ -113,7 +113,9 @@ header {
 }
 
 .language-selector {
+    flex: none;
     text-align: right;
+    white-space: nowrap;
     padding: 0.5rem 2rem;
 }
 
@@ -2337,5 +2339,70 @@ body > footer .contact-info {
     .photo-viewer-next {
         top: 50%;
         bottom: auto;
+    }
+}
+
+/* Quick links in the top bar; on phones they scroll sideways */
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.quick-links {
+    display: flex;
+    flex: 1;
+    gap: 0.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0.5rem 0 1.5rem;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+}
+
+.quick-links::-webkit-scrollbar {
+    display: none;
+}
+
+.quick-links a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 999px;
+    color: #075985;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.quick-links a:hover,
+.quick-links a:focus-visible {
+    background: #e0f2fe;
+}
+
+main section[id],
+#tours {
+    scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+    .quick-links {
+        padding-left: 0.5rem;
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+
+    .quick-links a {
+        padding: 0.6rem 0.4rem;
+        font-size: 0.9rem;
+    }
+
+    .language-selector {
+        padding: 0.5rem 0.5rem 0.5rem 0;
+        font-size: 0.85rem;
+    }
+
+    .language-selector a {
+        padding: 0.3rem;
     }
 }
