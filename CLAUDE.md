@@ -61,10 +61,10 @@ summary, and move on — never invent prices, phone numbers, or reviews.
   after CSS changes, sanity-check WebKit (`-webkit-backdrop-filter`, path
   resolution). This is also why `.stylelintrc.json` disables
   `property-no-vendor-prefix` — don't let a linter or `--fix` strip that prefix.
-- The hero jacuzzi slide uses `jacuzzi-hero.jpg`, a guest photo with every face blurred
-  (bottles and glasses removed too). Owner's rule for photos and videos: people may
-  appear, faces may not, not even in profile. The sign covers the blur, so keep it
-  over the faces at every screen width.
+- The hero jacuzzi slide uses `jacuzzi-hero.jpg`, a guest photo with each face blurred in
+  the file itself and extra sky added on top for the sign. Owner's rule for photos and
+  videos: people may appear, faces may not, not even in profile. Keep the sign and the
+  button off the tub at every screen width.
 - `styles.css?v=N` cache-busting: bump the version on both pages together when
   changing the stylesheet.
 - Some translations differ in nuance, not just language — read the EN text, don't
