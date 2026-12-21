@@ -1129,6 +1129,79 @@ footer p {
     }
 }
 
+/* Scroll cue: on phones the hero fills the screen, so nothing hints at more content */
+.scroll-cue {
+    display: none;
+}
+
+section[id] {
+    scroll-margin-top: 80px; /* Clear the fixed header */
+}
+
+@media (max-width: 768px) {
+    .scroll-cue {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        position: fixed;
+        inset: auto 0 78px;
+        z-index: 1000;
+        padding: 0.7rem 0.75rem;
+        background: #fff;
+        border-top: 3px solid var(--accent-color);
+        color: var(--primary-text);
+        font-weight: 700;
+        font-size: clamp(0.8rem, 4vw, 1rem);
+        white-space: nowrap;
+        text-decoration: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .scroll-cue::after {
+        content: '\2193';
+        font-size: 1.5rem;
+        line-height: 1;
+        animation: scroll-cue-bounce 1.2s ease-in-out infinite;
+    }
+
+    .scroll-cue.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .hero-section .hero-content {
+        padding: 1.25rem 1rem;
+    }
+
+    .hero-section .hero-content h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-section .tagline {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-section .hero-features {
+        gap: 0.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-section .hero-features span {
+        font-size: 0.95rem;
+        justify-content: center;
+    }
+}
+
+@keyframes scroll-cue-bounce {
+    50% {
+        transform: translateY(6px);
+    }
+}
+
 /* Scam notice */
 .scam-notice {
     max-width: 900px;

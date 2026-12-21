@@ -271,7 +271,16 @@
         });
     }
 
+    function attachScrollCue() {
+        const cue = document.querySelector('.scroll-cue');
+        if (!cue) return;
+        const update = () => cue.classList.toggle('is-hidden', window.scrollY > 60);
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        attachScrollCue();
         initAnalytics();
         initHeroCarousel();
         attachAvailabilityHandler();
