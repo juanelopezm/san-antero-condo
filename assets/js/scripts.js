@@ -286,7 +286,72 @@
         update();
     }
 
+    // Tap a photo to see it large; arrows, swipe or the keyboard move through its set.
+    function initPhotoViewer() {
+        const sets = Array.from(document.querySelectorAll('.gallery-grid, .terrace-moments'))
+            .map((set) => Array.from(set.querySelectorAll('img'))).filter((set) => set.length);
+        if (!sets.length || typeof HTMLDialogElement === 'undefined') return;
+        const es = getLocale() === 'es';
+        const dialog = document.createElement('dialog');
+        dialog.className = 'photo-viewer';
+        dialog.setAttribute('aria-label', es ? 'Foto ampliada' : 'Enlarged photo');
+        const button = (name, symbol, label) => {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'photo-viewer-' + name;
+            el.textContent = symbol;
+            el.setAttribute('aria-label', label);
+            return el;
+        };
+        const image = document.createElement('img');
+        const caption = document.createElement('p');
+        caption.setAttribute('aria-live', 'polite');
+        const close = button('close', '\u00d7', es ? 'Cerrar' : 'Close');
+        const prev = button('prev', '\u2039', es ? 'Foto anterior' : 'Previous photo');
+        const next = button('next', '\u203a', es ? 'Foto siguiente' : 'Next photo');
+        dialog.append(image, caption, prev, next, close);
+        document.body.appendChild(dialog);
+
+        let set = [];
+        let index = 0;
+        const show = (i) => {
+            index = (i + set.length) % set.length;
+            image.src = set[index].currentSrc || set[index].src;
+            image.alt = set[index].alt;
+            caption.textContent = `${set[index].alt} (${index + 1}/${set.length})`;
+        };
+        prev.addEventListener('click', () => show(index - 1));
+        next.addEventListener('click', () => show(index + 1));
+        close.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') show(index - 1);
+            if (e.key === 'ArrowRight') show(index + 1);
+        });
+        let startX = null;
+        dialog.addEventListener('touchstart', (e) => {
+            startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+        }, { passive: true });
+        dialog.addEventListener('touchend', (e) => {
+            if (startX === null) return;
+            const moved = e.changedTouches[0].clientX - startX;
+            if (Math.abs(moved) > 45) show(index + (moved < 0 ? 1 : -1));
+            startX = null;
+        });
+
+        sets.forEach((photos) => photos.forEach((photo, i) => {
+            const open = document.createElement('button');
+            open.type = 'button';
+            open.className = 'photo-open';
+            open.setAttribute('aria-label', (es ? 'Ampliar foto: ' : 'Enlarge photo: ') + photo.alt);
+            photo.replaceWith(open);
+            open.appendChild(photo);
+            open.addEventListener('click', () => { set = photos; show(i); dialog.showModal(); });
+        }));
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        initPhotoViewer();
         attachScrollCue();
         initAnalytics();
         initHeroCarousel();

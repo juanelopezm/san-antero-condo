@@ -2250,3 +2250,92 @@ body > footer .contact-info {
         text-align: center;
     }
 }
+
+/* Photo viewer: tap any gallery photo to see it large */
+.photo-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    cursor: zoom-in;
+}
+
+.photo-open:focus-visible {
+    outline: 3px solid #0369a1;
+    outline-offset: 3px;
+}
+
+.photo-viewer {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 4rem 0.75rem 1rem;
+    border: 0;
+    background: #082f49;
+}
+
+.photo-viewer[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-viewer img {
+    min-height: 0;
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.photo-viewer p {
+    margin: 0.75rem 3.5rem;
+    color: #fff;
+    text-align: center;
+}
+
+.photo-viewer button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #075985;
+    font-size: 1.9rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.photo-viewer button:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+.photo-viewer-close {
+    top: 0.75rem;
+    right: 0.75rem;
+}
+
+.photo-viewer-prev {
+    bottom: 1rem;
+    left: 0.75rem;
+}
+
+.photo-viewer-next {
+    right: 0.75rem;
+    bottom: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .photo-viewer-prev,
+    .photo-viewer-next {
+        top: 50%;
+        bottom: auto;
+    }
+}
