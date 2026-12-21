@@ -6,7 +6,7 @@
 ## What this project is
 
 A **bilingual (Spanish/English) static marketing and booking-lead website** for
-*Cabañas Mi Pequeño Paraíso*: 4 studio apartments (101–104, up to 5 guests each) and
+*Cabañas Mi Pequeño Paraíso*: 4 studio apartments (101–104, 5 or 6 guests depending on the unit) and
 2 full apartments (201–202, up to 10 guests each) inside a beachfront condominium in
 Playa Blanca, San Antero, Córdoba, Colombia.
 
