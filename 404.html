@@ -5,7 +5,7 @@
     <!-- Served for any missing URL at any depth, so relative links need a fixed base. -->
     <script>
         var base = document.createElement('base');
-        base.href = location.hostname.endsWith('github.io') ? '/san-antero-condo/' : '/';
+        base.href = location.pathname.startsWith('/san-antero-condo/') ? '/san-antero-condo/' : '/';
         document.head.appendChild(base);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
