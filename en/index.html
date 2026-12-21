@@ -29,14 +29,14 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preload" href="../assets/css/styles.css?v=8" as="style">
+    <link rel="preload" href="../assets/css/styles.css?v=9" as="style">
     <link rel="preload" href="../assets/images/playa.jpeg" as="image">
     <link rel="preload" href="../assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css" as="style">
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" as="script">
     <title>Cabañas Mi Pequeño Paraíso Cottages - Your Paradise in Playa Blanca, San Antero</title>
-    <link rel="stylesheet" href="../assets/css/styles.css?v=8">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=9">
     <!-- Font Awesome loaded async (PRD-002): preload + onload swap so its CSS
          doesn't block first render; icons pop in a beat later instead of
          delaying the page. -->
@@ -161,32 +161,36 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide hero-jacuzzi" data-bg="../assets/images/jacuzzi.jpg">
+                <div class="swiper-slide hero-photo" data-bg="../assets/images/jacuzzi-hero.jpg">
                     <div class="hero-content">
-                        <h1>Jacuzzi with Ocean View</h1>
-                        <p class="tagline">Relax in our 10-person jacuzzi</p>
+                        <h1><span class="logo-script">Relax in the</span> <span class="logo-block">Jacuzzi</span></h1>
+                        <p class="tagline">10-person jacuzzi with ocean view</p>
+                        <a href="#terrace" class="cta-button primary">
+                            <i class="fas fa-info-circle"></i> See the Terrace
+                        </a>
+                        <div class="hero-panel">
                         <div class="hero-features">
                             <span><i class="fas fa-hot-tub"></i> Jacuzzi with Fountain</span>
                             <span><i class="fas fa-umbrella-beach"></i> Panoramic View</span>
                             <span><i class="fas fa-sun"></i> Private Terrace</span>
                         </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide hero-photo" data-bg="../assets/images/pool1.jpg">
+                    <div class="hero-content">
+                        <h1><span class="logo-script">Enjoy the</span> <span class="logo-block">Pool</span></h1>
+                        <p class="tagline">Pool and common areas for the whole family</p>
                         <a href="#amenities" class="cta-button primary">
                             <i class="fas fa-info-circle"></i> View Amenities
                         </a>
-                    </div>
-                </div>
-                <div class="swiper-slide" data-bg="../assets/images/pool1.jpg">
-                    <div class="hero-content">
-                        <h1>Pool and Common Areas</h1>
-                        <p class="tagline">Enjoy our first-class facilities</p>
+                        <div class="hero-panel">
                         <div class="hero-features">
                             <span><i class="fas fa-swimming-pool"></i> Condominium Pool for adults and children</span>
                             <span><i class="fas fa-couch"></i> Hammock Area</span>
                             <span><i class="fas fa-umbrella-beach"></i> Rest Area</span>
                         </div>
-                        <a href="#amenities" class="cta-button primary">
-                            <i class="fas fa-info-circle"></i> View Amenities
-                        </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -196,12 +200,82 @@
         </div>
     </div>
 
-    <a href="#apartments" class="scroll-cue">See apartments, photos and location</a>
+    <a href="#terrace" class="scroll-cue">See terrace, apartments and photos</a>
 
     <main class="container">
         <aside class="scam-notice" aria-label="Scam warning">
             <p><strong>Don't fall for scams!</strong> Book only through our official WhatsApp numbers: <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" data-cta-location="scam-notice">+57 301 538 2699</a> or <a href="https://wa.me/+573014109986" target="_blank" rel="noopener noreferrer" data-cta-location="scam-notice-2">+57 301 410 9986</a>. Do not book on other websites or through other phone numbers.</p>
         </aside>
+
+        <section id="terrace" aria-labelledby="terrace-heading">
+            <h2 id="terrace-heading">A terrace to fall in love with</h2>
+            <p class="section-lede">The best part of the house is waiting on the third floor: sunshine, sea breeze, a jacuzzi and a kitchen for everyone. This is where your vacation turns into memories.</p>
+            <div class="terrace-layout">
+                <video controls aria-label="Video tour of the terrace" preload="none" poster="../assets/images/terraza-tour-poster.jpg" width="464" height="832">
+                <source src="../assets/images/terraza-tour.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+                    </video>
+                <ul class="terrace-moments">
+                    <li>
+                        <img src="../assets/images/terraza-mar.jpg" alt="Sea view between palm trees from the terrace" width="464" height="464" loading="lazy">
+                        <h3>Watch the sea</h3>
+                        <p>You can see the Caribbean from up here.</p>
+                    </li>
+                    <li>
+                        <img src="../assets/images/terraza-jacuzzi.jpg" alt="Round jacuzzi with fountain on the terrace" width="464" height="464" loading="lazy">
+                        <h3>Slip into the jacuzzi</h3>
+                        <p>With a fountain and room for 10 people.</p>
+                    </li>
+                    <li>
+                        <img src="../assets/images/terraza-sol.jpg" alt="Wooden loungers next to the jacuzzi" width="464" height="464" loading="lazy">
+                        <h3>Soak up the sun</h3>
+                        <p>Loungers under the open sky.</p>
+                    </li>
+                    <li>
+                        <img src="../assets/images/terraza-cocina.jpg" alt="Terrace kitchen with wood-fired stove and grill" width="464" height="464" loading="lazy">
+                        <h3>Cook together</h3>
+                        <p>Wood-fired stove, gas burner and grill.</p>
+                    </li>
+                    <li>
+                        <img src="../assets/images/terraza-comedor.jpg" alt="Long wooden tables under the terrace roof" width="464" height="464" loading="lazy">
+                        <h3>Dine as a group</h3>
+                        <p>Long tables in the evening breeze.</p>
+                    </li>
+                    <li>
+                        <img src="../assets/images/terraza-hamacas.jpg" alt="Hammocks hanging on the terrace" width="464" height="464" loading="lazy">
+                        <h3>Rest in a hammock</h3>
+                        <p>Hammocks in the shade and a TV.</p>
+                    </li>
+                </ul>
+            </div>
+            <p class="section-cta"><a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="terrace"><i class="fab fa-whatsapp"></i> I want to be on this terrace</a></p>
+        </section>
+
+        <section id="why-us" aria-labelledby="why-us-heading">
+            <h2 id="why-us-heading">Why choose us over a hotel?</h2>
+            <div class="why-layout">
+                <img src="../assets/images/casa2.jpeg" alt="White facade of the three-storey house with balconies and terrace" width="1024" height="768" loading="lazy">
+                <ul>
+                    <li>
+                        <h3><i class="fas fa-utensils"></i> Cook what you like</h3>
+                        <p>Every apartment has an equipped kitchen, so you never depend on a restaurant.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-users"></i> Room for the whole family</h3>
+                        <p>Up to 10 people in one apartment, instead of splitting up across hotel rooms.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-swimming-pool"></i> More to enjoy</h3>
+                        <p>A terrace with jacuzzi in the house, and a pool for adults and children in the condominium.</p>
+                    </li>
+                    <li>
+                        <h3><i class="fas fa-comments"></i> You talk to us</h3>
+                        <p>Book directly on WhatsApp, with no middlemen.</p>
+                    </li>
+                </ul>
+            </div>
+            <p class="section-cta"><a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="why-us"><i class="fab fa-whatsapp"></i> Ask about my dates</a></p>
+        </section>
 
         <section id="apartments" aria-labelledby="apartments-heading">
             <h2 id="apartments-heading">Our Apartments</h2>
@@ -317,35 +391,6 @@
                     <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-202">Check Availability</a>
                 </div>
             </div>
-
-            <div class="apartment-type highlight">
-                <h3>Terrace - Third Floor</h3>
-                <p class="apartment-description">A spectacular common space to relax and socialize with an incredible view.</p>
-                <div class="media-gallery terrace-video">
-                    <video controls aria-label="Video tour of the terrace" preload="none" poster="../assets/images/terraza-tour-poster.jpg" width="464" height="832">
-                        <source src="../assets/images/terraza-tour.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-item">
-                        <i class="fas fa-hot-tub"></i>
-                        <p>10-person jacuzzi</p>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-couch"></i>
-                        <p>Hammock area</p>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-restroom"></i>
-                        <p>Full bathroom</p>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-utensils"></i>
-                        <p>Dining tables for everyone</p>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <section id="amenities" aria-labelledby="amenities-heading">
@@ -385,10 +430,10 @@
         <section id="special-events" class="highlight-section">
             <h2>Special Events</h2>
             <div class="event-card">
-                <img src="../assets/images/festival-del-burro.jpg" alt="Poster of the National Donkey Festival, 2025 edition" width="1100" height="1375" loading="lazy">
+                <img src="../assets/images/festival-del-burro.jpg" alt="Poster of the National Donkey Festival, 2026 edition" width="1100" height="1515" loading="lazy">
                 <h3><i class="fas fa-calendar-alt"></i> National Donkey Festival 2027</h3>
                 <p>Don't miss it! The festival takes place every year during Holy Week, which in 2027 runs from March 21 to 28. Book now!</p>
-                <p><small>The poster is from the 2025 edition. The official 2027 program is yet to be confirmed.</small></p>
+                <p><small>The poster is from the 2026 edition. The official 2027 program is yet to be confirmed.</small></p>
                 <a href="#contact" class="cta-button">Book for the Festival</a>
             </div>
         </section>
