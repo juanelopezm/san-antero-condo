@@ -64,11 +64,13 @@
         // PRD-006: an auto-advancing carousel is exactly what prefers-reduced-motion
         // asks sites to stop doing. Controls (prev/next/pagination) still work either way.
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        // eslint-disable-next-line no-new
-        new Swiper('.swiper-container', {
+        const carousel = new Swiper('.swiper-container', {
             direction: 'horizontal',
             loop: true,
-            autoplay: reduceMotion ? false : { delay: 5000, disableOnInteraction: false },
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            speed: reduceMotion ? 0 : 1000,
+            autoplay: reduceMotion ? false : { delay: 7000, disableOnInteraction: true, pauseOnMouseEnter: true },
             pagination: { el: '.swiper-pagination', clickable: true },
             navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
             on: {
@@ -76,6 +78,10 @@
                 slideChangeTransitionStart: function() { applyLazyHeroBackgrounds(this); },
             },
         });
+
+        // Never slide the booking form away while someone is filling it in.
+        const form = document.getElementById('availability-form');
+        if (form && carousel.autoplay) form.addEventListener('focusin', () => carousel.autoplay.stop());
     }
 
     function formatDate(dateStr) {
@@ -162,6 +168,7 @@
             return p;
         }));
         box.hidden = errors.length === 0;
+        if (errors.length) box.scrollIntoView({ block: 'center' });
     }
 
     function attachAvailabilityHandler() {
