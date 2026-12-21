@@ -61,9 +61,9 @@ summary, and move on — never invent prices, phone numbers, or reviews.
   after CSS changes, sanity-check WebKit (`-webkit-backdrop-filter`, path
   resolution). This is also why `.stylelintrc.json` disables
   `property-no-vendor-prefix` — don't let a linter or `--fix` strip that prefix.
-- The hero jacuzzi slide uses `jacuzzi-hero.jpg` (grey bands of `jacuzzi.jpg`
-  cropped off), anchored to the top with the text at the bottom so it never covers
-  the guests' faces. Look at it on phone and desktop before changing either.
+- The hero jacuzzi slide uses `jacuzzi-hero.jpg`: `jacuzzi.jpg` without its grey
+  bands and with the guests' faces blurred (owner's request). The title is a white
+  sign placed over that blur, so check phone and desktop before changing either.
 - `styles.css?v=N` cache-busting: bump the version on both pages together when
   changing the stylesheet.
 - Some translations differ in nuance, not just language — read the EN text, don't

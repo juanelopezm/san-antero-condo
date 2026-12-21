@@ -29,14 +29,14 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preload" href="assets/css/styles.css?v=10" as="style">
+    <link rel="preload" href="assets/css/styles.css?v=11" as="style">
     <link rel="preload" href="assets/images/playa.jpeg" as="image">
     <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css" as="style">
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" as="script">
     <title>Cabañas Mi Pequeño Paraíso - Tu Paraíso en Playa Blanca, San Antero</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="assets/css/styles.css?v=11">
     <!-- Font Awesome loaded async (PRD-002): preload + onload swap so its CSS
          doesn't block first render; icons pop in a beat later instead of
          delaying the page. -->
@@ -163,7 +163,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-slide hero-photo" data-bg="assets/images/jacuzzi-hero.jpg">
+                <div class="swiper-slide hero-photo hero-jacuzzi" data-bg="assets/images/jacuzzi-hero.jpg">
                     <div class="hero-content">
                         <h1><span class="logo-script">Relájate en el</span> <span class="logo-block">Jacuzzi</span></h1>
                         <p class="tagline">Solo para los huéspedes de la casa</p>
@@ -237,7 +237,7 @@
                         <p>Asoleadoras bajo el cielo abierto.</p>
                     </li>
                     <li>
-                        <img src="assets/images/terraza-cocina.jpg" alt="Cocina de la terraza con fogón de leña y parrilla" width="464" height="464" loading="lazy">
+                        <img src="assets/images/terraza-cocina.jpg" alt="Fogón de ladrillo al aire libre en la terraza" width="464" height="464" loading="lazy">
                         <h3>Cocina en grupo</h3>
                         <p>Fogón de leña, fogón a gas y parrilla.</p>
                     </li>
@@ -252,6 +252,16 @@
                         <p>Hamacas a la sombra y televisor.</p>
                     </li>
                 </ul>
+            </div>
+            <div class="terrace-more">
+                <video controls aria-label="Video de la terraza" preload="none" poster="assets/images/terraza-poster.jpg" width="480" height="768">
+                <source src="assets/images/terraza.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+                <video controls aria-label="Video de la terraza, segunda vista" preload="none" poster="assets/images/terraza-2-poster.jpg" width="640" height="350">
+                <source src="assets/images/terraza-2.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
             </div>
             <p class="section-cta"><a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="terrace"><i class="fab fa-whatsapp"></i> Quiero estar en esta terraza</a></p>
         </section>
@@ -608,18 +618,6 @@
                 <div class="gallery-item">
                     <video controls aria-label="Video de la entrada de la casa" preload="none" poster="assets/images/entrada-casa-poster.jpg" width="480" height="640">
                         <source src="assets/images/entrada-casa.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                </div>
-                <div class="gallery-item">
-                    <video controls aria-label="Video de la terraza, segunda vista" preload="none" poster="assets/images/terraza-2-poster.jpg" width="640" height="350">
-                        <source src="assets/images/terraza-2.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                </div>
-                <div class="gallery-item">
-                    <video controls aria-label="Video de la terraza" preload="none" poster="assets/images/terraza-poster.jpg" width="480" height="768">
-                        <source src="assets/images/terraza.mp4" type="video/mp4">
                         Tu navegador no soporta el elemento de video.
                     </video>
                 </div>

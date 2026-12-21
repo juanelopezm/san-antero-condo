@@ -379,7 +379,7 @@ header {
 
 @media (max-width: 768px) {
     .swiper-container {
-        --swiper-navigation-top-offset: 260px; /* Beside the title, clear of the booking form */
+        --swiper-navigation-top-offset: 320px; /* Beside the title, clear of the booking form */
     }
 }
 
@@ -1343,6 +1343,59 @@ section[id] {
     text-shadow: none;
 }
 
+/* The title is a white sign laid over the guests' faces, which are also blurred in
+   jacuzzi-hero.jpg. Everything is sized from the photo width so it stays in place. */
+.swiper-container .swiper-slide.hero-jacuzzi {
+    align-items: flex-start;
+    padding-top: 6vw;
+}
+
+.hero-section .hero-jacuzzi .hero-content {
+    max-width: none;
+}
+
+.hero-section .hero-jacuzzi .hero-content h1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 58vw;
+    height: 36vw;
+    margin: 0 auto 1.25rem;
+    border-radius: 3vw;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(12, 74, 110, 0.35);
+    font-size: 8.5vw;
+    text-shadow: none;
+}
+
+.hero-section .hero-jacuzzi .hero-panel {
+    width: fit-content;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (max-width: 768px) {
+    .swiper-container .swiper-slide.hero-jacuzzi {
+        padding-top: 7vw;
+    }
+
+    .hero-section .hero-jacuzzi .hero-content {
+        margin: 0;
+    }
+
+    .hero-section .hero-jacuzzi .hero-content h1 {
+        width: 82vw;
+        height: 50vw;
+        margin-bottom: 38vw; /* Leaves the jacuzzi in view */
+        border-radius: 6vw;
+        font-size: 13vw;
+    }
+
+    .hero-section .hero-jacuzzi .hero-panel {
+        width: auto;
+    }
+}
+
 .hero-panel {
     margin-top: 1.5rem;
     padding: 1.25rem;
@@ -1775,6 +1828,21 @@ main .apartment h4 {
     border-radius: 18px;
 }
 
+.terrace-more {
+    display: grid;
+    grid-template-columns: 1fr 2.92fr; /* Same height for a 480x768 and a 640x350 video */
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 1.5rem auto 0;
+}
+
+.terrace-more video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+}
+
 .terrace-moments,
 .why-layout ul {
     display: grid;
@@ -1858,7 +1926,12 @@ main .why-layout h3 {
         order: -1; /* Photos first, then the video */
     }
 
-    .terrace-layout video {
+    .terrace-more {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .terrace-layout video,
+    .terrace-more video:first-child {
         max-width: 300px;
         margin: 0 auto;
     }
