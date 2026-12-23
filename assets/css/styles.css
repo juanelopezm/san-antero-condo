@@ -108,7 +108,7 @@ body {
     display: flex; /* Swiper's own CSS loads later and sets block */
     height: auto;
     min-height: calc(100vh - 60px); /* Subtract header height */
-    padding: 1.5rem 0 3rem;
+    padding: 1.5rem 0 11rem; /* Room for the dots and the shoreline */
 }
 
 .swiper-slide {
@@ -1606,12 +1606,54 @@ section h2 {
    lettering, sand, sunset, palms) through the whole page.
    ========================================================================== */
 
-/* Wave where the hero meets the sand */
+/* Shoreline between the hero photo and the sand: two layers of water that keep
+   drifting over the photo, so the page flows on instead of cutting. Each layer is one
+   wave wider than the screen and slides by exactly that wave, so the loop has no jump. */
+.hero-section::before,
 .hero-section::after {
     content: '';
-    display: block;
-    height: 44px;
-    background: #fdf1d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v18c-150 26-300 26-450 8S450 4 300 20 80 40 0 24z' fill='%237dd3fc'/%3E%3Cpath d='M0 0h1200v8c-150 24-300 22-450 6S450-4 300 10 80 28 0 14z' fill='%230284c7'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    width: calc(100% + 900px);
+    height: 130px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M0 40C150 8 300 8 450 40S750 72 900 40V130H0z' fill='%237dd3fc' fill-opacity='.55'/%3E%3Cpath d='M0 66C150 94 300 94 450 66S750 38 900 66V130H0z' fill='%230284c7' fill-opacity='.6'/%3E%3C/svg%3E") 0 0 / 900px 100% repeat-x;
+    animation: shore-drift 16s linear infinite;
+}
+
+.hero-section::after {
+    width: calc(100% + 700px);
+    height: 70px;
+    margin-bottom: -1px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 70' preserveAspectRatio='none'%3E%3Cpath d='M0 26C115 6 235 6 350 26S585 46 700 26V70H0z' fill='%23fff' fill-opacity='.85'/%3E%3Cpath d='M0 36C115 16 235 16 350 36S585 56 700 36V70H0z' fill='%23fdf1d9'/%3E%3C/svg%3E") 0 0 / 700px 100% repeat-x;
+    animation: shore-wash 11s linear infinite;
+}
+
+@keyframes shore-drift {
+    to {
+        transform: translateX(-900px);
+    }
+}
+
+@keyframes shore-wash {
+    from {
+        transform: translateX(-700px);
+    }
+}
+
+/* Dots sit on the photo, above the water */
+.hero-section .swiper-pagination.swiper-pagination-bullets {
+    bottom: 138px;
+}
+
+.hero-section .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+    background: #fff;
+    opacity: 0.9;
 }
 
 main section,
@@ -2387,7 +2429,11 @@ main section[id],
 }
 
 .highlights-intro {
-    margin-bottom: 1.5rem;
+    max-width: 34rem;
+    margin: 0 auto 1.5rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-wrap: balance;
     text-align: center;
 }
 
