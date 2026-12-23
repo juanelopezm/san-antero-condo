@@ -10,7 +10,15 @@ def tone(x,e=1.12):
     # soft shoulder that keeps sunlit white walls bright without burning them
     x=x*e;l=(x@np.array([.2126,.7152,.0722],np.float32))[...,None];t=lambda v:np.where(v<.55,v,.55+.45*(1-np.exp(-(v-.55)/.45)));a=t(x);b=x*(t(l)/np.maximum(l,1e-5))
     return srgb(np.clip(.65*a+.35*b,0,1))
+def fill(L,a):
+    # spread the light a little past each island, so neighbours never bleed in at the seams
+    from scipy.ndimage import distance_transform_edt
+    ix=distance_transform_edt(~a,return_distances=False,return_indices=True);return L[ix[0],ix[1]]
 def den(L,sz):
+    if SC:
+        import cv2,pyoidn
+        L=fill(L,L.max(-1)>1e-4);L=np.clip(pyoidn.denoise(np.ascontiguousarray(L.astype(np.float32)),filter_type='RTLightmap'),0,12)
+        L=.75*(L/.75)**.86;return np.maximum(cv2.resize(L,(sz,sz),interpolation=cv2.INTER_LINEAR),0)
     L=1.6*(np.clip(L,0,6)/1.6)**.80  # open up the shade, as a phone camera does
     import cv2
     v=np.sqrt(np.clip(L,0,6)/6);u=(v*65535).astype(np.uint16);out=[]
@@ -26,7 +34,7 @@ def unblack(k,l):
     print('relit',k,n);return l
 def tex(k,out,half=None,q=80):
     c=np.load(PX+k+'_c.npy').astype(np.float32)[...,:3];l=np.load(PX+k+'_l.npy').astype(np.float32)[...,:3];l=unblack(k,l)
-    if SC and k=='arch':m=l.mean(-1);g=.80/np.percentile(m[m>.01],62);print('gain',g);l=l*g
+    if SC and k=='arch':m=l.mean(-1);g=.66/np.percentile(m[m>.01],62);print('gain',g);l=l*g
     im=tone(c*den(l,c.shape[0]))
     # float images from Blender start at the bottom row; v is flipped the same way below
     im=Image.fromarray((np.clip(im,0,1)*255+.5).astype(np.uint8)[::-1]);im.save(O+out,quality=q,method=6)

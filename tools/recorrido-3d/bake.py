@@ -78,7 +78,7 @@ for k,m in(('arch',.0009),('ground',.002),('far',.002)):
     if k not in O:continue
     o=O[k]
     if k=='arch':cull(o)
-    unwrap(o,m)
+    unwrap(o,.0018 if SC else m)
 K=float(__import__('os').environ.get('Q','1'))
 bake(O['arch'],4096,4,False,PX+'arch_c');bake(O['ground'],1024 if SC else 2048,4,False,PX+'ground_c');bake(O['ground'],1024,int(128*K) if not SC else 48,True,PX+'ground_l')
 if 'far' in O:bake(O['far'],1024,4,False,'far_c');bake(O['far'],512,int(96*K),True,'far_l')
@@ -95,4 +95,4 @@ dump(O['leaf'],'m_leaf',False,a)
 for k in('arch','ground','far'):
     if k in O:dump(O[k],'m_'+k)
 t('dumped')
-bake(O['arch'],2048 if SC else 4096,int((128 if SC else 28)*K),True,PX+'arch_l');t('done')
+bake(O['arch'],2048 if SC else 4096,int((64 if SC else 28)*K),True,PX+'arch_l');t('done')

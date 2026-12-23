@@ -130,7 +130,9 @@ def fan(x,y,m='gold',r=.6,a0=.3):
 def curtain(w,z0,z1,m='curt',n=None,am=.035):
     "hangs along x from 0 to w, y=0"
     n=n or max(8,int(w*34));P=[(w*i/n,am*math.sin(i*1.55)+.01*math.sin(i*.7)) for i in range(n+1)]
-    for (a,b),(c,d) in zip(P,P[1:]):face([(a,b,z0),(c,d,z0),(c,d*.7,z1),(a,b*.7,z1)],m,[(a,z0),(c,z0),(c,z1),(a,z1)])
+    for (a,b),(c,d) in zip(P,P[1:]):
+        for e in(-.004,.004):
+            q=[(a,b+e,z0),(c,d+e,z0),(c,d*.7+e,z1),(a,b*.7+e,z1)];face(q if e<0 else q[::-1],m)
 def rod(w,z,m='plas'):beam((-.08,0,z),(w+.08,0,z),.013,m,6)
 def slider(w,h,n=2,fr='trim',t=.045,op=None,z=0,rail=None):
     "glass wall in local plane x 0..w, z z..z+h, thickness around y=0; panes go in the transparent group; op=index left open"
