@@ -2555,6 +2555,27 @@ main section[id],
     border-radius: 8px;
 }
 
+.unit-photos.has-more > :nth-child(n + 7) {
+    display: none;
+}
+
+.unit-photos [data-more] {
+    position: relative;
+}
+
+.unit-photos [data-more]::after {
+    content: attr(data-more);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgb(8 47 73 / 60%);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
 @media (max-width: 768px) {
     .highlights-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -348,6 +348,14 @@
             open.appendChild(photo);
             open.addEventListener('click', () => { set = photos; show(i); dialog.showModal(); });
         }));
+
+        // Apartment cards show six photos; the sixth says how many more the viewer holds.
+        document.querySelectorAll('.unit-photos').forEach((unit) => {
+            const extra = unit.children.length - 6;
+            if (extra < 1) return;
+            unit.classList.add('has-more');
+            unit.children[5].dataset.more = '+' + extra;
+        });
     }
 
     // Show one group of gallery photos at a time; without JavaScript they all show.
