@@ -2501,15 +2501,22 @@ main section[id],
 }
 
 .tour-link {
+    position: relative;
     display: flex;
     width: max-content;
     align-items: center;
-    gap: 0.5rem;
     min-height: 2.75rem;
     margin: 0 auto 0.75rem;
     font-weight: 700;
     color: #005b8f;
+    padding-left: 1.4rem;
     text-underline-offset: 0.2em;
+}
+
+/* Out of the text flow, so the underline runs under the words only */
+.tour-link i {
+    position: absolute;
+    left: 0;
 }
 
 /* ==========================================================================
