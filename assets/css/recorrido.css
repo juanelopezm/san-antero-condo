@@ -1,0 +1,315 @@
+@font-face {
+    font-family: Poppins;
+    src: url("../fonts/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Poppins;
+    src: url("../fonts/poppins-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    background: #dcecf5;
+}
+
+body {
+    font-family: Poppins, system-ui, sans-serif;
+    color: #12324a;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+}
+
+.tour {
+    position: fixed;
+    inset: 0;
+}
+
+.tour canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+}
+
+.tour canvas:active {
+    cursor: grabbing;
+}
+
+.tour :focus-visible {
+    outline: 3px solid #f2a413;
+    outline-offset: 3px;
+}
+
+/* Start screen */
+.tour-start {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow-y: auto;
+    padding: 1.25rem;
+    background: #dcecf5;
+    z-index: 3;
+}
+
+.tour-panel {
+    width: min(46rem, 100%);
+    margin: auto;
+}
+
+.tour-brand {
+    font-weight: 700;
+    color: #005b8f;
+}
+
+.tour-panel h1 {
+    font-size: clamp(1.9rem, 6.5vw, 3rem);
+    line-height: 1.12;
+    margin: 0.15rem 0 0.5rem;
+    text-wrap: balance;
+}
+
+.tour-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.4rem 0 0.75rem;
+}
+
+.tour-cards button {
+    padding: 0;
+    text-align: left;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.tour-cards button:hover {
+    transform: translateY(-3px);
+}
+
+.tour-cards img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.tour-cards span {
+    display: block;
+    padding: 0.75rem 1rem 1rem;
+    font-size: 0.92rem;
+}
+
+.tour-cards strong {
+    display: block;
+    font-size: 1.15rem;
+    color: #005b8f;
+}
+
+.tour:not(.is-ready) .tour-cards button {
+    cursor: progress;
+}
+
+.tour.is-failed .tour-cards {
+    opacity: 0.5;
+}
+
+.tour-status {
+    min-height: 1.5em;
+}
+
+.tour-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.tour-links a {
+    color: #005b8f;
+    padding: 0.6rem 0;
+}
+
+.tour-note {
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+}
+
+/* While touring */
+.tour.is-open .tour-start,
+.tour:not(.is-open) .tour-top,
+.tour:not(.is-open) .tour-bar {
+    display: none;
+}
+
+.tour-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
+    pointer-events: none;
+}
+
+.tour-top > * {
+    pointer-events: auto;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tour-menu {
+    background: #fff;
+    color: #12324a;
+}
+
+.tour-wa {
+    background: #146c2e;
+    color: #fff;
+}
+
+.tour-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4.5rem max(1.25rem, env(safe-area-inset-right)) max(1.1rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    color: #fff;
+    background: linear-gradient(to top, rgb(6 24 38 / 82%), rgb(6 24 38 / 55%) 55%, rgb(6 24 38 / 0%));
+    pointer-events: none;
+}
+
+.tour-caption {
+    font-size: clamp(1.25rem, 4.6vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+}
+
+.tour-hint {
+    font-size: 0.92rem;
+    margin-top: 0.25rem;
+}
+
+.is-playing .tour-hint {
+    display: none;
+}
+
+.tour-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.7rem;
+    pointer-events: auto;
+}
+
+.tour-play {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: #f2a413;
+    display: grid;
+    place-items: center;
+}
+
+.tour-play svg {
+    width: 1.7rem;
+    height: 1.7rem;
+    fill: #12202b;
+}
+
+.is-playing .i-play,
+.tour:not(.is-playing) .i-pause {
+    display: none;
+}
+
+.tour-track {
+    position: relative;
+    flex: 1;
+    height: 2.75rem;
+}
+
+.tour-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    accent-color: #f2a413;
+    cursor: pointer;
+}
+
+.tour-stops {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 0;
+}
+
+.tour-stops button {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+@media (max-width: 420px) {
+    .tour-cards {
+        gap: 0.75rem;
+    }
+
+    .tour-cards span {
+        padding: 0.6rem 0.75rem 0.8rem;
+        font-size: 0.82rem;
+    }
+
+    .tour-cards strong {
+        font-size: 1.02rem;
+    }
+
+    .tour-top > * {
+        padding: 0 0.9rem;
+        font-size: 0.84rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tour-cards button {
+        transition: none;
+    }
+}
