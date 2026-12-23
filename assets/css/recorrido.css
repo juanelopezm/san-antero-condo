@@ -97,6 +97,16 @@ button {
     margin: 1.4rem 0 0.75rem;
 }
 
+@media (min-width: 800px) {
+    .tour-panel {
+        width: min(68rem, 100%);
+    }
+
+    .tour-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 .tour-cards button {
     display: flex;
     flex-direction: column;
@@ -140,8 +150,24 @@ button {
     opacity: 0.5;
 }
 
-.tour-status {
-    min-height: 1.5em;
+.tour-status:not(:empty) {
+    position: fixed;
+    left: 50%;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1.4rem;
+    border-radius: 14px;
+    background: #12324a;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    z-index: 4;
+}
+
+.tour.is-loading .tour-cards button {
+    cursor: progress;
 }
 
 .tour-links {
