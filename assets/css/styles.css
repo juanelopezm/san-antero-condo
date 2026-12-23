@@ -96,51 +96,8 @@ body {
 }
 
 /* Header and Navigation */
-header {
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 1000;
-
-    /* PRD-006: 0.92 (was 0.8) so contrast holds regardless of what photo is
-       behind the blur — a translucent bar over a busy background has no fixed
-       contrast ratio, axe measured 1.72:1 against a mid-tone frame at 0.8. */
-    background: rgba(255, 250, 240, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 0.5rem;
-}
-
-.language-selector {
-    flex: none;
-    text-align: right;
-    white-space: nowrap;
-    padding: 0.5rem 2rem;
-}
-
-.language-selector a {
-    color: var(--text-color);
-    text-decoration: none;
-    padding: 0.3rem 0.6rem;
-    transition: color 0.3s ease;
-    font-weight: 500;
-}
-
-.language-selector a.active {
-    color: var(--primary-text);
-    font-weight: bold;
-}
 
 /* Hero Section */
-.hero-section {
-    min-height: 100vh;
-    padding-top: 60px; /* Add padding to account for fixed header */
-    position: relative;
-    overflow: hidden;
-    background: #fdf1d9;
-}
-
 .swiper-container {
     width: 100%;
 }
@@ -1341,39 +1298,11 @@ section[id] {
     display: block;
 }
 
-.hero-content .logo-small {
-    font-family: Poppins, system-ui, sans-serif;
-    font-size: 0.35em;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.hero-content .logo-script {
-    position: relative;
-    z-index: 1;
-    font-family: Pacifico, cursive;
-    line-height: 1.35;
-}
-
 .hero-content .logo-block {
     margin-top: -0.06em;
     font-family: 'Bowlby One', Impact, sans-serif;
     font-size: 1.15em;
     text-transform: uppercase;
-}
-
-.hero-section .tagline {
-    width: fit-content;
-    margin: 0 auto 1rem;
-    padding: 0.4rem 1.25rem;
-    border-radius: 24px;
-    background: #fff;
-    color: #111827;
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 1.4;
-    text-shadow: none;
 }
 
 /* The jacuzzi photo has extra sky on top for the sign, so the tub stays in full view.
@@ -1931,25 +1860,12 @@ main .apartment h4 {
     text-align: center;
 }
 
-.terrace-moments li {
-    padding-bottom: 1rem;
-}
-
 .terrace-moments img {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
-}
-
-main .terrace-moments h3 {
-    margin: 0.75rem 0.5rem 0.25rem;
-    font-size: 1.1rem;
-}
-
-.terrace-moments p {
-    padding: 0 0.75rem;
 }
 
 .why-layout {
@@ -2323,36 +2239,8 @@ body > footer .contact-info {
 }
 
 /* Quick links in the top bar; on phones they scroll sideways */
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.quick-links {
-    display: flex;
-    flex: 1;
-    gap: 0.25rem;
-    min-width: 0;
-    margin: 0;
-    padding: 0 0.5rem 0 1.5rem;
-    overflow-x: auto;
-    list-style: none;
-    scrollbar-width: none;
-}
-
 .quick-links::-webkit-scrollbar {
     display: none;
-}
-
-.quick-links a {
-    display: block;
-    padding: 0.6rem 0.75rem;
-    border-radius: 999px;
-    color: #075985;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
 }
 
 .quick-links a:hover,
@@ -2407,23 +2295,11 @@ main section[id],
     background: #fff;
 }
 
-.compare table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
 .compare caption {
     margin-bottom: 0.75rem;
     color: #075985;
     font-size: 1.25rem;
     font-weight: 700;
-}
-
-.compare th,
-.compare td {
-    padding: 0.7rem 0.5rem;
-    border-bottom: 1px solid #e0f2fe;
-    text-align: center;
 }
 
 .compare thead th {
@@ -2634,4 +2510,308 @@ main section[id],
     font-weight: 700;
     color: #005b8f;
     text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   Artist review: floating round menu, clear title, glass tagline, tidy text
+   and gentle motion on the way down the page.
+   ========================================================================== */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 8px 10px 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none; /* Only the capsule itself takes taps */
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5px;
+    border: 1px solid rgb(255 255 255 / 80%);
+    border-radius: 999px;
+    background: rgb(255 250 240 / 95%);
+    box-shadow: 0 6px 22px rgb(12 74 110 / 20%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+.hero-section {
+    min-height: 100vh;
+    padding-top: 60px; /* Add padding to account for fixed header */
+    position: relative;
+    overflow: hidden;
+    background: #7cbaec; /* Sky behind the floating menu */
+}
+
+.quick-links {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+    gap: 2px;
+    padding: 0;
+    border-radius: 999px;
+}
+
+.quick-links a {
+    border-radius: 999px;
+    color: #075985;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 1.1rem;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.quick-links a[aria-current] {
+    background: #075985;
+    color: #fff;
+}
+
+.language-selector {
+    flex: none;
+    text-align: right;
+    white-space: nowrap;
+    display: flex;
+    gap: 2px;
+    padding: 0;
+}
+
+.language-selector a {
+    text-decoration: none;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    color: #075985;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background-color 0.35s ease;
+}
+
+.language-selector a:hover {
+    background: #e0f2fe;
+}
+
+.language-selector a.active {
+    font-weight: bold;
+    background: #fde7c2;
+    color: #7c2d12;
+}
+
+/* Title: the tail of the "q" tucks in beside the accent of "PARAÍSO" instead of covering it */
+.hero-content .logo-small {
+    font-family: Poppins, system-ui, sans-serif;
+    font-size: 0.35em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0b4f9e;
+}
+
+.hero-content .logo-script {
+    position: relative;
+    z-index: 1;
+    font-family: Pacifico, cursive;
+    line-height: 1.35;
+    color: #c2410c; /* Sunset orange of the logo */
+}
+
+.hero-content h1 .logo-script {
+    margin: 0 0 0.05em -0.95em;
+    font-size: 0.82em;
+    line-height: 1.3;
+}
+
+.hero-content h1 .logo-block {
+    margin-top: 0;
+    font-size: 1.28em;
+    line-height: 1.12;
+}
+
+.hero-section .tagline {
+    width: fit-content;
+    margin: 0 auto 1rem;
+    padding: 0.4rem 1.25rem;
+    border-radius: 24px;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    text-shadow: none;
+    border: 1px solid rgb(255 255 255 / 65%);
+    background: rgb(255 255 255 / 38%);
+    color: #06263f;
+    font-weight: 600;
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+/* Over the busier photos the glass is a little whiter, so the text still reads */
+.hero-section .hero-photo .tagline {
+    background: rgb(255 255 255 / 62%);
+}
+
+/* Text lines up on the left inside cards and lists, with room between columns */
+.hero-panel .hero-features span {
+    text-align: left;
+}
+
+.compare table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.compare th,
+.compare td {
+    border-bottom: 1px solid #e0f2fe;
+    padding: 0.85rem 0.9rem;
+    line-height: 1.45;
+    text-align: left;
+    vertical-align: top;
+}
+
+.compare tr > :first-child {
+    width: 25%;
+    padding-left: 0;
+}
+
+.compare tr > :last-child {
+    padding-right: 0;
+}
+
+.compare caption,
+.compare p {
+    text-align: left;
+}
+
+.terrace-moments li {
+    padding-bottom: 1rem;
+    text-align: left;
+}
+
+main .terrace-moments h3 {
+    font-size: 1.1rem;
+    margin: 0.85rem 0.9rem 0.25rem;
+    text-align: left;
+}
+
+.terrace-moments p {
+    padding: 0 0.9rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .quick-links a {
+        padding: 0 0.8rem;
+    }
+
+    .hero-section .tagline {
+        padding: 0.4rem 1rem;
+        font-size: 1rem;
+    }
+
+    .hero-panel .hero-features span {
+        width: 100%;
+    }
+
+    .hero-panel .hero-features i {
+        flex: none;
+        width: 1.9rem;
+        text-align: center;
+    }
+
+    main .apartment .features {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 0.5rem;
+    }
+
+    main .apartment .features p {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.45rem;
+        font-size: 0.78rem;
+        border-radius: 14px;
+        line-height: 1.3;
+    }
+
+    main .apartment .features i {
+        flex: none;
+        width: 1.1rem;
+        margin: 0;
+        text-align: center;
+    }
+
+    main .apartment .features p:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .compare {
+        padding: 1.25rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .compare th,
+    .compare td {
+        padding: 0.75rem 0.3rem;
+    }
+
+    .compare thead th {
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 379px) {
+    main .apartment .features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .compare {
+        padding: 1rem 0.75rem;
+        font-size: 0.78rem;
+    }
+
+    .compare th,
+    .compare td {
+        padding: 0.7rem 0.2rem;
+    }
+
+    .compare thead th {
+        font-size: 0.68rem;
+    }
+}
+
+/* Motion on scroll. scripts.js adds .reveal only to what is still below the screen,
+   so nothing stays hidden without JavaScript or with reduced motion. */
+.reveal {
+    opacity: 0;
+    translate: 0 28px;
+}
+
+.reveal.is-shown {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.8s ease var(--wait, 0ms), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0ms);
 }

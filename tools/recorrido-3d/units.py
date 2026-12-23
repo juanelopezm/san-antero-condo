@@ -13,7 +13,7 @@ def u101():
     slab(-.06,X+.06,S-.06,Y+.06,'lam')
     hall(-1.7,0,-.9,1.9)
     W((0,S),(0,Y),[(3.18,4.03,0,2.12),(.55,2.05,1.98,2.38)])            # painting wall, entrance, high window over the bunk
-    W((X,Y),(X,S),[(.88,1.78,.85,2.2),(3.75,4.25,1.75,2.15),(5.35,6.55,.95,2.1)])
+    W((X,Y),(X,Y-.64));W((X,Y-.64),(X,S),[(.24,1.14,.85,2.2),(3.11,3.61,1.75,2.15),(4.71,5.91,.95,2.1)])
     W((0,Y),(X,Y),[(.95,3.35,0,2.3)]);W((X,S),(0,S))
     W((K,S),(K,1.75),[(1.75,2.6,0,2.1),(3.35,4.1,0,2.1)])             # bedroom door, bathroom door
     W((K,1.75),(X,1.75));W((K,0),(X,0))
@@ -51,7 +51,7 @@ def u101():
         with at(x,2.24,rz=math.pi):chair()
     with at(3.32,1.62,rz=-Q):chair()
     # kitchen along the front wall; its end wall stands forward of the window wall
-    J=Y-.68;E=X-.3
+    J=Y-.58;E=X-.3
     W((E,Y),(E,J));W((E,J),(X,J))
     with at(4.98,Y-.06,rz=math.pi):fridge()
     with at(E-.06,Y-.06,rz=math.pi):kitchen(1.62,'cab',sink=.68,hob=.24);uppers(1.45,1.55,.5);hood(.6,1.42)
