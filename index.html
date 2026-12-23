@@ -33,14 +33,14 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preload" href="assets/css/styles.css?v=19" as="style">
+    <link rel="preload" href="assets/css/styles.css?v=20" as="style">
     <link rel="preload" href="assets/images/playa.jpeg" as="image">
     <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css" as="style">
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" as="script">
     <title>Cabañas Mi Pequeño Paraíso - Tu Paraíso en Playa Blanca, San Antero</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=19">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20">
     <!-- Font Awesome loaded async (PRD-002): preload + onload swap so its CSS
          doesn't block first render; icons pop in a beat later instead of
          delaying the page. -->
@@ -209,12 +209,44 @@
         </div>
     </div>
 
-    <a href="#terrace" class="scroll-cue">Ver terraza, apartamentos y fotos</a>
+    <a href="#destacados" class="scroll-cue">Ver terraza, apartamentos y fotos</a>
 
     <main class="container">
         <aside class="scam-notice" aria-label="Aviso contra estafas">
             <p><strong>¡No caigas en estafas!</strong> Reserva únicamente por nuestros WhatsApp oficiales: <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" data-cta-location="scam-notice">+57 301 538 2699</a> o <a href="https://wa.me/+573014109986" target="_blank" rel="noopener noreferrer" data-cta-location="scam-notice-2">+57 301 410 9986</a>. No reserves en otras páginas web ni con otros números de teléfono.</p>
         </aside>
+
+        <section id="destacados" aria-labelledby="destacados-heading">
+            <h2 id="destacados-heading">Destacados</h2>
+            <p class="highlights-intro">Seis fotos para conocer la casa. Toca una para verla más grande.</p>
+            <div class="gallery-grid highlights-grid">
+                <figure>
+                    <img src="assets/images/casa.jpeg" alt="La casa" width="1249" height="900" loading="lazy">
+                    <figcaption>La casa</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/terraza-jacuzzi.jpg" alt="El jacuzzi de la terraza" width="464" height="464" loading="lazy">
+                    <figcaption>El jacuzzi de la terraza</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/pool3.jpg" alt="La piscina del condominio" width="768" height="576" loading="lazy">
+                    <figcaption>La piscina del condominio</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/playa-descanso.jpg" alt="La playa, a 90 metros" width="1024" height="768" loading="lazy">
+                    <figcaption>La playa, a 90 metros</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/atardecer.jpg" alt="Los atardeceres" width="1024" height="768" loading="lazy">
+                    <figcaption>Los atardeceres</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/202.jpeg" alt="Los apartamentos" width="1024" height="576" loading="lazy">
+                    <figcaption>Los apartamentos</figcaption>
+                </figure>
+            </div>
+            <p class="section-cta"><a href="#apartments" class="cta-button primary">Ver los apartamentos</a></p>
+        </section>
 
         <section id="terrace" aria-labelledby="terrace-heading">
             <h2 id="terrace-heading">La terraza que enamora</h2>
@@ -322,14 +354,22 @@
             <div class="apartment-type">
                 <h3>Apartamentos Primer Piso</h3>
                 <p class="apartment-description">Cuatro acogedores apartamentos tipo estudio, perfectos para familias o grupos de amigos.</p>
-                <div class="apartment">
+                <div class="apartment" id="apto-101">
+                    <h4>Apartamento 101</h4>
+                    <div class="unit-photos">
+                        <img src="assets/images/apto-101-1.jpg" alt="Apartamento 101: Sala con cama" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-101-2.jpg" alt="Apartamento 101: Habitación con camarote" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-101-3.jpg" alt="Apartamento 101: Camarote y cama sencilla" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-101-4.jpg" alt="Apartamento 101: Cocina con nevera" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-101-5.jpg" alt="Apartamento 101: Comedor y televisor" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-101-6.jpg" alt="Apartamento 101: Vista de la entrada" width="472" height="604" loading="lazy">
+                    </div>
                     <div class="media-gallery">
                         <video controls aria-label="Recorrido en video del Apartamento 101" preload="none" poster="assets/images/101-poster.jpg" width="472" height="850">
                             <source src="assets/images/101.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
                     </div>
-                    <h4>Apartamento 101</h4>
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
@@ -339,14 +379,22 @@
                     </div>
                     <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20101." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-101">Consultar Disponibilidad</a>
                 </div>
-                <div class="apartment">
+                <div class="apartment" id="apto-102">
+                    <h4>Apartamento 102</h4>
+                    <div class="unit-photos">
+                        <img src="assets/images/apto-102-1.jpg" alt="Apartamento 102: Habitación con cama doble" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-102-2.jpg" alt="Apartamento 102: Camas y aire acondicionado" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-102-3.jpg" alt="Apartamento 102: Comedor" width="480" height="614" loading="lazy">
+                        <img src="assets/images/201-7.jpeg" alt="Apartamento 102: Sala con camas y comedor" width="768" height="1024" loading="lazy">
+                        <img src="assets/images/102-2.jpeg" alt="Apartamento 102: Entrada a la habitación" width="768" height="1024" loading="lazy">
+                        <img src="assets/images/102-3.jpeg" alt="Apartamento 102: Sala y puerta de entrada" width="768" height="1024" loading="lazy">
+                    </div>
                     <div class="media-gallery">
                         <video controls aria-label="Recorrido en video del Apartamento 102" preload="none" poster="assets/images/102-poster.jpg" width="480" height="848">
                             <source src="assets/images/102.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
                     </div>
-                    <h4>Apartamento 102</h4>
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
@@ -356,14 +404,22 @@
                     </div>
                     <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20102." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-102">Consultar Disponibilidad</a>
                 </div>
-                <div class="apartment">
+                <div class="apartment" id="apto-103">
+                    <h4>Apartamento 103</h4>
+                    <div class="unit-photos">
+                        <img src="assets/images/apto-103-1.jpg" alt="Apartamento 103: Cama doble, cama sencilla y televisor" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-103-2.jpg" alt="Apartamento 103: Camarote" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-103-3.jpg" alt="Apartamento 103: Cama sencilla y camarote" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-103-4.jpg" alt="Apartamento 103: Cocina y comedor" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-103-5.jpg" alt="Apartamento 103: Comedor" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-103-6.jpg" alt="Apartamento 103: Baño" width="480" height="614" loading="lazy">
+                    </div>
                     <div class="media-gallery">
                         <video controls aria-label="Recorrido en video del Apartamento 103" preload="none" poster="assets/images/103-poster.jpg" width="472" height="850">
                             <source src="assets/images/103.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
                     </div>
-                    <h4>Apartamento 103</h4>
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
@@ -373,14 +429,22 @@
                     </div>
                     <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20103." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-103">Consultar Disponibilidad</a>
                 </div>
-                <div class="apartment">
+                <div class="apartment" id="apto-104">
+                    <h4>Apartamento 104</h4>
+                    <div class="unit-photos">
+                        <img src="assets/images/apto-104-1.jpg" alt="Apartamento 104: Habitación con cama doble" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-104-2.jpg" alt="Apartamento 104: Sala con cama y televisor" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-104-3.jpg" alt="Apartamento 104: Sala y habitación" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-104-4.jpg" alt="Apartamento 104: Comedor" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-104-5.jpg" alt="Apartamento 104: Comedor y cocina" width="480" height="614" loading="lazy">
+                        <img src="assets/images/apto-104-6.jpg" alt="Apartamento 104: Baño" width="480" height="614" loading="lazy">
+                    </div>
                     <div class="media-gallery">
                         <video controls aria-label="Recorrido en video del Apartamento 104" preload="none" poster="assets/images/104-poster.jpg" width="472" height="850">
                             <source src="assets/images/104.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
                     </div>
-                    <h4>Apartamento 104</h4>
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: 5-6 personas</p>
                         <p><i class="fas fa-bed"></i> Habitaciones espaciosas</p>
@@ -395,14 +459,22 @@
             <div class="apartment-type">
                 <h3>Apartamentos Segundo Piso</h3>
                 <p class="apartment-description">Dos amplios apartamentos, ideales para grupos grandes o reuniones familiares.</p>
-                <div class="apartment">
+                <div class="apartment" id="apto-201">
+                    <h4>Apartamento 201</h4>
+                    <div class="unit-photos">
+                        <img src="assets/images/apto-201-1.jpg" alt="Apartamento 201: Habitación con cama doble" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-201-2.jpg" alt="Apartamento 201: Sala" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-201-3.jpg" alt="Apartamento 201: Comedor con salida al balcón" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-201-4.jpg" alt="Apartamento 201: Cocina" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-201-5.jpg" alt="Apartamento 201: Balcón con vista verde" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-201-6.jpg" alt="Apartamento 201: Balcón hacia la entrada" width="472" height="604" loading="lazy">
+                    </div>
                     <div class="media-gallery">
                         <video controls aria-label="Recorrido en video del Apartamento 201" preload="none" poster="assets/images/201-poster.jpg" width="472" height="850">
                             <source src="assets/images/201.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
                     </div>
-                    <h4>Apartamento 201</h4>
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: hasta 10 personas</p>
                         <p><i class="fas fa-bed"></i> Amplias habitaciones</p>
@@ -412,14 +484,22 @@
                     </div>
                     <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20201." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-201">Consultar Disponibilidad</a>
                 </div>
-                <div class="apartment">
+                <div class="apartment" id="apto-202">
+                    <h4>Apartamento 202</h4>
+                    <div class="unit-photos">
+                        <img src="assets/images/202.jpeg" alt="Apartamento 202: Habitación con cama doble" width="1024" height="576" loading="lazy">
+                        <img src="assets/images/apto-202-2.jpg" alt="Apartamento 202: Habitación con dos camas" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-202-3.jpg" alt="Apartamento 202: Cama junto a la ventana" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-202-4.jpg" alt="Apartamento 202: Comedor y cocina" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-202-5.jpg" alt="Apartamento 202: Cocina con vista al balcón" width="472" height="604" loading="lazy">
+                        <img src="assets/images/apto-202-6.jpg" alt="Apartamento 202: Baño" width="472" height="604" loading="lazy">
+                    </div>
                     <div class="media-gallery">
                         <video controls aria-label="Recorrido en video del Apartamento 202" preload="none" poster="assets/images/202-poster.jpg" width="472" height="850">
                             <source src="assets/images/202.mp4" type="video/mp4">
                             Tu navegador no soporta el elemento de video.
                         </video>
                     </div>
-                    <h4>Apartamento 202</h4>
                     <div class="features">
                         <p><i class="fas fa-users"></i> Capacidad: hasta 10 personas</p>
                         <p><i class="fas fa-bed"></i> Amplias habitaciones</p>
@@ -721,6 +801,9 @@
                         <img src="assets/images/habitacion-4.jpg" alt="Habitación con cama doble y cama auxiliar" width="768" height="1024" loading="lazy">
                     </div>
                     <div class="gallery-item">
+                        <img src="assets/images/201-7.jpeg" alt="Apartamento 102: Sala con camas y comedor" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
                         <img src="assets/images/102-2.jpeg" alt="Apartamento 102 Vista 2" width="768" height="1024" loading="lazy">
                     </div>
                     <div class="gallery-item">
@@ -751,9 +834,6 @@
                     </div>
                     <div class="gallery-item">
                         <img src="assets/images/201-6.jpeg" alt="Apartamento 201 Vista 6" width="576" height="1024" loading="lazy">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="assets/images/201-7.jpeg" alt="Apartamento 201 Vista 7" width="768" height="1024" loading="lazy">
                     </div>
                     <div class="gallery-item">
                         <img src="assets/images/202.jpeg" alt="Apartamento 202" width="1024" height="576" loading="lazy">
@@ -860,7 +940,7 @@
 
     <!-- Add scripts before closing body tag -->
     <script src="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js"></script>
-    <script src="assets/js/scripts.js?v=4"></script>
+    <script src="assets/js/scripts.js?v=5"></script>
     <div class="sticky-cta-mobile">
         <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="sticky-mobile"><i class="fab fa-whatsapp"></i> Reserva Ahora</a>
     </div>
