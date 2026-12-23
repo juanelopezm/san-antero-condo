@@ -6,14 +6,14 @@
     if (!root) return;
     var base = root.dataset.assets, en = document.documentElement.lang === 'en';
     var T = en ? {
-        play: 'Play', pause: 'Pause', loading: 'Loading the house…', fail: 'Your phone or browser could not open the 3D tour. You can still see the photos and videos on the main page.',
+        play: 'Play', pause: 'Pause', loading: 'Loading the house…', loadingApt: 'Loading the apartment…', net: 'It did not load. Check your connection and tap again.', fail: 'Your phone or browser could not open the 3D tour. You can still see the photos and videos on the main page.',
         hintWalk: 'Drag to look around · Tap the floor to walk there', hintOrbit: 'Drag to turn the house · Pinch or scroll to get closer', end: 'That was the tour. Look around as long as you like.'
     } : {
-        play: 'Reproducir', pause: 'Pausar', loading: 'Cargando la casa…', fail: 'Tu celular o navegador no pudo abrir el recorrido 3D. Igual puedes ver las fotos y los videos en la página principal.',
+        play: 'Reproducir', pause: 'Pausar', loading: 'Cargando la casa…', loadingApt: 'Cargando el apartamento…', net: 'No alcanzó a cargar. Revisa tu conexión y vuelve a tocar.', fail: 'Tu celular o navegador no pudo abrir el recorrido 3D. Igual puedes ver las fotos y los videos en la página principal.',
         hintWalk: 'Arrastra para mirar · Toca el piso para caminar hasta ahí', hintOrbit: 'Arrastra para girar la casa · Pellizca o usa la rueda para acercarte', end: 'Ese fue el recorrido. Mira todo el tiempo que quieras.'
     };
-    // each stop: seconds to get there, camera position, point it looks at, captions
-    var E = 8.0; // eye height on the terrace
+    // each stop: seconds to get there, camera position, point it looks at, captions (none = just a point on the way)
+    var E = 8.0; // eye height, set again for each tour (terrace by default)
     var TOURS = {
         casa: { mode: 'orbit', stops: [
             [0, [23.5, -12, 8.5], [8.8, 5, 4.6], 'Esta es la casa', 'This is the house'],
@@ -33,7 +33,76 @@
             [8, [8.9, 6.2, E], [10.05, 8, 7.6], 'El mural de las guacamayas', 'The macaw mural'],
             [6, [13.0, 6.75, E], [11.2, 4.4, 7.1], 'Hamacas para descansar', 'Hammocks to rest in'],
             [7, [14.45, 6.0, E], [13.6, .4, 7.3], 'Brisa, matas y campo alrededor', 'Breeze, plants and open country around'],
-            [6, [12.6, 1.0, E], [7.0, 2.5, 7.4], 'Aquí te esperamos', 'We are waiting for you here']] }
+            [6, [12.6, 1.0, E], [7.0, 2.5, 7.4], 'Aquí te esperamos', 'We are waiting for you here']] },
+        '101': { mode: 'walk', scene: '101', eye: 1.5, floor: 0, stops: [
+            [0, [0.6, 0.75, 1.5], [4.2, 2.9, 1.2], 'Bienvenido al apartamento 101', 'Welcome to apartment 101'],
+            [5, [3.3, 0.9, 1.5], [0.6, 3.3, 1.0], 'La sala, con su cama y mucha luz', 'The living room, with its daybed and plenty of light'],
+            [5, [2.4, 2.3, 1.5], [2.0, 6, 1.0], 'Sales directo a la terraza del frente', 'Step straight out to the front terrace'],
+            [6, [2.6, 2.75, 1.5], [6.2, 2.9, 1.0], 'Cocina con nevera grande y mesa larga', 'Kitchen with a large fridge and a long table'],
+            [5, [2.2, 0.8, 1.5], [4.3, 1.2, 1.2], 'Televisor, y al lado el baño', 'TV, with the bathroom next to it'],
+            [6, [3.1, -0.1, 1.5], [0.8, -2.3, 0.8], 'La habitación del camarote, que se puede cerrar', 'The bunk room, which can be closed off'],
+            [3.0, [3.5, -0.82, 1.5], [6, -1.1, 0.9]],
+            [3.0, [4.48, -0.8, 1.5], [6.3, -1.3, 0.7], 'La habitación principal', 'The main bedroom'],
+            [6, [4.48, -2.5, 1.5], [5.8, -0.4, 0.7], 'Cama doble con cama nido', 'Double bed with a trundle bed']] },
+        '102': { mode: 'walk', scene: '102', eye: 1.5, floor: 0, stops: [
+            [0, [0.6, 1.2, 1.5], [5, 2.4, 1.0], 'Bienvenido al apartamento 102', 'Welcome to apartment 102'],
+            [5, [2.6, 0.7, 1.5], [1.4, 3.2, 0.7], 'Dos camas en el espacio principal', 'Two beds in the main space'],
+            [6, [4.2, 1.2, 1.5], [7.6, 2.3, 0.9], 'Comedor para cuatro, junto a la puerta de vidrio', 'Table for four, by the glass door'],
+            [6, [7.6, 0.5, 1.5], [5.6, -2.2, 1.0], 'La cocina, con nevera grande', 'The kitchen, with a large fridge'],
+            [7, [4.6, 1.2, 1.5], [1.2, 0.4, 1.1], 'Mirando hacia la entrada', 'Looking back to the entrance'],
+            [3.0, [2.0, 0.7, 1.5], [1.2, -1.2, 0.9]],
+            [3.0, [1.9, -0.4, 1.5], [0.9, -2.3, 0.7], 'La habitación, con cama doble', 'The bedroom, with a double bed'],
+            [3.5, [2.0, 0.6, 1.5], [3.4, 0.2, 1.2]],
+            [3.5, [3.68, 0.5, 1.5], [4.2, -2.4, 1.0], 'El baño', 'The bathroom']] },
+        '103': { mode: 'walk', scene: '103', eye: 1.5, floor: 0, stops: [
+            [0, [0.6, 4.15, 1.5], [3.6, 2.2, 1.1], 'Bienvenido al apartamento 103', 'Welcome to apartment 103'],
+            [5, [0.9, 2.2, 1.5], [2.8, 5.6, 0.8], 'Cama doble grande y aire acondicionado', 'Large double bed and air conditioning'],
+            [5, [1.2, 1.7, 1.5], [4.6, 0.7, 1.0], 'El comedor', 'The dining area'],
+            [5, [2.6, 1.25, 1.5], [5.1, 1.6, 1.1], 'Cocina con nevera grande', 'Kitchen with a large fridge'],
+            [2.7, [2.35, 1.6, 1.5], [2.6, 4.5, 1.1]],
+            [2.7, [2.35, 4.05, 1.5], [5.5, 4.4, 1.1]],
+            [2.7, [3.6, 4.1, 1.5], [7.0, 4.8, 0.9], 'Al fondo, otra cama y un camarote', 'At the back, another bed and a bunk bed'],
+            [5, [4.1, 4.9, 1.5], [6.3, 3.3, 1.0], 'Este rincón se puede cerrar', 'This corner can be closed off'],
+            [6, [4.4, 4.4, 1.5], [4.4, 2.4, 1.0], 'El baño', 'The bathroom']] },
+        '104': { mode: 'walk', scene: '104', eye: 1.5, floor: 0, stops: [
+            [0, [6.4, 3.4, 1.5], [2.6, 2.1, 1.1], 'Bienvenido al apartamento 104', 'Welcome to apartment 104'],
+            [5, [3.9, 0.8, 1.5], [6.7, 2.3, 0.9], 'La sala, con cama y televisor', 'The living room, with a daybed and TV'],
+            [5, [4.9, 2.0, 1.5], [5.0, 6, 1.0], 'La terraza del frente', 'The front terrace'],
+            [6, [4.1, 2.9, 1.5], [0.8, 2.7, 1.0], 'Cocina y comedor', 'Kitchen and dining area'],
+            [6, [3.9, 0.4, 1.5], [4.1, -3.0, 1.2], 'La habitación, detrás de su puerta corrediza', 'The bedroom, behind its sliding door'],
+            [5, [3.9, -0.8, 1.5], [1.0, -2.5, 0.7], 'Cama doble', 'Double bed'],
+            [5, [2.7, -1.2, 1.5], [6.7, -2.3, 1.0], 'Otra cama, con aire acondicionado', 'Another bed, with air conditioning'],
+            [2.7, [3.9, -0.6, 1.5], [3.7, 1.5, 1.2]],
+            [2.7, [3.95, 0.7, 1.5], [1.8, 1.0, 1.1]],
+            [2.7, [3.5, 1.05, 1.5], [1.4, 0.8, 1.0], 'El baño', 'The bathroom']] },
+        '201': { mode: 'walk', scene: '201', eye: 1.5, floor: 0, stops: [
+            [0, [0.6, 1.7, 1.5], [4.5, 2.3, 1.1], 'Bienvenido al apartamento 201', 'Welcome to apartment 201'],
+            [5, [4.6, 1.2, 1.5], [1.8, 3.6, 0.9], 'La sala, para todo el grupo', 'The living room, for the whole group'],
+            [7, [6.4, 1.2, 1.5], [9.6, 2.9, 1.0], 'El comedor', 'The dining room'],
+            [5, [11.0, 0.85, 1.5], [14, 1.8, 1.0], 'El balcón hacia la calle', 'The balcony facing the street'],
+            [6, [9.6, 0.7, 1.5], [11.0, -2.4, 1.0], 'Cocina con nevera grande', 'Kitchen with a large fridge'],
+            [7, [5.9, -0.6, 1.5], [5.8, -3.9, 0.7], 'Primera habitación, con dos camas', 'First bedroom, with two beds'],
+            [3.0, [5.7, 0.8, 1.5], [3, 1.2, 1.3]],
+            [3.0, [2.5, 0.85, 1.5], [1.6, -1.2, 1.2]],
+            [3.0, [1.7, 0.5, 1.5], [1.8, -3.0, 1.0], 'Hacia las otras habitaciones', 'On to the other bedrooms'],
+            [5, [1.5, -1.9, 1.5], [2.9, -3.9, 0.7], 'Segunda habitación, con aire acondicionado', 'Second bedroom, with air conditioning'],
+            [4.0, [1.55, -0.85, 1.5], [-0.6, -1.0, 1.0]],
+            [4.0, [0.1, -0.8, 1.5], [-2.4, -2.9, 0.6], 'Tercera habitación, con dos camas', 'Third bedroom, with two beds'],
+            [7, [-3.0, -1.45, 1.5], [-9, -2.0, 1.0], 'Y su propio balcón, con vista al campo', 'And its own balcony, looking over the countryside']] },
+        '202': { mode: 'walk', scene: '202', eye: 1.5, floor: 0, stops: [
+            [0, [0.6, 1.15, 1.5], [5.5, 1.3, 1.1], 'Bienvenido al apartamento 202', 'Welcome to apartment 202'],
+            [3.0, [3.0, 1.25, 1.5], [6, 2, 1.1]],
+            [3.0, [4.0, 0.9, 1.5], [6.0, 3.6, 1.0], 'Comedor y cocina, con mucha luz', 'Dining room and kitchen, with plenty of light'],
+            [3.0, [6.18, 2.0, 1.5], [6.1, 6, 1.2]],
+            [3.0, [6.15, 3.9, 1.5], [6.1, 9, 0.9], 'El balcón', 'The balcony'],
+            [3.0, [6.18, 2.1, 1.5], [3.5, 2.6, 1.2]],
+            [3.0, [5.4, 1.3, 1.5], [2.0, 3.6, 0.9], 'Primera habitación, con dos camas', 'First bedroom, with two beds'],
+            [6, [6.2, 1.0, 1.5], [8.7, 1.1, 1.0], 'Un baño', 'One bathroom'],
+            [6, [4.2, 0.6, 1.5], [3.6, -3.4, 1.0], 'Segunda habitación, con dos camas dobles', 'Second bedroom, with two double beds'],
+            [3.0, [4.2, -0.5, 1.5], [3.6, -3, 1.0]],
+            [3.0, [2.2, -1.0, 1.5], [4.4, -3.0, 0.7], 'Con aire acondicionado', 'With air conditioning'],
+            [6, [1.7, -2.15, 1.5], [-1.6, -3.0, 0.8], 'Tercera habitación, independiente', 'Third bedroom, on its own'],
+            [5, [2.2, -0.75, 1.5], [0.2, -0.8, 1.0], 'Con el otro baño al lado', 'With the other bathroom beside it']] }
     };
     var $ = function (s) { return root.querySelector(s); };
     var cv = $('canvas'), gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -83,25 +152,27 @@
         SKY + HAZE + 'uniform vec3 fw,rt,up,eye;in vec2 q;out vec4 o;void main(){vec3 d=normalize(fw+q.x*rt+q.y*up);vec3 c=sky(d);if(d.z<0.){vec2 g=eye.xy+d.xy*eye.z/max(-d.z,1e-4);float s=smoothstep(-85.,-100.,g.y);vec3 b=mix(vec3(.60,.65,.44),vec3(.13,.47,.62),s);c=mix(b,HZ,smoothstep(60.,900.,length(g-eye.xy))*.8);}o=vec4(c,1.);}');
 
     // ---------- data
-    var meshes = {}, dirty = true;
+    var meshes = {}, dirty = true, area = null;
     function load(name) { return fetch(base + '3d/' + name).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }); }
     function build(buf) {
+        var meshes = {};
         var hl = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), o = 4 + hl;
         o += (4 - o % 4) % 4;
         H.meshes.forEach(function (m) {
-            var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+            var bufs = [], vao = gl.createVertexArray(); gl.bindVertexArray(vao);
             var pos = new Uint16Array(buf, o + m.pos, m.nv * 4);
-            var at = function (loc, data, n, type, nrm) { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, type, nrm, 0, 0); };
+            var at = function (loc, data, n, type, nrm) { var g = gl.createBuffer(); bufs.push(g); gl.bindBuffer(gl.ARRAY_BUFFER, g); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, type, nrm, 0, 0); };
             at(0, pos, 4, gl.UNSIGNED_SHORT, true);
             if (m.uv !== undefined) at(1, new Uint16Array(buf, o + m.uv, m.nv * 2), 2, gl.UNSIGNED_SHORT, true);
             if (m.col !== undefined) at(1, new Uint8Array(buf, o + m.col, m.nv * 4), 4, gl.UNSIGNED_BYTE, true);
             // faces are stored as four corners, leaves of the palms as loose triangles
             var q = m.tri ? 0 : m.nv / 4, ix = new Uint32Array(q * 6);
             for (var i = 0; i < q; i++) ix.set([4 * i, 4 * i + 1, 4 * i + 2, 4 * i, 4 * i + 2, 4 * i + 3], i * 6);
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
-            meshes[m.name] = { vao: vao, n: m.tri ? m.nv : ix.length, tri: m.tri, lo: m.lo, sz: m.sz };
+            var ib = gl.createBuffer(); bufs.push(ib); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+            meshes[m.name] = { vao: vao, buf: bufs, n: m.tri ? m.nv : ix.length, tri: m.tri, lo: m.lo, sz: m.sz };
         });
         gl.bindVertexArray(null);
+        return { meshes: meshes, walk: H.walk || null };
     }
     function image(name, mesh) {
         return new Promise(function (ok, no) {
@@ -140,7 +211,20 @@
     // walking area on the terrace: [x0, x1, y0, y1]
     var AREA = [1.3, 14.6, .75, 11.0], BLOCK = [[4.95, 12.75, 7.65, 13], [12.05, 16, 6.8, 13], [6.35, 9.15, 3.95, 5.55], [9.2, 12.0, 3.95, 5.55], [5.7, 7.0, 2.45, 3.75], [6.8, 8.2, 2.25, 3.7], [2.0, 5.2, 9.9, 13], [0, 2.3, 9.3, 13], [0, 2.1, 5.9, 7.3], [1.2, 3.8, 7.3, 9.1], [11.4, 12.6, .6, 1.8], [13.75, 14.9, .95, 2.05]]
         .concat([5.57, 9.26, 12.96].reduce(function (a, x) { return a.concat([[x - .25, x + .69, 1.88, 2.82], [x - .25, x + .69, 5.57, 6.51]]); }, []));
+    function inside(x, y) {
+        return area.rooms.some(function (r) { return x >= r[0] && x <= r[1] && y >= r[2] && y <= r[3]; }) && !area.block.some(function (b) { return x > b[0] && x < b[1] && y > b[2] && y < b[3]; });
+    }
+    // indoors: go where the plan allows it, or slide along the furniture and walls
+    function step(p) {
+        var c = cam.p, x = c[0], y = c[1], n = Math.max(1, Math.ceil(Math.hypot(p[0] - x, p[1] - y) / .04)), dx = (p[0] - x) / n, dy = (p[1] - y) / n, from = inside(x, y);
+        for (var i = 0; i < n; i++) {
+            if (!from || inside(x + dx, y + dy)) { x += dx; y += dy; from = from || inside(x, y); }
+            else if (inside(x + dx, y)) x += dx; else if (inside(x, y + dy)) y += dy; else break;
+        }
+        return [x, y, E];
+    }
     function free(p) {
+        if (area) return step(p);
         var x = clamp(p[0], AREA[0], AREA[1]), y = clamp(p[1], AREA[2], AREA[3]);
         for (var k = 0; k < 3; k++) {
             var dx = x - 2.95, dy = y - 4.3, r = Math.hypot(dx, dy) || .01; if (r < 2.3) { x = 2.95 + dx / r * 2.3; y = 4.3 + dy / r * 2.3; }
@@ -176,7 +260,7 @@
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         view = mvp(w / h); gl.viewport(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
         var go = function (pr, name) {
-            var m = meshes[name]; if (!m) return; gl.useProgram(pr.p); gl.uniformMatrix4fv(pr.u.M, false, view.m); gl.uniform3fv(pr.u.lo, m.lo); gl.uniform3fv(pr.u.sz, m.sz);
+            var m = meshes[name]; if (!m || !m.n) return; gl.useProgram(pr.p); gl.uniformMatrix4fv(pr.u.M, false, view.m); gl.uniform3fv(pr.u.lo, m.lo); gl.uniform3fv(pr.u.sz, m.sz);
             if (pr.u.eye) gl.uniform3fv(pr.u.eye, cam.p); if (pr.u.time) gl.uniform1f(pr.u.time, calm ? 0 : now / 1000);
             if (pr.u.s) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.tex); gl.uniform1i(pr.u.s, 0); }
             gl.bindVertexArray(m.vao); if (m.tri) gl.drawArrays(gl.TRIANGLES, 0, m.n); else gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0);
@@ -188,11 +272,11 @@
         gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); go(P.water, 'water'); go(P.pane, 'pane');
     }
     var empty = gl.createVertexArray(), scale = 2, last = 0, slow = 0, ready = false, shown = -1;
-    function caption(i) { if (i === shown) return; shown = i; $('.tour-caption').textContent = tour.stops[i][en ? 4 : 3]; }
+    function caption(i) { while (i && !tour.stops[i][3]) i--; if (i === shown) return; shown = i; $('.tour-caption').textContent = tour.stops[i][en ? 4 : 3]; }
     function frame(now) {
         requestAnimationFrame(frame);
         var dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
-        if (!ready || !tour || document.hidden) return;
+        if (!ready || !tour || document.hidden || !root.classList.contains('is-open')) return;
         if (playing) {
             time += dt; var s = sample(time), c = s.cam;
             if (blend) { blend.u = Math.min(1, blend.u + dt / 1.4); var k = blend.u * blend.u * (3 - 2 * blend.u), b = blend.c; c = { p: add(b.p, sub(c.p, b.p), k), y: b.y + (near(c.y, b.y) - b.y) * k, t: b.t + (c.t - b.t) * k }; if (blend.u >= 1) blend = null; }
@@ -220,10 +304,32 @@
         playing = v; root.classList.toggle('is-playing', v); btn.setAttribute('aria-label', v ? T.pause : T.play);
         if (!v && tour) { if (tour.mode === 'orbit') orbit = orbitFromCam(); $('.tour-hint').textContent = tour.mode === 'walk' ? T.hintWalk : T.hintOrbit; }
     }
+    // the house and each apartment are separate downloads; only the last one opened stays in memory
+    var scenes = {}, wanted = '';
+    function open(key) {
+        if (scenes[key]) return Promise.resolve(scenes[key]);
+        var pre = key === 'casa' ? '' : key + '-', m = small ? '-m' : '';
+        return load(key + '.bin').then(build).then(function (sc) {
+            var j = [image(pre + (pre ? 'luz' : 'casa-luz') + m + '.webp', sc.meshes.arch), image(pre + 'suelo.webp', sc.meshes.ground)];
+            if (!pre) j.push(image('lejos.webp', sc.meshes.far));
+            return Promise.all(j).then(function () { return sc; });
+        });
+    }
+    function drop(sc) { Object.keys(sc.meshes).forEach(function (k) { var m = sc.meshes[k]; if (m.tex) gl.deleteTexture(m.tex); m.buf.forEach(function (b) { gl.deleteBuffer(b); }); gl.deleteVertexArray(m.vao); }); }
     function start(name) {
-        tourName = name; tour = TOURS[name]; time = 0; cam = sample(0).cam; blend = null; walkTo = null; shown = -1; playing = false; caption(0);
+        var key = TOURS[name].scene || 'casa'; wanted = name; $('.tour-status').textContent = scenes[key] ? '' : (key === 'casa' ? T.loading : T.loadingApt);
+        root.classList.toggle('is-loading', !scenes[key]);
+        return open(key).then(function (sc) {
+            if (wanted !== name) { if (!scenes[key]) drop(sc); return; }
+            Object.keys(scenes).forEach(function (k) { if (k !== key) { drop(scenes[k]); delete scenes[k]; } });
+            scenes[key] = sc; meshes = sc.meshes; area = sc.walk; root.classList.remove('is-loading'); $('.tour-status').textContent = ''; begin(name);
+        }).catch(function () { root.classList.remove('is-loading'); if (wanted === name) { root.classList.remove('is-open'); $('.tour-status').textContent = T.net; } });
+    }
+    function begin(name) {
+        tourName = name; tour = TOURS[name]; E = tour.eye || 8; time = 0; cam = sample(0).cam; blend = null; walkTo = null; shown = -1; playing = false; caption(0);
         var marks = $('.tour-stops'); marks.textContent = '';
         tour.stops.forEach(function (s, i) {
+            if (!s[3]) return; // only a point the path goes through
             var b = document.createElement('button'); b.type = 'button'; b.style.left = stopTime(i) / total() * 100 + '%'; b.setAttribute('aria-label', s[en ? 4 : 3]); b.title = s[en ? 4 : 3];
             b.onclick = function () { jump(stopTime(i)); }; marks.appendChild(b);
         });
@@ -253,8 +359,8 @@
         if (playing) { setPlaying(false); return; }
         if (tour.mode !== 'walk') return;
         var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2;
-        var d = add(add(view.f, view.r, x * view.kx), view.u, y * view.k), t = d[2] < -.02 ? (6.4 - cam.p[2]) / d[2] : 0;
-        if (t > 0) { walkTo = free(add(cam.p, d, Math.min(t, 14))); }
+        var d = add(add(view.f, view.r, x * view.kx), view.u, y * view.k), t = d[2] < -.02 ? ((tour.floor === undefined ? 6.4 : tour.floor) - cam.p[2]) / d[2] : 0;
+        if (t > 0) { var q = add(cam.p, d, Math.min(t, 14)); walkTo = area ? [q[0], q[1], E] : free(q); }
     };
     function zoom(f, s) { if (tour.mode === 'orbit') { orbit.r *= f; applyOrbit(); } else { var d = dirOf(cam.y, 0); cam.p = free(add(cam.p, d, s)); dirty = true; } }
     cv.addEventListener('wheel', function (e) { if (!tour) return; e.preventDefault(); if (playing) setPlaying(false); zoom(Math.exp(e.deltaY * .001), -e.deltaY * .003); }, { passive: false });
@@ -276,15 +382,9 @@
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; fail(); });
 
     // ---------- go
-    $('.tour-status').textContent = T.loading;
     var small = Math.min(screen.width, screen.height) < 700 || (navigator.deviceMemory || 8) < 4 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096;
-    load('casa.bin').then(function (b) {
-        build(b);
-        return Promise.all([image(small ? 'casa-luz-m.webp' : 'casa-luz.webp', meshes.arch), image('suelo.webp', meshes.ground), image('lejos.webp', meshes.far)]);
-    }).then(function () {
-        ready = true; root.classList.add('is-ready'); $('.tour-status').textContent = '';
-        var want = location.hash.slice(1); if (TOURS[want]) start(want);
-        requestAnimationFrame(frame);
-    }).catch(fail);
-    window.__tour = { start: start, jump: function (t) { jump(t); }, pause: function () { setPlaying(false); }, state: function () { return { playing: playing, time: time, p: cam.p, y: cam.y, t: cam.t, ready: ready, tour: tourName, scale: scale }; } };
+    ready = true; root.classList.add('is-ready');
+    var want = location.hash.slice(1); if (Object.prototype.hasOwnProperty.call(TOURS, want)) start(want);
+    requestAnimationFrame(frame);
+    window.__tour = { start: start, jump: function (t) { jump(t); }, pause: function () { setPlaying(false); }, state: function () { return { playing: playing, time: time, p: cam.p, y: cam.y, t: cam.t, ready: ready, busy: root.classList.contains('is-loading'), tour: tourName, scale: scale }; } };
 })();

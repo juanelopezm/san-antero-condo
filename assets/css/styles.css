@@ -2623,3 +2623,15 @@ main section[id],
         text-align: center;
     }
 }
+
+.tour-link {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin: 0 auto 0.75rem;
+    font-weight: 700;
+    color: #005b8f;
+    text-underline-offset: 0.2em;
+}
