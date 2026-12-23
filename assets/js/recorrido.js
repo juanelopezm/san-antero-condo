@@ -5,6 +5,7 @@
     var root = document.getElementById('tour');
     if (!root) return;
     var base = root.dataset.assets, en = document.documentElement.lang === 'en';
+    var V = '?v=4'; // bump with every new bake so models and tours never mix versions
     var T = en ? {
         play: 'Play', pause: 'Pause', loading: 'Loading the house…', loadingApt: 'Loading the apartment…', net: 'It did not load. Check your connection and tap again.', fail: 'Your phone or browser could not open the 3D tour. You can still see the photos and videos on the main page.',
         hintWalk: 'Drag to look around · Tap the floor to walk there', hintOrbit: 'Drag to turn the house · Pinch or scroll to get closer', end: 'That was the tour. Look around as long as you like.'
@@ -40,6 +41,7 @@
             [5, [2.4, 2.3, 1.5], [2.0, 6, 1.0], 'Sales directo a la terraza del frente', 'Step straight out to the front terrace'],
             [6, [2.6, 2.75, 1.5], [6.2, 2.9, 1.0], 'Cocina con nevera grande y mesa larga', 'Kitchen with a large fridge and a long table'],
             [5, [2.2, 0.8, 1.5], [4.3, 1.2, 1.2], 'Televisor, y al lado el baño', 'TV, with the bathroom next to it'],
+            [4.5, [3.45, 0.72, 1.5], [5.8, 0.95, 1.0], 'El baño', 'The bathroom'],
             [6, [3.1, -0.1, 1.5], [0.8, -2.3, 0.8], 'La habitación del camarote, que se puede cerrar', 'The bunk room, which can be closed off'],
             [3.0, [3.5, -0.82, 1.5], [6, -1.1, 0.9]],
             [3.0, [4.48, -0.8, 1.5], [6.3, -1.3, 0.7], 'La habitación principal', 'The main bedroom'],
@@ -48,22 +50,23 @@
             [0, [0.6, 1.2, 1.5], [5, 2.4, 1.0], 'Bienvenido al apartamento 102', 'Welcome to apartment 102'],
             [5, [2.6, 0.7, 1.5], [1.4, 3.2, 0.7], 'Dos camas en el espacio principal', 'Two beds in the main space'],
             [6, [4.2, 1.2, 1.5], [7.6, 2.3, 0.9], 'Comedor para cuatro, junto a la puerta de vidrio', 'Table for four, by the glass door'],
-            [6, [7.6, 0.5, 1.5], [5.6, -2.2, 1.0], 'La cocina, con nevera grande', 'The kitchen, with a large fridge'],
+            [6, [7.2, 0.9, 1.5], [6.0, -1.5, 1.0], 'La cocina, con nevera grande', 'The kitchen, with a large fridge'],
             [7, [4.6, 1.2, 1.5], [1.2, 0.4, 1.1], 'Mirando hacia la entrada', 'Looking back to the entrance'],
             [3.0, [2.0, 0.7, 1.5], [1.2, -1.2, 0.9]],
             [3.0, [1.9, -0.4, 1.5], [0.9, -2.3, 0.7], 'La habitación, con cama doble', 'The bedroom, with a double bed'],
             [3.5, [2.0, 0.6, 1.5], [3.4, 0.2, 1.2]],
             [3.5, [3.68, 0.5, 1.5], [4.2, -2.4, 1.0], 'El baño', 'The bathroom']] },
         '103': { mode: 'walk', scene: '103', eye: 1.5, floor: 0, stops: [
-            [0, [0.6, 4.15, 1.5], [3.6, 2.2, 1.1], 'Bienvenido al apartamento 103', 'Welcome to apartment 103'],
-            [5, [0.9, 2.2, 1.5], [2.8, 5.6, 0.8], 'Cama doble grande y aire acondicionado', 'Large double bed and air conditioning'],
-            [5, [1.2, 1.7, 1.5], [4.6, 0.7, 1.0], 'El comedor', 'The dining area'],
-            [5, [2.6, 1.25, 1.5], [5.1, 1.6, 1.1], 'Cocina con nevera grande', 'Kitchen with a large fridge'],
-            [2.7, [2.35, 1.6, 1.5], [2.6, 4.5, 1.1]],
-            [2.7, [2.35, 4.05, 1.5], [5.5, 4.4, 1.1]],
-            [2.7, [3.6, 4.1, 1.5], [7.0, 4.8, 0.9], 'Al fondo, otra cama y un camarote', 'At the back, another bed and a bunk bed'],
-            [5, [4.1, 4.9, 1.5], [6.3, 3.3, 1.0], 'Este rincón se puede cerrar', 'This corner can be closed off'],
-            [6, [4.4, 4.4, 1.5], [4.4, 2.4, 1.0], 'El baño', 'The bathroom']] },
+            [0, [0.95, 4.2, 1.5], [3.6, 3.0, 1.1], 'Bienvenido al apartamento 103', 'Welcome to apartment 103'],
+            [5, [1.15, 2.3, 1.5], [2.7, 6, 0.8], 'Cama doble grande y aire acondicionado', 'Large double bed and air conditioning'],
+            [5, [1.2, 1.75, 1.5], [4.4, 0.6, 1.0], 'El comedor', 'The dining area'],
+            [5, [2.65, 0.95, 1.5], [4.8, 1.85, 1.1], 'Cocina con nevera grande', 'Kitchen with a large fridge'],
+            [2.7, [2.3, 1.7, 1.5], [2.4, 4.5, 1.1]],
+            [2.7, [2.3, 4.5, 1.5], [5.5, 4.7, 1.1]],
+            [4, [4.0, 4.55, 1.5], [7.7, 5.1, 0.9], 'Al fondo, otra cama y un camarote', 'At the back, another bed and a bunk bed'],
+            [5, [5.95, 5.3, 1.5], [6.9, 3.0, 1.0], 'Este rincón se puede cerrar', 'This corner can be closed off'],
+            [4.5, [4.2, 6.0, 1.5], [3.5, 4.0, 1.25], 'El televisor, frente a la cama grande', 'The TV, facing the large bed'],
+            [6, [4.97, 4.5, 1.5], [4.55, 2.5, 1.05], 'El baño', 'The bathroom']] },
         '104': { mode: 'walk', scene: '104', eye: 1.5, floor: 0, stops: [
             [0, [6.4, 3.4, 1.5], [2.6, 2.1, 1.1], 'Bienvenido al apartamento 104', 'Welcome to apartment 104'],
             [5, [3.9, 0.8, 1.5], [6.7, 2.3, 0.9], 'La sala, con cama y televisor', 'The living room, with a daybed and TV'],
@@ -74,7 +77,7 @@
             [5, [2.7, -1.2, 1.5], [6.7, -2.3, 1.0], 'Otra cama, con aire acondicionado', 'Another bed, with air conditioning'],
             [2.7, [3.9, -0.6, 1.5], [3.7, 1.5, 1.2]],
             [2.7, [3.95, 0.7, 1.5], [1.8, 1.0, 1.1]],
-            [2.7, [3.5, 1.05, 1.5], [1.4, 0.8, 1.0], 'El baño', 'The bathroom']] },
+            [2.7, [3.5, 1.05, 1.5], [1.6, 0.75, 0.95], 'El baño', 'The bathroom']] },
         '201': { mode: 'walk', scene: '201', eye: 1.5, floor: 0, stops: [
             [0, [0.42, 2.0, 1.5], [5.2, 0.55, 1.1], 'Bienvenido al apartamento 201', 'Welcome to apartment 201'],
             [3.0, [0.45, 0.75, 1.5], [3.4, 1.5, 1.1]],
@@ -82,14 +85,20 @@
             [6, [6.0, 0.75, 1.5], [8.6, 2.1, 0.95], 'El comedor', 'The dining room'],
             [5, [10.1, 0.65, 1.5], [13, 1.4, 1.0], 'El balcón hacia la calle', 'The balcony facing the street'],
             [6, [8.9, 0.4, 1.5], [10.1, -2.5, 1.0], 'Cocina con nevera grande', 'Kitchen with a large fridge'],
-            [7, [5.9, -0.6, 1.5], [5.8, -3.9, 0.7], 'Primera habitación, con dos camas', 'First bedroom, with two beds'],
+            [4, [6.82, -0.6, 1.5], [6.7, -4, 1.0]],
+            [5, [6.85, -2.1, 1.5], [4.4, -3.3, 0.6], 'Primera habitación, con dos camas', 'First bedroom, with two beds'],
+            [2.7, [6.82, -0.6, 1.5], [4, 1.2, 1.3]],
             [3.0, [5.5, 0.8, 1.5], [3, 1.2, 1.3]],
-            [3.0, [2.5, 0.75, 1.5], [1.6, -1.2, 1.2]],
-            [3.0, [1.7, 0.5, 1.5], [1.8, -3.0, 1.0], 'Hacia las otras habitaciones', 'On to the other bedrooms'],
-            [5, [1.5, -1.9, 1.5], [2.9, -3.9, 0.7], 'Segunda habitación, con aire acondicionado', 'Second bedroom, with air conditioning'],
-            [4.0, [1.55, -0.85, 1.5], [-0.6, -1.0, 1.0]],
-            [4.0, [0.1, -0.8, 1.5], [-2.4, -2.9, 0.6], 'Tercera habitación, con dos camas', 'Third bedroom, with two beds'],
-            [7, [-3.0, -1.45, 1.5], [-9, -2.0, 1.0], 'Y su propio balcón, con vista al campo', 'And its own balcony, looking over the countryside']] },
+            [3, [2.0, 0.7, 1.5], [1.2, -1.4, 1.2]],
+            [4, [1.5, -0.2, 1.5], [0.4, -1.5, 1.1], 'Hacia las otras habitaciones', 'On to the other bedrooms'],
+            [4, [0.45, -1.08, 1.5], [-1.6, -1.6, 0.95], 'Un baño', 'A bathroom'],
+            [2.7, [0.42, -0.28, 1.5], [-2.4, 0.4, 1.0]],
+            [5, [-0.6, -0.35, 1.5], [-2.4, 1.7, 1.0], 'Segunda habitación, con aire acondicionado', 'Second bedroom, with air conditioning'],
+            [3, [1.1, -0.4, 1.5], [2.0, -3.2, 1.2]],
+            [3, [1.87, -1.0, 1.5], [1.6, -4, 1.0]],
+            [5, [1.85, -2.5, 1.5], [0.7, -5, 0.7], 'Tercera habitación, con dos camas', 'Third bedroom, with two beds'],
+            [2.7, [1.45, -3.2, 1.5], [1.4, -7, 1.1]],
+            [7, [1.42, -5.3, 1.5], [1.0, -13, 1.0], 'Y su propio balcón, con vista al campo', 'And its own balcony, looking over the countryside']] },
         '202': { mode: 'walk', scene: '202', eye: 1.5, floor: 0, stops: [
             [0, [6.6, -3.5, 1.5], [6.75, 1.2, 1.05], 'Bienvenido al apartamento 202', 'Welcome to apartment 202'],
             [4, [6.1, -3.3, 1.5], [7.5, -1.7, 0.75], 'El sofá, y al frente el televisor', 'The sofa, with the TV in front'],
@@ -161,7 +170,7 @@
 
     // ---------- data
     var meshes = {}, dirty = true, area = null;
-    function load(name) { return fetch(base + '3d/' + name).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }); }
+    function load(name) { return fetch(base + '3d/' + name + V).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }); }
     function build(buf) {
         var meshes = {};
         var hl = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), o = 4 + hl;
@@ -193,7 +202,7 @@
                 if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
                 mesh.tex = t; ok();
             };
-            i.onerror = no; i.src = base + '3d/' + name;
+            i.onerror = no; i.src = base + '3d/' + name + V;
         });
     }
 

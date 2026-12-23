@@ -76,7 +76,7 @@ def bunk(l=1.98,w=1.2,wt=.95,fr='wood',ladder=1):
         for y,h in((0,1.95),(wt-.08,1.95)):box(x,x+.08,y,y+.08,0,h,fr,skip='d')
         box(x,x+.08,w-.08,w,0,.42,fr,skip='d');beam((x+.04,.04,1.85),(x+.04,wt-.04,1.85),.035,fr)
     box(-l/2,l/2,0,w,.28,.4,fr);soft(-l/2+.05,l/2-.05,.04,w-.03,.4,.6,'sheet',.06);box(-l/2,l/2,0,wt,1.36,1.5,fr);soft(-l/2+.05,l/2-.05,.04,wt-.04,1.5,1.66,'sheet',.05)
-    pillow(-l/2+.33,w*.42,.69,.42,.62,.18,'sheet',ry=-.12);pillow(-l/2+.33,wt/2,1.74,.42,.6,.17,'sheet')
+    s=-ladder;pillow(s*(l/2-.33),w*.42,.69,.42,.62,.18,'sheet',ry=.12*s);pillow(s*(l/2-.33),wt/2,1.74,.42,.6,.17,'sheet')
     x=(l/2-.1)*ladder
     for i in range(4):beam((x-.38*ladder,wt-.03,.62+i*.24),(x,wt-.03,.62+i*.24),.022,fr)
     beam((x-.4*ladder,wt-.03,.4),(x-.4*ladder,wt-.03,1.4),.03,fr)
@@ -194,7 +194,7 @@ def blind(w,z0,z1,m='tan'):
     for i in range(n):
         z=z0+(z1-z0)*i/n;face([(0,-.012,z),(w,-.012,z),(w,.018,z+.043),(0,.018,z+.043)],m)
     box(0,w,-.02,.03,z1-.02,z1+.04,m)
-def outside(z=0,front=1,Y=4,X0=-14,X1=22,sea=False):
+def outside(z=0,front=1,Y=4,X0=-14,X1=22,sea=False,field=False):
     "street, hedges, palms and neighbours seen from the windows; the front is towards +y"
     R.seed(int(Y*10)+int(-z*3))
     with grp('ground'):
@@ -204,13 +204,13 @@ def outside(z=0,front=1,Y=4,X0=-14,X1=22,sea=False):
                     x,y=-26+i*7,-26+j*7;st=y+3>Y+3.5 and y+3<Y+12
                     if (x+7>-1 and x<9.) and (y+7>-6 and y<Y-1) and 0:continue
                     face([(x,y,-.05),(x+7,y,-.05),(x+7,y+7,-.05),(x,y+7,-.05)],'dirt' if st else 'lawn')
-            for x,y,w,d,h in((-9,Y+15,9,8,6.2),(3,Y+17,10,8,6.4),(15,Y+15,9,8,5.8),(17,-4,8,9,3.4)):
+            for x,y,w,d,h in((-9,Y+15,9,8,6.2),(3,Y+17,10,8,6.4),(15,Y+15,9,8,5.8),(17,-4,8,9,3.4))[:3 if field else 4]:
                 box(x,x+w,y,y+d,0,h,'white',skip='d');
                 a,b,c,e,f=x-.4,x+w+.4,y-.4,y+d+.4,h+1.5;P,Q_=(x+w*.35,y+d/2,f),(x+w*.65,y+d/2,f);face([(a,c,h),(b,c,h),Q_,P],'terracotta');face([(b,e,h),(a,e,h),P,Q_],'terracotta');face([(a,e,h),(a,c,h),P],'terracotta');face([(b,c,h),(b,e,h),Q_],'terracotta')
                 for k in range(3):
                     for q in(1.,4.):
                         if q<h-1:box(x+1+k*2.7,x+2.6+k*2.7,y-.04,y,q,q+1.4,'glassdark',skip='b');box(x-.04,x,y+1+k*2.2,y+2.3+k*2.2,q,q+1.4,'glassdark',skip='r')
     with at(0,0,z):
-        for x,y,h in((-4,Y+7,4.2),(1.2,Y+12.6,5),(5.6,Y+13,4.5),(9.5,Y+7,4),(12.5,1,4.4),(-9,Y+12.5,4.6)):palm(x,y,0,h,L=2.1,k=12,n=16)
+        for x,y,h in((-4,Y+7,4.2),(1.2,Y+12.6,5),(5.6,Y+13,4.5),(9.5,Y+7,4),(22 if field else 12.5,9 if field else 1,4.4),(-9,Y+12.5,4.6)):palm(x,y,0,h,L=2.1,k=12,n=16)
         for a,b in((-9,-1.5),(-.5,7),(8.5,16)):hedge(a,b,Y+13.4,Y+14.1,.9,500,.13)
         for x,y in((11,4.6),(12.5,-2.5),(10.4,-5)):leafblob(x,y,2.6,1.6,1.6,1.5,420,.17,'almond');beam((x,y,0),(x,y,2),.1,'hedgecore',6)
