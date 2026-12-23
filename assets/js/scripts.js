@@ -382,7 +382,48 @@
         select(groups[0]);
     }
 
+    // The menu capsule marks the section on screen and keeps its link in view on phones.
+    function initActiveMenu() {
+        const menu = document.querySelector('.quick-links');
+        if (!menu || !('IntersectionObserver' in window)) return;
+        const links = new Map();
+        menu.querySelectorAll('a[href^="#"]').forEach((a) => {
+            const target = document.getElementById(a.hash.slice(1));
+            if (target) links.set(target, a);
+        });
+        const onScreen = new Set();
+        const watcher = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+            const current = Array.from(links.keys()).find((target) => onScreen.has(target));
+            links.forEach((a, target) => {
+                if (target !== current) { a.removeAttribute('aria-current'); return; }
+                a.setAttribute('aria-current', 'true');
+                menu.scrollTo({ left: a.offsetLeft - menu.offsetLeft - (menu.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        links.forEach((a, target) => watcher.observe(target));
+    }
+
+    // Headings, cards and photos rise gently the first time they come on screen.
+    function initReveal() {
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const groups = 'main section > h2, .compare, .apartment-type > h3, .apartment .media-gallery, .apartment .unit-photos, .highlights-grid > *, .terrace-moments > *, ' +
+            '.why-layout > img, .why-layout li, .tour-banner > *, .amenities-column, .event-card, .attraction-item, .gallery-grid > *';
+        const items = Array.from(document.querySelectorAll(groups)).filter((el) => !el.id && el.getBoundingClientRect().top > window.innerHeight);
+        const done = (el) => { el.classList.remove('reveal', 'is-shown'); el.style.removeProperty('--wait'); };
+        const watcher = new IntersectionObserver((entries) => {
+            entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+                watcher.unobserve(e.target);
+                e.target.style.setProperty('--wait', Math.min(i, 5) * 90 + 'ms');
+                e.target.classList.add('is-shown');
+                setTimeout(done, 1600, e.target); // Leave the element's own hover effects alone afterwards
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach((el) => { el.classList.add('reveal'); watcher.observe(el); });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        initActiveMenu();
         initGalleryTabs();
         initPhotoViewer();
         attachScrollCue();
@@ -393,5 +434,6 @@
         loadPricing();
         attachCtaTracking();
         attachLanguageSwitchTracking();
+        initReveal();
     });
 })();

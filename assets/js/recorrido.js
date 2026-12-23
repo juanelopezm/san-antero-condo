@@ -5,7 +5,7 @@
     var root = document.getElementById('tour');
     if (!root) return;
     var base = root.dataset.assets, en = document.documentElement.lang === 'en';
-    var V = '?v=4'; // bump with every new bake so models and tours never mix versions
+    var V = '?v=5'; // bump with every new bake so models and tours never mix versions
     var T = en ? {
         play: 'Play', pause: 'Pause', loading: 'Loading the house…', loadingApt: 'Loading the apartment…', net: 'It did not load. Check your connection and tap again.', fail: 'Your phone or browser could not open the 3D tour. You can still see the photos and videos on the main page.',
         hintWalk: 'Drag to look around · Tap the floor to walk there', hintOrbit: 'Drag to turn the house · Pinch or scroll to get closer', end: 'That was the tour. Look around as long as you like.'
@@ -37,9 +37,9 @@
             [6, [12.6, 1.0, E], [7.0, 2.5, 7.4], 'Aquí te esperamos', 'We are waiting for you here']] },
         '101': { mode: 'walk', scene: '101', eye: 1.5, floor: 0, stops: [
             [0, [0.6, 0.75, 1.5], [4.2, 2.9, 1.2], 'Bienvenido al apartamento 101', 'Welcome to apartment 101'],
-            [5, [3.3, 0.9, 1.5], [0.6, 3.3, 1.0], 'La sala, con su cama y mucha luz', 'The living room, with its daybed and plenty of light'],
-            [5, [2.4, 2.3, 1.5], [2.0, 6, 1.0], 'Sales directo a la terraza del frente', 'Step straight out to the front terrace'],
-            [6, [2.6, 2.75, 1.5], [6.2, 2.9, 1.0], 'Cocina con nevera grande y mesa larga', 'Kitchen with a large fridge and a long table'],
+            [5, [2.8, 0.85, 1.5], [0.6, 3.5, 1.0], 'La sala, con su cama y mucha luz', 'The living room, with its daybed and plenty of light'],
+            [5, [2.2, 2.7, 1.5], [2.0, 6.4, 1.0], 'Sales directo a la terraza del frente', 'Step straight out to the front terrace'],
+            [6, [2.4, 2.6, 1.5], [6.4, 3.15, 1.0], 'Cocina con nevera grande y mesa larga', 'Kitchen with a large fridge and a long table'],
             [5, [2.2, 0.8, 1.5], [4.3, 1.2, 1.2], 'Televisor, y al lado el baño', 'TV, with the bathroom next to it'],
             [4.5, [3.78, 0.74, 1.5], [5.8, 1.0, 0.95], 'El baño', 'The bathroom'],
             [6, [3.1, -0.1, 1.5], [0.8, -2.3, 0.8], 'La habitación del camarote, que se puede cerrar', 'The bunk room, which can be closed off'],

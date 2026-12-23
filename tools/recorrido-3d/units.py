@@ -9,11 +9,11 @@ def hall(x0,x1,y0,y1,z=0):
         if z!=(p[0]+q[0])/2:W(q,p,t=.06)
     lamp((x0+x1)/2,(y0+y1)/2,.7)
 def u101():
-    X,K,Y,S=7.0,4.05,4.0,-3.0   # K: wall with the TV, S: back wall
+    X,K,Y,S=7.0,4.05,4.4,-3.0   # K: wall with the TV, S: back wall
     slab(-.06,X+.06,S-.06,Y+.06,'lam')
     hall(-1.7,0,-.9,1.9)
     W((0,S),(0,Y),[(3.18,4.03,0,2.12),(.55,2.05,1.98,2.38)])            # painting wall, entrance, high window over the bunk
-    W((X,Y),(X,S),[(.55,1.75,.95,2.15),(3.35,3.85,1.75,2.15),(4.95,6.15,.95,2.1)])
+    W((X,Y),(X,Y-.64));W((X,Y-.64),(X,S),[(.24,1.14,.85,2.2),(3.11,3.61,1.75,2.15),(4.71,5.91,.95,2.1)])
     W((0,Y),(X,Y),[(.95,3.35,0,2.3)]);W((X,S),(0,S))
     W((K,S),(K,1.75),[(1.75,2.6,0,2.1),(3.35,4.1,0,2.1)])             # bedroom door, bathroom door
     W((K,1.75),(X,1.75));W((K,0),(X,0))
@@ -38,22 +38,26 @@ def u101():
     with at(.95,Y):slider(2.4,2.3,2,op=1)
     with at(.35,Y-.14):rod(3.2,2.42);curtain(.62,.05,2.42)
     with at(3.32,Y-.14):curtain(.25,.05,2.42)
-    with at(.08,2.62,rz=-Q):daybed(1.95,.95,('orange','orange'));picture(.95,.68,1.35,'img:cuadro101')
-    fan(1.95,2.0);lamp(1.2,1.0);lamp(3.0,1.0);lamp(3.0,3.0)
+    with at(.08,3.0,rz=-Q):daybed(1.95,.95,('orange','orange'));picture(.95,.68,1.35,'img:cuadro101')
+    fan(1.95,2.2);lamp(1.2,1.0);lamp(3.0,1.0);lamp(3.0,3.0)
     # TV wall and long wooden table that turns the corner into the kitchen
     with at(K-.06,1.18,rz=Q):tv(.95,1.6,.56)
     with at(K-.06,1.33,rz=Q):niche(.5,.2,1.28);niche(.42,.2,.98);box(-.1,.08,.04,.16,1.0,1.07,'orange')
-    with at(K+.55,2.1):table(2.35,.62,.92,'plankt','plas')
-    with at(K+.75,1.81):box(0,.62,0,.24,1.32,2.0,'cabw')
-    for x in(3.75,4.5,5.2):
-        with at(x,2.6,rz=math.pi):chair()
-    with at(2.95,2.1,rz=-Q):chair()
-    # kitchen along the front wall
-    with at(4.42,Y-.06,rz=math.pi):fridge()
-    with at(X-.06,Y-.06,rz=math.pi):kitchen(1.75+.1,'cab',sink=.72,hob=.3);uppers(1.3,1.55,.5);hood(.6,1.42)
-    with at(X-.1,Y-1.75,rz=Q):blind(1.2,.98,2.15)
-    with at(X,Y-1.75,rz=Q):slider(1.2,1.2,2,z=.95)
-    lamp(5.6,2.8)
+    # L-shaped: narrow along the bathroom block, wide in front of the TV wall
+    with at(4.55,2.06):table(2.5,.5,.8,'plankt','plas')
+    with at(3.645,1.48):table(.69,.66,.8,'plankt','plas')
+    with at(K+.5,1.81):box(0,.55,0,.26,1.1,1.8,'cabw')
+    for x in(3.75,4.5,5.25):
+        with at(x,2.24,rz=math.pi):chair()
+    with at(3.32,1.62,rz=-Q):chair()
+    # kitchen along the front wall; its end wall stands forward of the window wall
+    J=Y-.58;E=X-.3
+    W((E,Y),(E,J));W((E,J),(X,J))
+    with at(4.98,Y-.06,rz=math.pi):fridge()
+    with at(E-.06,Y-.06,rz=math.pi):kitchen(1.62,'cab',sink=.68,hob=.24);uppers(1.45,1.55,.5);hood(.6,1.42)
+    with at(X-.1,Y-1.78,rz=Q):blind(.9,.88,2.2)
+    with at(X,Y-1.78,rz=Q):slider(.9,1.35,2,z=.85)
+    lamp(5.6,2.95)
     # bathroom
     slab_b=(K+.06,X-.06,.06,1.69);face([(slab_b[0],.06,.006),(slab_b[1],.06,.006),(slab_b[1],1.69,.006),(slab_b[0],1.69,.006)],'bathf')
     for q in(((X-.075,.06),(X-.075,1.69)),):box(X-.072,X-.06,.06,1.69,0,1.75,'bathw')
