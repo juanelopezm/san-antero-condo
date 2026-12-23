@@ -2591,3 +2591,35 @@ main section[id],
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+/* Link to the 3D tour (recorrido.html) */
+.tour-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.tour-banner-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+.tour-banner-text h2 {
+    margin-top: 0;
+    text-align: inherit;
+}
+
+.tour-banner-text p + p {
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 760px) {
+    .tour-banner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        text-align: center;
+    }
+}

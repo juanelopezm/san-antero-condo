@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="only light">
+    <title>3D tour of the house · Mi Pequeño Paraíso</title>
+    <meta name="description" content="Walk around the house and the terrace in 3D, on your phone or computer.">
+    <meta property="og:title" content="3D tour of the house · Mi Pequeño Paraíso">
+    <meta property="og:description" content="Walk around the house and the terrace in 3D, on your phone or computer.">
+    <meta property="og:image" content="https://san-antero-condo.vercel.app/assets/images/compartir-3d-en.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://juanelopezm.github.io/san-antero-condo/en/recorrido.html">
+    <link rel="alternate" hreflang="es" href="https://juanelopezm.github.io/san-antero-condo/recorrido.html">
+    <link rel="alternate" hreflang="en" href="https://juanelopezm.github.io/san-antero-condo/en/recorrido.html">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/recorrido.css?v=1">
+</head>
+<body>
+    <main id="tour" class="tour" data-assets="../assets/">
+        <canvas aria-label="3D view of the house" role="img"></canvas>
+        <div class="tour-start">
+            <div class="tour-panel">
+                <p class="tour-brand">Mi Pequeño Paraíso</p>
+                <h1>Tour the house in 3D</h1>
+                <p>Choose where to start. You can stop at any time and look around on your own.</p>
+                <div class="tour-cards">
+                    <button type="button" data-start="casa"><img src="../assets/images/recorrido-casa.jpg" alt="" width="640" height="400"><span><strong>The whole house</strong>The front, the balconies and the terrace from above</span></button>
+                    <button type="button" data-start="terraza"><img src="../assets/images/recorrido-terraza.jpg" alt="" width="640" height="400"><span><strong>The terrace</strong>Jacuzzi, tables, hammocks and grill</span></button>
+                </div>
+                <p class="tour-status" role="status"></p>
+                <p class="tour-links"><a href="./index.html">Back to the page</a><a href="../recorrido.html" lang="es">Español</a></p>
+                <p class="tour-note">Model made from our photos and videos. Some furniture and details may change.</p>
+            </div>
+        </div>
+        <div class="tour-top">
+            <button type="button" class="tour-menu">Tours</button>
+            <a class="tour-wa" href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" data-cta-location="tour">Ask about dates</a>
+        </div>
+        <div class="tour-bar">
+            <p class="tour-caption" aria-live="polite"></p>
+            <p class="tour-hint"></p>
+            <div class="tour-controls">
+                <button type="button" class="tour-play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg></button>
+                <div class="tour-track"><div class="tour-stops"></div><input class="tour-range" type="range" min="0" max="1000" value="0" aria-label="Tour progress"></div>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/recorrido.js?v=1" defer></script>
+</body>
+</html>
