@@ -17,6 +17,20 @@ def cull(o):
                 if bv.ray_cast(p+n*.004,d,.06)[0] is None:vis=True;break
             if vis:break
         if not vis:kill.append(f)
+    fl=0;dead=set(kill)
+    for f in bm.faces:
+        if f in dead:continue
+        n=f.normal;c=f.calc_center_median();op=[0,0]
+        for s in(0,1):
+            m=n*(1-2*s)
+            for v in [None]+list(f.verts):
+                p=c if v is None else c.lerp(v.co,.8)
+                for _ in range(14):
+                    d=Vector((R.gauss(0,1),R.gauss(0,1),R.gauss(0,1))).normalized()
+                    if d.dot(m)<0:d=-d
+                    if bv.ray_cast(p+m*.004,d,60)[0] is None:op[s]+=1
+        if op[0]==0 and op[1]>2:f.normal_flip();fl+=1
+    t(f'flipped {fl}')
     bmesh.ops.delete(bm,geom=kill,context='FACES');bm.to_mesh(o.data);bm.free();t(f'{o.name} culled {len(kill)} left {len(o.data.polygons)}')
 def sel(o):
     for x in bpy.data.objects:x.select_set(False)
@@ -62,4 +76,4 @@ def dump(o,name,uv=True,col=None):
 dump(O['leaf'],'m_leaf',False,a)
 for k in('arch','ground','far'):dump(O[k],'m_'+k)
 t('dumped')
-bake(O['arch'],2048,int(72*K),True,'arch_l');t('done')
+bake(O['arch'],4096,int(28*K),True,'arch_l');t('done')

@@ -24,7 +24,7 @@
             [7, [1.5, -5.5, 13.5], [8, 5, 6.6], 'Solo para los huéspedes de la casa', 'Only for guests of the house'],
             [8, [24, -13, 12.5], [8.5, 5, 5], 'La playa está a 90 metros', 'The beach is 90 metres away']] },
         terraza: { mode: 'walk', stops: [
-            [0, [8.75, 7.35, E], [8.2, 1, 7.6], 'Bienvenido a la terraza', 'Welcome to the terrace'],
+            [0, [8.25, 7.5, E], [7.3, 1, 7.6], 'Bienvenido a la terraza', 'Welcome to the terrace'],
             [5, [8.95, 6.7, E], [6.6, 3.2, 7.2], 'Mesas largas bajo techo para comer juntos', 'Long tables under a roof to eat together'],
             [6, [8.95, 3.4, E], [3.4, 3.9, 7.0], 'Una sala al aire libre', 'An open-air living area'],
             [6, [5.35, 2.7, E], [2.9, 4.5, 7.0], 'El jacuzzi, privado para la casa', 'The jacuzzi, private to the house'],

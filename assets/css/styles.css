@@ -2609,6 +2609,7 @@ main section[id],
 
 .tour-banner-text h2 {
     margin-top: 0;
+    text-align: inherit;
 }
 
 .tour-banner-text p + p {

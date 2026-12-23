@@ -11,6 +11,8 @@ minutes. Product definition: `docs/PRODUCT.md`. Work queue: `docs/BACKLOG.md`.
 index.html          Spanish page (primary, canonical)
 en/index.html       English page (must stay in structural parity with Spanish)
 101/ ... 202/, destacados/  Short share links (also under en/): WhatsApp preview card, then redirect to the section
+recorrido.html      3D tour (also en/): own WebGL viewer in assets/js/recorrido.js, model in assets/3d
+tools/recorrido-3d/ Scripts that build the 3D model (dev only, see its README)
 assets/css|js|images  Shared assets (en/css + en/js are legacy forks — PRD-001 removes them)
 docs/PRODUCT.md     Deduced product vision + site-wide invariants
 docs/BACKLOG.md     PRD status table + open owner decisions

@@ -15,7 +15,7 @@ def bay(x0,x1,up,lo,side):
     with at(a,1.0,3.44):
         face([(0,0,0),(w,0,0),(w,0,2.11),(0,0,2.11)],'glassblue')
         for u in(0,w*.62,w*.76,w-.05):box(u,u+.05,-.05,0,0,2.11,'frame',skip='b')
-        for z in(0,1.72,2.06):box(0,w,-.05,0,z,z+.05,'frame',skip='b')
+        for z in(0,1.72,2.06):box(0,w,-.042,0,z,z+.05,'frame',skip='b')
     for x,s in((x0,1),(x1,-1)):
         p,q=((x,0),(x,.95)) if s<0 else ((x,.95),(x,0))
         wall(q if s<0 else p,p if s<0 else q,0,5.96,'white') if 0 else face([(x,0,.42),(x,.95,.42),(x,.95,5.96),(x,0,5.96)][::(1 if s<0 else -1)][::-1],'white')
@@ -31,7 +31,7 @@ wall((7.6,.95),(9.6,.95),.42,2.94,'white',[(.35,1.68,.44,2.62,.05,None)])
 with at(7.95,1.0,.44):
     w,h=1.33,2.18;face([(0,0,0),(w,0,0),(w,0,h),(0,0,h)],'glassdark')
     for a,b in((0,.06),(.5,.62),(.86,.94),(1.27,1.33)):box(a,b,-.05,0,0,h,'frame',skip='b')
-    for z in(0,.5,1.02,1.54,2.08):box(0,w,-.05,0,z,z+.1,'frame',skip='b')
+    for z in(0,.5,1.02,1.54,2.08):box(0,w,-.042,0,z,z+.1,'frame',skip='b')
 for x in(7.5,9.3):   # pillars, both floors
     box(x,x+.36,-.02,.36,.0,2.94,'concrete',skip='d');box(x,x+.36,-.02,.36,3.42,5.96,'concrete',skip='td')
 # right part

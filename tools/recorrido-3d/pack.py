@@ -8,12 +8,21 @@ def tone(x,e=1.12):
     x=x*e;l=(x@np.array([.2126,.7152,.0722],np.float32))[...,None];t=lambda v:np.where(v<.55,v,.55+.45*(1-np.exp(-(v-.55)/.45)));a=t(x);b=x*(t(l)/np.maximum(l,1e-5))
     return srgb(np.clip(.65*a+.35*b,0,1))
 def den(L,sz):
+    L=1.6*(np.clip(L,0,6)/1.6)**.80  # open up the shade, as a phone camera does
     import cv2
     v=np.sqrt(np.clip(L,0,6)/6);u=(v*65535).astype(np.uint16);out=[]
-    for c in range(3):out.append(cv2.fastNlMeansDenoising(u[...,c],[260.],None,3,9,cv2.NORM_L1))
+    for c in range(3):out.append(cv2.fastNlMeansDenoising(u[...,c],[900. if L.shape[0]>1024 else 400.],None,5,13,cv2.NORM_L1))
     v=np.stack(out,-1).astype(np.float32)/65535;return cv2.resize(v*v*6,(sz,sz),interpolation=cv2.INTER_LINEAR)
+def unblack(k,l):
+    # faces that got no light at all (their back was baked): give them open shade
+    import cv2
+    d=np.load(f'm_{k}.npz');N=l.shape[0];l=l.copy();n=0
+    for s,c in zip(d['ls'],d['lt']):
+        q=d['uv'][s:s+c]*N;m=q.mean(0);P=[m]+[m*.4+v*.6 for v in q];L=[l[min(N-1,int(a[1])),min(N-1,int(a[0]))].max() for a in P]
+        if max(L)<.02:cv2.polylines(l,[np.round(q).astype(np.int32)],True,(.42,.45,.5),5);cv2.fillPoly(l,[np.round(q).astype(np.int32)],(.42,.45,.5));n+=1
+    print('relit',k,n);return l
 def tex(k,out,half=None,q=80):
-    c=np.load(k+'_c.npy').astype(np.float32)[...,:3];l=np.load(k+'_l.npy').astype(np.float32)[...,:3];im=tone(c*den(l,c.shape[0]))
+    c=np.load(k+'_c.npy').astype(np.float32)[...,:3];l=np.load(k+'_l.npy').astype(np.float32)[...,:3];l=unblack(k,l);im=tone(c*den(l,c.shape[0]))
     # float images from Blender start at the bottom row; v is flipped the same way below
     im=Image.fromarray((np.clip(im,0,1)*255+.5).astype(np.uint8)[::-1]);im.save(O+out,quality=q,method=6)
     if half:im.resize((im.width//2,)*2,Image.LANCZOS).save(O+half,quality=q+2,method=6)
