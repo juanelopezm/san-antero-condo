@@ -350,7 +350,32 @@
         }));
     }
 
+    // Show one group of gallery photos at a time; without JavaScript they all show.
+    function initGalleryTabs() {
+        const groups = Array.from(document.querySelectorAll('.gallery-group'));
+        if (groups.length < 2) return;
+        const tabs = document.createElement('div');
+        tabs.className = 'gallery-tabs';
+        const buttons = groups.map((group) => {
+            const heading = group.querySelector('h3');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = heading.textContent;
+            heading.hidden = true;
+            button.addEventListener('click', () => select(group));
+            tabs.appendChild(button);
+            return button;
+        });
+        const select = (chosen) => groups.forEach((group, i) => {
+            group.hidden = group !== chosen;
+            buttons[i].setAttribute('aria-pressed', String(group === chosen));
+        });
+        groups[0].before(tabs);
+        select(groups[0]);
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
+        initGalleryTabs();
         initPhotoViewer();
         attachScrollCue();
         initAnalytics();

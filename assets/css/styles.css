@@ -201,7 +201,7 @@ header {
     
 }
 
-.hero-content h1 {
+.hero-content :is(h1, .hero-title) {
     font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
     font-size: 3.5rem;
     margin-bottom: 1.5rem;
@@ -415,7 +415,7 @@ header {
         margin: 0 1rem;
     }
 
-    .hero-content h1 {
+    .hero-content :is(h1, .hero-title) {
         font-size: 2.5rem;
     }
 
@@ -1211,7 +1211,7 @@ section[id] {
         padding: 1.25rem 1rem;
     }
 
-    .hero-section .hero-content h1 {
+    .hero-section .hero-content :is(h1, .hero-title) {
         font-size: 2rem;
         line-height: 1.2;
         margin-bottom: 0.75rem;
@@ -1327,7 +1327,7 @@ section[id] {
     object-fit: cover;
 }
 
-.hero-section .hero-content h1 {
+.hero-section .hero-content :is(h1, .hero-title) {
     position: relative;
     margin-bottom: 0.75rem;
     font-size: 4.5rem;
@@ -1337,7 +1337,7 @@ section[id] {
     text-shadow: 5px 0 0 #fff, -5px 0 0 #fff, 0 5px 0 #fff, 0 -5px 0 #fff, 3.5px 3.5px 0 #fff, -3.5px 3.5px 0 #fff, 3.5px -3.5px 0 #fff, -3.5px -3.5px 0 #fff, 4.6px 1.9px 0 #fff, -4.6px 1.9px 0 #fff, 4.6px -1.9px 0 #fff, -4.6px -1.9px 0 #fff, 1.9px 4.6px 0 #fff, -1.9px 4.6px 0 #fff, 1.9px -4.6px 0 #fff, -1.9px -4.6px 0 #fff;
 }
 
-.hero-content h1 span {
+.hero-content :is(h1, .hero-title) span {
     display: block;
 }
 
@@ -1392,7 +1392,7 @@ section[id] {
     max-width: none;
 }
 
-.hero-section .hero-jacuzzi .hero-content h1 {
+.hero-section .hero-jacuzzi .hero-content :is(h1, .hero-title) {
     height: 13vw;
     margin: 0 auto 54vw;
     font-size: 6vw;
@@ -1426,7 +1426,7 @@ section[id] {
         margin: 0;
     }
 
-    .hero-section .hero-jacuzzi .hero-content h1 {
+    .hero-section .hero-jacuzzi .hero-content :is(h1, .hero-title) {
         height: 32vw;
         margin-bottom: 86vw;
         font-size: 13vw;
@@ -1479,7 +1479,7 @@ section[id] {
         border-width: 4px;
     }
 
-    .hero-section .hero-content h1 {
+    .hero-section .hero-content :is(h1, .hero-title) {
         font-size: clamp(2.6rem, 13.5vw, 4rem);
         text-shadow: 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff, 2.1px 2.1px 0 #fff, -2.1px 2.1px 0 #fff, 2.1px -2.1px 0 #fff, -2.1px -2.1px 0 #fff, 2.8px 1.1px 0 #fff, -2.8px 1.1px 0 #fff, 2.8px -1.1px 0 #fff, -2.8px -1.1px 0 #fff, 1.1px 2.8px 0 #fff, -1.1px 2.8px 0 #fff, 1.1px -2.8px 0 #fff, -1.1px -2.8px 0 #fff;
     }
@@ -2395,5 +2395,108 @@ main section[id],
     main #sunsets .gallery-grid,
     main #tours .gallery-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Studio vs. apartment comparison */
+.compare {
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.compare table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.compare caption {
+    margin-bottom: 0.75rem;
+    color: #075985;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.compare th,
+.compare td {
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid #e0f2fe;
+    text-align: center;
+}
+
+.compare thead th {
+    color: #075985;
+}
+
+.compare tbody th {
+    text-align: left;
+}
+
+.compare p {
+    margin: 1rem 0 0;
+    text-align: center;
+}
+
+.tour-badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #78350f;
+    font-weight: 700;
+}
+
+/* Photo gallery groups: headings without JavaScript, buttons with it */
+.gallery-group h3 {
+    margin: 1.5rem 0 1rem;
+    text-align: center;
+}
+
+.gallery-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-tabs button {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid #075985;
+    border-radius: 999px;
+    background: #fff;
+    color: #075985;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gallery-tabs button[aria-pressed="true"] {
+    background: #075985;
+    color: #fff;
+}
+
+.gallery-tabs button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .compare {
+        padding: 1rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .compare th,
+    .compare td {
+        padding: 0.6rem 0.2rem;
+    }
+
+    .compare thead th {
+        font-size: 0.8rem;
     }
 }
