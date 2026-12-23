@@ -84,6 +84,8 @@ def mat(name):
     elif N=='bathg':c=mix(brick(u,.6,.3,.004,'5d5b59','54524f','a7a29b',0),ramp(noise(u,4,6),(.3,'cfcfcf'),(.7,'ffffff')),1.,'MULTIPLY')
     elif N=='splitg':c=mix(brick(u,.45,.22,.006,*(('b9bbb4','b1b3ac','96988f') if SC=='104' else ('9aa4a6','929c9f','7d8789'))),ramp(noise(u,14,6),(.3,'d0d0d0'),(.7,'ffffff')),1.,'MULTIPLY')
     elif N=='strip2':c=brick(u,.25,.03,.002,'3d3c3b','9c9a96','2a2a2a',.37)
+    elif N=='woodp':c=ramp(noise(scale(26,1.3),3,7),(.3,'8f8072'),(.7,'bdae9d'))
+    elif N=='marm':c=ramp(noise(scale(1.3,2.2),2.2,9),(.44,'f0eeea'),(.495,'aeb0b2'),(.55,'f0eeea'))
     elif N=='mural':c=img('mural_tex.png')
     elif N=='green mural':c=img('gm_tex.png')
     elif N in('glassblue','curtain'):

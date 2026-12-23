@@ -373,16 +373,19 @@ def u202():
     Y,D,K,E,P=3.1,3.4,6.7,7.9,5.4
     slab(-2.06,E+.06,-4.06,-.06,'tileb');slab(-.06,E+.06,-.06,Y+.06,'tileb')
     hall(P,E,-5.7,-4)
-    W((E,-4),(P,-4),[(.75,1.6,0,2.12)]);W((E,Y),(E,-4));W((P,-4),(P,0))
+    W((E,-4),(P,-4),[(.75,1.6,0,2.12)]);W((E,Y),(E,-4));W((P,-4),(P,0),m='paint',mb='paint');box(P+.06,P+.075,-3.94,-.3,0,H,'woodp');box(P-.06,P+.36,-.3,.06,0,H,'woodp')
+    W((7.56,-4),(7.56,-3.42));W((7.56,-3.42),(E,-3.42))
     W((P,0),(D,0),[(.65,1.7,0,2.15)]);W((D,0),(0,0),m='splitg',mb='paint');W((0,0),(-2,0))
-    W((0,0),(0,Y),[(1.3,2.3,.95,2.15)]);W((0,Y),(E,Y),[(.9,1.9,1.0,2.1),(D+.2,D+2.9,0,2.35),(7.15,7.65,1.0,2.2)]);W((D,Y),(D,0),[(.4,2.35,0,2.15)])
+    W((0,0),(0,Y),[(1.3,2.3,.95,2.15)]);W((0,Y),(E,Y),[(.9,1.9,1.0,2.1),(D+.2,D+2.9,0,2.35)]);W((D,Y),(D,0),[(.4,2.35,0,2.15)])
     W((K,Y),(K,.35));W((K,.35),(E,.35),[(.4,1.1,0,2.1)])
     W((P,-4),(-2,-4),m='splitg');W((-2,-4),(-2,0),[(1.0,2.2,.95,2.15)]);W((1.45,0),(1.45,-2.9),[(.35,1.05,0,2.1),(1.75,2.55,0,2.1)]);W((-2,-1.45),(1.45,-1.45));W((-.4,0),(-.4,-1.45))
+    with at(7.5,-3.72,rz=Q):picture(.5,.8,1.15,'img:rojo','orange')
+    for y in(-2.9,-2.45,-2.0):box(P+.07,P+.085,y-.08,y+.08,2.3,2.46,'screen');box(P-.085,P-.055,y-.08,y+.08,2.3,2.46,'screen')
     # hall: sofa, TV in front, fridge
     with at(6.3,-4):casing(.85,2.12,'wood')
     with at(6.32,-3.93):door(.83,2.08,'wood2',a=math.pi-.05)
-    with at(E-.06,-2.35,rz=Q):daybed(1.9,.85,('white2',),'bluebed')
-    with at(P+.06,-2.1,rz=-Q):box(-.6,.6,0,.4,.7,.74,'tan');box(-.6,-.56,0,.4,0,.7,'tan');box(.56,.6,0,.4,0,.7,'tan');tv(.9,1.35,.52);block(-.6,.6,0,.4,.15)
+    with at(E-.06,-2.3,rz=Q):daybed(1.9,.85,('white2',),'bluebed')
+    with at(P+.075,-2.1,rz=-Q):box(-.6,.6,0,.4,.7,.74,'tan');box(-.6,-.56,0,.4,0,.7,'tan');box(.56,.6,0,.4,0,.7,'tan');tv(.9,1.35,.52);block(-.6,.6,0,.4,.15)
     with at(E-.06,-.8,rz=Q):fridge('screen')
     # dining and glass front
     with at(4.65,1.8):table(1.2,.8,.74,'plas')
@@ -391,20 +394,21 @@ def u202():
     with at(D+.2,Y):slider(2.7,2.35,3,op=2,rail=1.95)
     with at(D+.05,Y-.14):rod(2.95,2.5)
     for x,w in((D+.08,.3),(D+.95,.35),(D+1.75,.3)):
-        with at(x,Y-.14):curtain(w,.05,2.5)
+        with at(x,Y-.14):curtain(w,.05,2.5,'tealc' if 0 else 'curt')
     fan(4.7,1.6);fan(6.6,-2.6);lamp(6.6,-1.2);lamp(6.6,-3.4);lamp(5.8,.6);lamp(3.9,2.5)
     # kitchen with its breakfast top
-    with at(K-.06,1.08,rz=Q):kitchen(1.95,'cabm','stone',sink=.35,hob=.75,back='cer');uppers(1.0,1.55,.7,'cabm',n=2)
-    with at(K-.06,.38,rz=Q):box(0,.7,0,.42,.92,.96,'stone');box(0,.5,0,.25,.6,.63,'cab');box(.1,.6,0,.25,.35,.38,'cab');block(0,.7,0,.42,.15)
-    for x,z in((6.86,1.5),(6.98,1.8)):box(x-.06,x+.06,.262,.288,z-.08,z+.08,'gold')
+    with at(K-.06,1.08,rz=Q):kitchen(1.95,'cabm','marm',sink=.35,hob=.75,back='marm');uppers(1.0,1.55,.7,'cabm',n=2)
+    with at(K-.06,.36,rz=Q):box(0,.72,0,.55,.84,.88,'marm');box(0,.72,0,.5,0,.84,'white2');block(0,.72,0,.55,.1)
+    with at(K+.33,.29,rz=math.pi):box(0,.85,0,.3,.84,.88,'marm');box(0,.6,0,.24,.58,.61,'cab');box(.25,.85,0,.24,.3,.33,'cab');block(0,.85,0,.3,.08)
+    with at(6.98,.288,1.72,rx=Q):cyl(0,0,0,.025,.13,'screen',n=22,cap='screen');ring(0,0,.027,.115,.13,'steel2',22)
+    with at(6.84,.288,1.5,rx=Q):cyl(0,0,0,.025,.05,'gold',n=14,cap='gold')
     with at(K+.4,.35):casing(.7,2.1)
     with at(K+1.07,.45):pdoor(.65,2.06,4,a=Q*.98)
     # wood bathroom at the end
-    bath(K+.06,E-.06,.41,Y-.06,'tileb');box(K+.06,E-.06,Y-.072,Y-.06,0,2.3,'bathw') if 0 else box(K+.06,K+.072,.9,Y-.06,0,2.3,'bathw')
+    bath(K+.06,E-.06,.41,Y-.06,'tileb');box(K+.06,E-.06,Y-.072,Y-.06,0,2.3,'bathw');box(K+.06,K+.072,.9,Y-.06,0,2.3,'bathw')
     with at(K+.075,1.35,rz=-Q):vanity(.6,'cabw')
     with at(K+.075,1.75,rz=-Q):toilet()
     with at(K+.07,2.2):shower(1.06)
-    with at(7.15,Y):slider(.5,1.2,1,z=1.0)
     lamp(7.4,1.2,.7)
     # bedroom opposite the kitchen: double bed along the block wall, daybed
     with at(D,.75,rz=Q):casing(1.95,2.15)
@@ -420,6 +424,7 @@ def u202():
     with at(.9,Y):slider(1.0,1.1,2,z=1.0)
     with at(.85,Y-.1):blind(1.1,1.7,2.2,'tan')
     lamp(1.7,1.6)
+    with at(5.02,.06):picture(.6,.44,1.45,'img:barco','screen')
     # two-part bedroom: two double beds, grey block wall
     with at(3.7,0):casing(1.05,2.15)
     with at(2.75,-.1):pdoor(1.0,2.1,5)
@@ -433,7 +438,7 @@ def u202():
     # separate bedroom and second bathroom
     with at(1.45,-2.55,rz=Q):casing(.8,2.1)
     with at(1.36,-1.78):pdoor(.75,2.06,4,a=math.pi-.06)
-    with at(-.95,-3.93):bed(1.45,1.92)
+    with at(-1.93,-3.19,rz=-Q):bed(1.45,1.92)
     with at(-2,-3.0,rz=Q):slider(1.2,1.2,2,z=.95)
     with at(-1.87,-3.2,rz=Q):rod(1.6,2.3);curtain(.35,.3,2.3,'grey2')
     with at(-1.87,-1.95,rz=Q):curtain(.35,.3,2.3,'grey2')
@@ -448,7 +453,7 @@ def u202():
     for x in(D-.15,D+.9,D+2.0,K+.15):beam((x,Y+1.55,0),(x,Y+1.55,1.0),.022,'steel2',6)
     for z in(.35,.68,1.0):beam((D-.15,Y+1.55,z),(K+.15,Y+1.55,z),.016 if z<1 else .026,'steel2',6)
     with at(4.2,Y+.8,rz=0):chair()
-    for r in((P+.3,E-.3,-3.7,.05),(D+.22,K-.4,.3,Y-.3),(P+.3,6.25,-.3,.6),(.3,D-.3,.3,Y-.3),(D-.4,D+.4,1.85,2.4),(7.38,7.55,-.1,2.0),(1.75,P-.3,-3.7,-.3),(3.95,4.5,-.4,.5),(-1.7,1.15,-3.7,-1.75),(1.1,1.8,-2.3,-2.0),(.5,1.1,-1.15,-.4),(1.0,1.8,-.9,-.6),(5.5,6.0,Y-.4,Y+1.2),(D+.2,K-.1,Y+.35,Y+1.2)):room(*r)
+    for r in((P+.3,E-.3,-3.7,.05),(D+.22,K-.4,.3,Y-.3),(P+.3,6.25,-.3,.6),(.3,D-.3,.3,Y-.3),(D-.4,D+.4,1.85,2.4),(7.38,7.55,-.1,2.0),(1.75,P-.3,-3.7,-.3),(3.95,4.5,-.4,.5),(-1.7,1.15,-3.75,-1.75),(1.1,1.8,-2.3,-2.0),(.5,1.1,-1.15,-.4),(1.0,1.8,-.9,-.6),(5.5,6.0,Y-.4,Y+1.2),(D+.2,K-.1,Y+.35,Y+1.2)):room(*r)
     outside(-3.2,Y=Y)
 import os
 U=os.environ.get('SCENE','101');globals()['u'+U]()
