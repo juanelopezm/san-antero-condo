@@ -41,7 +41,7 @@
             [5, [2.4, 2.3, 1.5], [2.0, 6, 1.0], 'Sales directo a la terraza del frente', 'Step straight out to the front terrace'],
             [6, [2.6, 2.75, 1.5], [6.2, 2.9, 1.0], 'Cocina con nevera grande y mesa larga', 'Kitchen with a large fridge and a long table'],
             [5, [2.2, 0.8, 1.5], [4.3, 1.2, 1.2], 'Televisor, y al lado el baño', 'TV, with the bathroom next to it'],
-            [4.5, [3.45, 0.72, 1.5], [5.8, 0.95, 1.0], 'El baño', 'The bathroom'],
+            [4.5, [3.78, 0.74, 1.5], [5.8, 1.0, 0.95], 'El baño', 'The bathroom'],
             [6, [3.1, -0.1, 1.5], [0.8, -2.3, 0.8], 'La habitación del camarote, que se puede cerrar', 'The bunk room, which can be closed off'],
             [3.0, [3.5, -0.82, 1.5], [6, -1.1, 0.9]],
             [3.0, [4.48, -0.8, 1.5], [6.3, -1.3, 0.7], 'La habitación principal', 'The main bedroom'],
