@@ -204,6 +204,22 @@ if (existsSync(join(ROOT, '404.html'))) {
   }
 }
 
+// --- Short share links (/101, /destacados...): preview image and target must exist ---
+for (const [prefix, page] of [['', 'index.html'], ['en/', 'en/index.html']]) {
+  for (const name of ['destacados', '101', '102', '103', '104', '201', '202']) {
+    const file = `${prefix}${name}/index.html`;
+    if (!existsSync(join(ROOT, file))) {
+      errors.push(`missing share link page ${file}`);
+      continue;
+    }
+    const html = read(file);
+    const image = (html.match(/og:image" content="https:\/\/[^/]+\/([^"]+)"/) || [])[1];
+    if (!image || !existsSync(join(ROOT, image))) errors.push(`${file}: og:image file not found`);
+    const id = (html.match(/location\.replace\(.* \+ '#([^']+)'\)/) || [])[1];
+    if (!id || !(pageHtml[page] || '').includes(`id="${id}"`)) errors.push(`${file}: target section not found`);
+  }
+}
+
 // --- Report -------------------------------------------------------------------
 for (const w of warnings) console.log(`WARN  ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);
