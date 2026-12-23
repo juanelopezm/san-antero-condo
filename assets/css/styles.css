@@ -2500,3 +2500,73 @@ main section[id],
         font-size: 0.8rem;
     }
 }
+
+/* Highlights and per-unit photos: each has its own shareable link (#destacados, #apto-101...) */
+.apartment[id] {
+    scroll-margin-top: 90px; /* Clear the fixed header */
+}
+
+.apartment:target {
+    outline: 4px solid #f59e0b;
+}
+
+.highlights-intro {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.highlights-grid {
+    padding: 0;
+    gap: 1rem;
+}
+
+.highlights-grid figure {
+    margin: 0;
+}
+
+.highlights-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.highlights-grid figcaption {
+    padding-top: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.unit-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0 0.75rem 0.75rem;
+}
+
+.unit-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .unit-photos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 769px) {
+    .gallery-grid.highlights-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

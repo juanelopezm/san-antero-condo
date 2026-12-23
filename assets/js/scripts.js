@@ -288,7 +288,7 @@
 
     // Tap a photo to see it large; arrows, swipe or the keyboard move through its set.
     function initPhotoViewer() {
-        const sets = Array.from(document.querySelectorAll('.gallery-grid, .terrace-moments'))
+        const sets = Array.from(document.querySelectorAll('.gallery-grid, .terrace-moments, .unit-photos'))
             .map((set) => Array.from(set.querySelectorAll('img'))).filter((set) => set.length);
         if (!sets.length || typeof HTMLDialogElement === 'undefined') return;
         const es = getLocale() === 'es';
