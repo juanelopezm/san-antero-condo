@@ -33,14 +33,14 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preload" href="assets/css/styles.css?v=18" as="style">
+    <link rel="preload" href="assets/css/styles.css?v=19" as="style">
     <link rel="preload" href="assets/images/playa.jpeg" as="image">
     <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.css" as="style">
     <link rel="preload" href="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" as="script">
     <title>Cabañas Mi Pequeño Paraíso - Tu Paraíso en Playa Blanca, San Antero</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=18">
+    <link rel="stylesheet" href="assets/css/styles.css?v=19">
     <!-- Font Awesome loaded async (PRD-002): preload + onload swap so its CSS
          doesn't block first render; icons pop in a beat later instead of
          delaying the page. -->
@@ -177,7 +177,7 @@
                 </div>
                 <div class="swiper-slide hero-photo hero-jacuzzi" data-bg="assets/images/jacuzzi-hero.jpg?v=2">
                     <div class="hero-content">
-                        <h1><span class="logo-script">Relájate en el</span> <span class="logo-block">Jacuzzi</span></h1>
+                        <div class="hero-title"><span class="logo-script">Relájate en el</span> <span class="logo-block">Jacuzzi</span></div>
                         <p class="tagline">Solo para los huéspedes de la casa</p>
                         <a href="#terrace" class="cta-button primary">
                             <i class="fas fa-info-circle"></i> Ver la Terraza
@@ -186,7 +186,7 @@
                 </div>
                 <div class="swiper-slide hero-photo" data-bg="assets/images/pool1.jpg">
                     <div class="hero-content">
-                        <h1><span class="logo-script">Disfruta la</span> <span class="logo-block">Piscina</span></h1>
+                        <div class="hero-title"><span class="logo-script">Disfruta la</span> <span class="logo-block">Piscina</span></div>
                         <p class="tagline">Piscina y áreas comunes para toda la familia</p>
                         <a href="#amenities" class="cta-button primary">
                             <i class="fas fa-info-circle"></i> Ver Amenidades
@@ -304,6 +304,20 @@
 
         <section id="apartments" aria-labelledby="apartments-heading">
             <h2 id="apartments-heading">Nuestros Apartamentos</h2>
+            <div class="compare">
+                <table>
+                    <caption>¿Cuál te conviene?</caption>
+                    <thead>
+                        <tr><td></td><th scope="col">Apartaestudios<br>101 a 104</th><th scope="col">Apartamentos<br>201 y 202</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Personas</th><td>5 o 6, según la unidad</td><td>Hasta 10</td></tr>
+                        <tr><th scope="row">Piso</th><td>Primero</td><td>Segundo</td></tr>
+                        <tr><th scope="row">Ideal para</th><td>Familias o grupos de amigos</td><td>Grupos grandes o reuniones familiares</td></tr>
+                    </tbody>
+                </table>
+                <p>Todos tienen cocina propia, aire acondicionado y acceso a la terraza con jacuzzi.</p>
+            </div>
             
             <div class="apartment-type">
                 <h3>Apartamentos Primer Piso</h3>
@@ -323,7 +337,7 @@
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-101">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20101." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-101">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
@@ -340,7 +354,7 @@
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-102">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20102." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-102">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
@@ -357,7 +371,7 @@
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-103">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20103." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-103">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
@@ -374,7 +388,7 @@
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-104">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20104." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-104">Consultar Disponibilidad</a>
                 </div>
             </div>
 
@@ -396,7 +410,7 @@
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-201">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20201." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-201">Consultar Disponibilidad</a>
                 </div>
                 <div class="apartment">
                     <div class="media-gallery">
@@ -413,7 +427,7 @@
                         <p><i class="fas fa-snowflake"></i> Aire acondicionado</p>
                         <p><i class="fas fa-fan"></i> Ventiladores</p>
                     </div>
-                    <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-202">Consultar Disponibilidad</a>
+                    <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20consultar%20la%20disponibilidad%20del%20Apartamento%20202." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="apartment-202">Consultar Disponibilidad</a>
                 </div>
             </div>
         </section>
@@ -580,6 +594,7 @@
                 </div>
             </div>
             <div class="island-tour" id="tours">
+                <p class="tour-badge">Excursión fuera de la casa</p>
                 <h3><i class="fas fa-tree"></i> Tour por los manglares</h3>
                 <p>Sal en lancha entre los manglares y mira de cerca las aves que viven en ellos: fragatas de pecho rojo, cormoranes y aves marinas. En este paseo también vimos una tortuga.</p>
                 <video class="tour-video" controls aria-label="Video del tour por los manglares: aves marinas y una tortuga" preload="none" poster="assets/images/manglar-tour-poster.jpg" width="1280" height="720">
@@ -607,9 +622,10 @@
                     </div>
                 </div>
                 <p class="tour-note"><small>Las fotos y el video son del paseo, no de la casa. Los animales son libres de aparecer o no: cada salida es distinta.</small></p>
-                <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="mangrove-tour"><i class="fab fa-whatsapp"></i> Preguntar por el tour de manglares</a>
+                <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20informaci%C3%B3n%20sobre%20el%20tour%20por%20los%20manglares." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="mangrove-tour"><i class="fab fa-whatsapp"></i> Preguntar por el tour de manglares</a>
             </div>
             <div class="island-tour">
+                <p class="tour-badge">Excursión fuera de la casa</p>
                 <h3><i class="fas fa-ship"></i> Tour a las Islas de San Bernardo</h3>
                 <p>Las islas quedan en el mar, fuera de Playa Blanca: estas fotos son del paseo, no de la casa. Se visitan en un tour en lancha que incluye:</p>
                 <ul>
@@ -650,7 +666,7 @@
                         <img src="assets/images/isla-muelle.jpg" alt="Muelle con kiosco en las Islas de San Bernardo" width="720" height="491" loading="lazy">
                     </div>
                 </div>
-                <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="island-tour"><i class="fab fa-whatsapp"></i> Preguntar por el tour</a>
+                <a href="https://wa.me/+573015382699?text=%C2%A1Hola%21%20Quiero%20informaci%C3%B3n%20sobre%20el%20tour%20a%20las%20Islas%20de%20San%20Bernardo." target="_blank" rel="noopener noreferrer" class="cta-button" data-cta-location="island-tour"><i class="fab fa-whatsapp"></i> Preguntar por el tour</a>
             </div>
             <p class="attractions-video"><a href="https://vt.tiktok.com/ZSp2GGH2n/" target="_blank" rel="noopener noreferrer" class="cta-button"><i class="fas fa-play"></i> Ver video de San Antero en TikTok</a></p>
         </section>
@@ -677,90 +693,108 @@
 
         <section id="photos" class="gallery" aria-labelledby="photos-heading">
             <h2 id="photos-heading">Galería de Fotos</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="assets/images/pool1.jpg" alt="Piscina Principal" width="768" height="576" loading="lazy">
+            <div class="gallery-group">
+                <h3>Habitaciones</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/comedor-1.jpg" alt="Comedor y sofá cama" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/comedor-balcon.jpg" alt="Comedor con salida al balcón" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/cocina-comedor.jpg" alt="Cocina con nevera y comedor" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/habitacion-tv.jpg" alt="Habitación con dos camas y televisor" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/habitacion-1.jpg" alt="Habitación con aire acondicionado" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/habitacion-2.jpg" alt="Habitación con cama doble y sofá cama" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/habitacion-3.jpg" alt="Habitación con dos camas y aire acondicionado" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/habitacion-4.jpg" alt="Habitación con cama doble y cama auxiliar" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/102-2.jpeg" alt="Apartamento 102 Vista 2" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/102-3.jpeg" alt="Apartamento 102 Vista 3" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/bano-1.jpg" alt="Baño con lavamanos metálico" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/bano-2.jpg" alt="Baño con ducha" width="768" height="1024" loading="lazy">
+                    </div>
                 </div>
-                <div class="gallery-item">
-                    <img src="assets/images/pool2.jpg" alt="Área de Piscina" width="768" height="576" loading="lazy">
+            </div>
+            <div class="gallery-group">
+                <h3>Apartamentos 201 y 202</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/201-2.jpeg" alt="Apartamento 201 Vista 2" width="1024" height="682" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/201-3.jpeg" alt="Apartamento 201 Vista 3" width="576" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/201-4.jpeg" alt="Apartamento 201 Vista 4" width="1024" height="682" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/201-5.jpeg" alt="Apartamento 201 Vista 5" width="1024" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/201-6.jpeg" alt="Apartamento 201 Vista 6" width="576" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/201-7.jpeg" alt="Apartamento 201 Vista 7" width="768" height="1024" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/202.jpeg" alt="Apartamento 202" width="1024" height="576" loading="lazy">
+                    </div>
                 </div>
-                <div class="gallery-item">
-                    <img src="assets/images/pool3.jpg" alt="Zona de Descanso" width="768" height="576" loading="lazy">
+            </div>
+            <div class="gallery-group">
+                <h3>Piscina</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/pool1.jpg" alt="Piscina Principal" width="768" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/pool2.jpg" alt="Área de Piscina" width="768" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/pool3.jpg" alt="Zona de Descanso" width="768" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/pool4.jpg" alt="Vista de la Piscina" width="768" height="576" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/pool5.jpg" alt="Área Recreativa" width="768" height="576" loading="lazy">
+                    </div>
                 </div>
-                <div class="gallery-item">
-                    <img src="assets/images/pool4.jpg" alt="Vista de la Piscina" width="768" height="576" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/pool5.jpg" alt="Área Recreativa" width="768" height="576" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/atardecer2.jpg" alt="Atardecer en San Antero" width="960" height="720" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/casa.jpeg" alt="Vista de la Casa 1" width="1249" height="900" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/casa2.jpeg" alt="Vista de la Casa 2" width="1024" height="768" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/condominio-entrada.jpg" alt="Entrada del condominio Cabañas Playa Blanca" width="1280" height="740" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/comedor-1.jpg" alt="Comedor y sofá cama" width="1024" height="768" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/comedor-balcon.jpg" alt="Comedor con salida al balcón" width="1024" height="768" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/cocina-comedor.jpg" alt="Cocina con nevera y comedor" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/habitacion-tv.jpg" alt="Habitación con dos camas y televisor" width="1024" height="768" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/habitacion-1.jpg" alt="Habitación con aire acondicionado" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/habitacion-2.jpg" alt="Habitación con cama doble y sofá cama" width="1024" height="768" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/habitacion-3.jpg" alt="Habitación con dos camas y aire acondicionado" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/habitacion-4.jpg" alt="Habitación con cama doble y cama auxiliar" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/bano-1.jpg" alt="Baño con lavamanos metálico" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/bano-2.jpg" alt="Baño con ducha" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/102-2.jpeg" alt="Apartamento 102 Vista 2" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/102-3.jpeg" alt="Apartamento 102 Vista 3" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/201-2.jpeg" alt="Apartamento 201 Vista 2" width="1024" height="682" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/201-3.jpeg" alt="Apartamento 201 Vista 3" width="576" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/201-4.jpeg" alt="Apartamento 201 Vista 4" width="1024" height="682" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/201-5.jpeg" alt="Apartamento 201 Vista 5" width="1024" height="576" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/201-6.jpeg" alt="Apartamento 201 Vista 6" width="576" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/201-7.jpeg" alt="Apartamento 201 Vista 7" width="768" height="1024" loading="lazy">
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/images/202.jpeg" alt="Apartamento 202" width="1024" height="576" loading="lazy">
+            </div>
+            <div class="gallery-group">
+                <h3>Casa y condominio</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/images/atardecer2.jpg" alt="Atardecer en San Antero" width="960" height="720" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/casa.jpeg" alt="Vista de la Casa 1" width="1249" height="900" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/casa2.jpeg" alt="Vista de la Casa 2" width="1024" height="768" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/condominio-entrada.jpg" alt="Entrada del condominio Cabañas Playa Blanca" width="1280" height="740" loading="lazy">
+                    </div>
                 </div>
             </div>
         </section>
@@ -826,7 +860,7 @@
 
     <!-- Add scripts before closing body tag -->
     <script src="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js"></script>
-    <script src="assets/js/scripts.js?v=3"></script>
+    <script src="assets/js/scripts.js?v=4"></script>
     <div class="sticky-cta-mobile">
         <a href="https://wa.me/+573015382699" target="_blank" rel="noopener noreferrer" class="cta-button primary" data-cta-location="sticky-mobile"><i class="fab fa-whatsapp"></i> Reserva Ahora</a>
     </div>
