@@ -2431,10 +2431,17 @@ main section[id],
 .highlights-intro {
     max-width: 34rem;
     margin: 0 auto 1.5rem;
-    font-size: 1.15rem;
-    font-weight: 500;
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #075985;
     text-wrap: balance;
     text-align: center;
+}
+
+.highlights-intro span {
+    display: block;
+    color: #c2410c;
 }
 
 .highlights-grid {
