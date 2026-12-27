@@ -195,6 +195,7 @@
             // PRD-007: only counts genuinely valid submissions (past the errors.length
             // check above) — a rejected submission isn't a real funnel event.
             trackEvent('availability_submit', { apartment: apartmentId || 'any', guests });
+            if (window.contarWhatsApp) window.contarWhatsApp('formulario');
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
         });
     }
