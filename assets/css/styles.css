@@ -286,6 +286,11 @@ body {
     text-align: left;
 }
 
+.availability-form .form-field [aria-invalid="true"] {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 2px #dc2626;
+}
+
 .availability-form .cta-button {
     grid-column: 1 / -1;
     justify-content: center;
