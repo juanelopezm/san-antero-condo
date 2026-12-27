@@ -340,7 +340,7 @@
         let index = 0;
         const show = (i) => {
             index = (i + set.length) % set.length;
-            image.src = set[index].currentSrc || set[index].src;
+            image.src = set[index].src; // the full original, not the light copy shown on the page
             image.alt = set[index].alt;
             caption.textContent = `${set[index].alt} (${index + 1}/${set.length})`;
         };

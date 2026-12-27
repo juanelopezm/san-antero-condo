@@ -48,15 +48,17 @@ function collectRefs(rel, html) {
   const dir = dirname(join(ROOT, rel));
   const attrRe = /(?:src|href|poster|data-bg)\s*=\s*["']([^"']+)["']/g;
   const urlRe = /url\(\s*['"]?([^'")]+)['"]?\s*\)/g;
-  for (const re of [attrRe, urlRe]) {
-    for (const m of html.matchAll(re)) {
-      const url = m[1].trim();
-      if (!isLocalRef(url)) continue;
-      const path = normalizeRef(url);
-      if (!path || path.endsWith('/')) continue;
-      const abs = resolve(dir, path);
-      if (!referenced.has(abs)) referenced.set(abs, rel);
-    }
+  const urls = [attrRe, urlRe].flatMap((re) => [...html.matchAll(re)].map((m) => m[1]));
+  for (const m of html.matchAll(/srcset\s*=\s*["']([^"']+)["']/g)) {
+    urls.push(...m[1].split(',').map((part) => part.trim().split(/\s+/)[0]));
+  }
+  for (const raw of urls) {
+    const url = raw.trim();
+    if (!isLocalRef(url)) continue;
+    const path = normalizeRef(url);
+    if (!path || path.endsWith('/')) continue;
+    const abs = resolve(dir, path);
+    if (!referenced.has(abs)) referenced.set(abs, rel);
   }
 }
 
