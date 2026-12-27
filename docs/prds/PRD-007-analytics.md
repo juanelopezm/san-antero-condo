@@ -5,6 +5,12 @@
 - **Depends on:** PRD-004 (measure the finished funnel, not the broken one)
 - **Goal traceability:** "Generate booking inquiries" (you can't improve an unmeasured funnel)
 
+> **Now live (free, no GA4):** Vercel Web Analytics counts visits on the Vercel site
+> (`assets/js/visitas.js`). WhatsApp taps are recorded as views of made-up paths
+> `/clic-whatsapp/<cta-location>` (`/en/clic-whatsapp/...` in English), because custom
+> events need a paid plan. Leave those paths out when reporting real page views. If the
+> site moves to its own domain, update the hostname check in that file.
+
 ## Problem
 
 `assets/js/scripts.js` already pushes `whatsapp_floating_click` and
