@@ -121,29 +121,43 @@
 
     // PRD-004: reject impossible dates/guest counts before a WhatsApp message is ever built.
     function validateAvailability(locale, { checkin, checkout, guests, apartmentId }) {
-        const errors = [];
+        const errors = []; // each: { text, fields } — fields get the red outline
+        const add = (text, ...fields) => errors.push({ text, fields });
         const t = locale === 'en'
             ? {
+                missing: (list) => `Almost there! Please fill in: ${list}.`,
+                and: ' and ',
+                fields: { checkin: 'check-in date', checkout: 'check-out date', guests: 'number of guests' },
                 pastCheckin: 'Check-in date must be today or later.',
                 order: 'Check-out date must be after check-in date.',
                 guestsRange: 'Number of guests must be between 1 and 10.',
                 capacity: (id, max) => `Apartment ${id} holds up to ${max} guests. Choose a smaller party or a different unit.`,
               }
             : {
+                missing: (list) => `¡Ya casi! Te falta llenar: ${list}.`,
+                and: ' y ',
+                fields: { checkin: 'fecha de llegada', checkout: 'fecha de salida', guests: 'número de huéspedes' },
                 pastCheckin: 'La fecha de llegada debe ser hoy o una fecha futura.',
                 order: 'La fecha de salida debe ser posterior a la fecha de llegada.',
                 guestsRange: 'El número de huéspedes debe estar entre 1 y 10.',
                 capacity: (id, max) => `El Apartamento ${id} admite hasta ${max} personas. Elige un grupo más pequeño u otra unidad.`,
               };
 
-        if (checkin && checkin < todayISO()) errors.push(t.pastCheckin);
-        if (checkin && checkout && checkout <= checkin) errors.push(t.order);
+        const missing = Object.entries({ checkin, checkout, guests }).filter(([, v]) => !v).map(([k]) => k);
+        if (missing.length) {
+            const names = missing.map((k) => t.fields[k]);
+            const last = names.pop();
+            add(t.missing(names.length ? names.join(', ') + t.and + last : last), ...missing);
+        }
+        if (checkin && checkin < todayISO()) add(t.pastCheckin, 'checkin');
+        if (checkin && checkout && checkout <= checkin) add(t.order, 'checkout');
 
         const guestsNum = parseInt(guests, 10);
+        if (!guests) return errors;
         if (!guestsNum || guestsNum < 1 || guestsNum > MAX_GUESTS_ANY_UNIT) {
-            errors.push(t.guestsRange);
+            add(t.guestsRange, 'guests');
         } else if (apartmentId && UNIT_CAPACITY[apartmentId] && guestsNum > UNIT_CAPACITY[apartmentId]) {
-            errors.push(t.capacity(apartmentId, UNIT_CAPACITY[apartmentId]));
+            add(t.capacity(apartmentId, UNIT_CAPACITY[apartmentId]), 'guests', 'apartment');
         }
         return errors;
     }
@@ -164,16 +178,25 @@
         const box = ensureFormErrorBox(form);
         box.replaceChildren(...errors.map((e) => {
             const p = document.createElement('p');
-            p.textContent = e;
+            p.textContent = e.text;
             return p;
         }));
         box.hidden = errors.length === 0;
+        const bad = errors.flatMap((e) => e.fields);
+        form.querySelectorAll('input, select').forEach((el) => {
+            if (bad.includes(el.name)) el.setAttribute('aria-invalid', 'true');
+            else el.removeAttribute('aria-invalid');
+        });
         if (errors.length) box.scrollIntoView({ block: 'center' });
     }
 
     function attachAvailabilityHandler() {
         const form = document.querySelector('#availability-form');
         if (!form) return;
+        // The browser's own "fill this in" bubble is easy to miss (or absent) on phones,
+        // so the button looked dead. Show our message instead.
+        form.noValidate = true;
+        form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             const checkin = formatDate(form.querySelector('[name="checkin"]').value);
