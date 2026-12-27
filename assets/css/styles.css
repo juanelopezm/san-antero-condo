@@ -1261,7 +1261,7 @@ section[id] {
     inset: 0 0 auto auto;
     width: 266px;
     height: 200px;
-    background: url('../images/palma.png') no-repeat right top / contain;
+    background: url('../images/palma.webp') no-repeat right top / contain;
     z-index: 1;
 }
 
@@ -1983,7 +1983,7 @@ body > footer::after {
     right: 0;
     width: 160px;
     height: 120px;
-    background: url('../images/palma.png') no-repeat right top / contain;
+    background: url('../images/palma.webp') no-repeat right top / contain;
 }
 
 body > footer::after {

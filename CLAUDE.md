@@ -64,10 +64,12 @@ summary, and move on — never invent prices, phone numbers, or reviews.
   after CSS changes, sanity-check WebKit (`-webkit-backdrop-filter`, path
   resolution). This is also why `.stylelintrc.json` disables
   `property-no-vendor-prefix` — don't let a linter or `--fix` strip that prefix.
-- The hero jacuzzi slide uses `jacuzzi-hero.jpg`, a guest photo with each face blurred in
+- The hero jacuzzi slide uses `jacuzzi-hero.webp` (made from `jacuzzi-hero.jpg`), a guest photo with each face blurred in
   the file itself and extra sky added on top for the sign. Owner's rule for photos and
   videos: people may appear, faces may not, not even in profile. Keep the sign and the
   button off the tub at every screen width.
+- Page photos show light WebP copies from `assets/images/m` through `srcset`; the viewer opens
+  the original. After adding or replacing a photo in the HTML run `python3 tools/fotos-livianas.py`.
 - `styles.css?v=N` cache-busting: bump the version on both pages together when
   changing the stylesheet.
 - Some translations differ in nuance, not just language — read the EN text, don't
