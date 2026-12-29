@@ -600,10 +600,6 @@ h2 {
     padding: 1rem;
 }
 
-.apartment:hover {
-    transform: translateY(-6px);
-}
-
 .apartment video {
     width: 100%;
     height: auto;
@@ -1082,11 +1078,6 @@ footer p {
     border-radius: 8px;
     border: 1px solid #e9ecef;
     transition: transform 0.3s ease;
-}
-
-.attraction-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .attraction-item h4 {
@@ -1773,7 +1764,18 @@ main .cta-button:not(.primary) {
     }
 }
 
+.photo-open,
+.gallery-tabs button,
+.tour-link {
+    transition: transform 0.12s ease-out;
+}
+
 .cta-button:active,
+.photo-open:active,
+.gallery-tabs button:active,
+.quick-links a:active,
+.is-fold h3 button:active,
+.tour-link:active,
 .swiper-container .swiper-button-next:active,
 .swiper-container .swiper-button-prev:active {
     transform: scale(0.96);
@@ -2879,4 +2881,79 @@ main .terrace-moments h3 {
     opacity: 1;
     translate: 0 0;
     transition: opacity 0.8s ease var(--wait, 0ms), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0ms);
+}
+
+/* "How many are you?" above the apartment cards; shares the look of the photo tabs */
+.group-picker {
+    margin: 2rem 0 0;
+    text-align: center;
+}
+
+.group-picker h3 {
+    margin: 0 0 0.9rem;
+}
+
+.group-picker .gallery-tabs {
+    justify-content: center;
+    margin-bottom: 0.9rem;
+}
+
+.group-picker p {
+    max-width: 34rem;
+    margin: 0 auto 1.25rem;
+}
+
+.group-picker .cta-button {
+    margin-bottom: 1.25rem;
+}
+
+/* Phones already have the WhatsApp bar on screen, so the first view shows it only once */
+@media (max-width: 768px) {
+    .hero-content [data-cta-location="hero"] {
+        display: none;
+    }
+}
+
+#apartments [hidden],
+.attraction-items[hidden] {
+    display: none;
+}
+
+main .attraction-category.is-fold h3 {
+    margin: 0;
+}
+
+.is-fold h3 button {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.is-fold h3 button::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.is-fold h3 button[aria-expanded="true"]::after {
+    content: "\2212";
+}
+
+.is-fold h3 button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.is-fold .attraction-items {
+    margin-top: 1rem;
 }

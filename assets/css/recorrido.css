@@ -166,6 +166,21 @@ button {
     z-index: 4;
 }
 
+.tour.is-loading .tour-status::after {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-top: 0.6rem;
+    border-radius: 3px;
+    background: linear-gradient(#fbbf24, #fbbf24) no-repeat rgba(255, 255, 255, 0.25);
+    background-size: calc(var(--done, 0) * 100%) 100%;
+    transition: background-size 0.25s ease-out;
+}
+
+.tour.is-loading .tour-status {
+    min-width: 16rem;
+}
+
 .tour.is-loading .tour-cards button {
     cursor: progress;
 }
