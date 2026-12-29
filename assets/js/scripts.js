@@ -197,6 +197,12 @@
         // so the button looked dead. Show our message instead.
         form.noValidate = true;
         form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+        // The calendars start at dates that make sense: today, and the day after arriving.
+        const arrive = form.querySelector('[name="checkin"]'), leave = form.querySelector('[name="checkout"]');
+        const nextDay = (iso) => { const d = new Date(iso); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+        const limitDates = () => { arrive.min = todayISO(); leave.min = nextDay(arrive.value > arrive.min ? arrive.value : arrive.min); };
+        arrive.addEventListener('change', limitDates);
+        limitDates();
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             const checkin = formatDate(form.querySelector('[name="checkin"]').value);
@@ -219,6 +225,10 @@
             // check above) — a rejected submission isn't a real funnel event.
             trackEvent('availability_submit', { apartment: apartmentId || 'any', guests });
             if (window.contarWhatsApp) window.contarWhatsApp('formulario');
+            const button = form.querySelector('[type="submit"]'), label = Array.from(button.childNodes);
+            button.textContent = locale === 'en' ? 'Opening WhatsApp…' : 'Abriendo WhatsApp…';
+            button.disabled = true;
+            setTimeout(() => { button.replaceChildren(...label); button.disabled = false; }, 2500);
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
         });
     }
@@ -406,6 +416,81 @@
         select(groups[0]);
     }
 
+    // On phones the nearby places open with a tap; otherwise they fill more than two screens.
+    function initAttractionFolds() {
+        if (!window.matchMedia('(max-width: 768px)').matches) return;
+        document.querySelectorAll('.attraction-category').forEach((category) => {
+            const heading = category.querySelector('h3'), items = category.querySelector('.attraction-items');
+            if (!heading || !items) return;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.append(...heading.childNodes);
+            heading.appendChild(button);
+            category.classList.add('is-fold');
+            const open = (yes) => { items.hidden = !yes; button.setAttribute('aria-expanded', String(yes)); };
+            button.addEventListener('click', () => open(items.hidden));
+            open(false);
+        });
+    }
+
+    // "How many are you?": leaves only the apartments where the group fits.
+    // Without JavaScript every apartment shows.
+    function initGroupPicker() {
+        const compare = document.querySelector('#apartments .compare');
+        const types = Array.from(document.querySelectorAll('#apartments .apartment-type'));
+        if (!compare || types.length < 2) return;
+        const es = getLocale() !== 'en';
+        const studios = ['101', '102', '103', '104'], large = ['201', '202'];
+        const options = es ? [
+            { label: '1 a 6', units: studios, note: 'Caben en un apartaestudio: 5 o 6 personas, según la unidad. Si quieren más espacio, miren también los de 7 a 10.' },
+            { label: '7 a 10', units: large, note: 'El 201 y el 202 reciben hasta 10 personas juntas.' },
+            { label: 'Más de 10', units: studios.concat(large), note: 'Pueden tomar varios apartamentos en la misma casa. Escríbenos y te ayudamos a repartirse.', ask: 'Consultar para un grupo grande', text: '¡Hola! Somos más de 10 personas y queremos consultar varios apartamentos.' },
+            { label: 'Ver todos', units: studios.concat(large), note: '' }
+        ] : [
+            { label: '1 to 6', units: studios, note: 'You fit in a studio apartment: 5 or 6 people, depending on the unit. For more space, see the ones for 7 to 10 too.' },
+            { label: '7 to 10', units: large, note: '201 and 202 each host up to 10 people together.' },
+            { label: 'More than 10', units: studios.concat(large), note: 'You can take several apartments in the same house. Message us and we will help you split up.', ask: 'Ask for a large group', text: 'Hi! We are more than 10 people and would like to ask about several apartments.' },
+            { label: 'See all', units: studios.concat(large), note: '' }
+        ];
+        const picker = document.createElement('div');
+        picker.className = 'group-picker';
+        const title = document.createElement('h3');
+        title.textContent = es ? '¿Cuántos son?' : 'How many are you?';
+        const tabs = document.createElement('div');
+        tabs.className = 'gallery-tabs';
+        const note = document.createElement('p');
+        note.setAttribute('role', 'status');
+        const ask = document.createElement('a');
+        ask.className = 'cta-button primary';
+        ask.dataset.ctaLocation = 'large-group';
+        ask.target = '_blank';
+        ask.rel = 'noopener noreferrer';
+        const select = (chosen) => {
+            options.forEach((o) => o.button.setAttribute('aria-pressed', String(o === chosen)));
+            types.forEach((type) => {
+                const cards = Array.from(type.querySelectorAll('.apartment'));
+                cards.forEach((card) => { card.hidden = !chosen.units.includes(card.id.replace('apto-', '')); });
+                type.hidden = cards.every((card) => card.hidden);
+            });
+            note.textContent = chosen.note;
+            ask.hidden = !chosen.ask;
+            if (chosen.ask) {
+                ask.textContent = chosen.ask;
+                ask.href = `https://wa.me/${getPhoneForLocale()}?text=${encodeURIComponent(chosen.text)}`;
+            }
+        };
+        options.forEach((o) => {
+            o.button = document.createElement('button');
+            o.button.type = 'button';
+            o.button.textContent = o.label;
+            o.button.addEventListener('click', () => select(o));
+            tabs.appendChild(o.button);
+        });
+        picker.append(title, tabs, note, ask);
+        compare.after(picker);
+        select(options[3]);
+    }
+
     // The menu capsule marks the section on screen and keeps its link in view on phones.
     function initActiveMenu() {
         const menu = document.querySelector('.quick-links');
@@ -448,7 +533,10 @@
 
     document.addEventListener('DOMContentLoaded', function() {
         initActiveMenu();
+        document.addEventListener('touchstart', () => {}, { passive: true }); // iPhones only show :active styles with this
         initGalleryTabs();
+        initGroupPicker();
+        initAttractionFolds();
         initPhotoViewer();
         attachScrollCue();
         initAnalytics();

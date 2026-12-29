@@ -7,10 +7,10 @@
     var base = root.dataset.assets, en = document.documentElement.lang === 'en';
     var V = '?v=5'; // bump with every new bake so models and tours never mix versions
     var T = en ? {
-        play: 'Play', pause: 'Pause', loading: 'Loading the house…', loadingApt: 'Loading the apartment…', net: 'It did not load. Check your connection and tap again.', fail: 'Your phone or browser could not open the 3D tour. You can still see the photos and videos on the main page.',
+        play: 'Play', pause: 'Pause', steps: ['Getting to the house…', 'Opening the doors…', 'Going up to the terrace…'], stepsApt: ['Getting to the apartment…', 'Opening the door…', 'Turning on the lights…'], net: 'It did not load. Check your connection and tap again.', fail: 'Your phone or browser could not open the 3D tour. You can still see the photos and videos on the main page.',
         hintWalk: 'Drag to look around · Tap the floor to walk there', hintOrbit: 'Drag to turn the house · Pinch or scroll to get closer', end: 'That was the tour. Look around as long as you like.'
     } : {
-        play: 'Reproducir', pause: 'Pausar', loading: 'Cargando la casa…', loadingApt: 'Cargando el apartamento…', net: 'No alcanzó a cargar. Revisa tu conexión y vuelve a tocar.', fail: 'Tu celular o navegador no pudo abrir el recorrido 3D. Igual puedes ver las fotos y los videos en la página principal.',
+        play: 'Reproducir', pause: 'Pausar', steps: ['Llegando a la casa…', 'Abriendo las puertas…', 'Subiendo a la terraza…'], stepsApt: ['Llegando al apartamento…', 'Abriendo la puerta…', 'Encendiendo las luces…'], net: 'No alcanzó a cargar. Revisa tu conexión y vuelve a tocar.', fail: 'Tu celular o navegador no pudo abrir el recorrido 3D. Igual puedes ver las fotos y los videos en la página principal.',
         hintWalk: 'Arrastra para mirar · Toca el piso para caminar hasta ahí', hintOrbit: 'Arrastra para girar la casa · Pellizca o usa la rueda para acercarte', end: 'Ese fue el recorrido. Mira todo el tiempo que quieras.'
     };
     // each stop: seconds to get there, camera position, point it looks at, captions (none = just a point on the way)
@@ -170,7 +170,20 @@
 
     // ---------- data
     var meshes = {}, dirty = true, area = null;
-    function load(name) { return fetch(base + '3d/' + name + V).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }); }
+    function load(name, report) {
+        return fetch(base + '3d/' + name + V).then(function (r) {
+            if (!r.ok) throw new Error(name);
+            // the size only matches what arrives when the server does not compress it
+            var size = r.headers.get('content-encoding') ? 0 : +r.headers.get('content-length');
+            if (!size || !r.body) return r.arrayBuffer();
+            var reader = r.body.getReader(), parts = [], got = 0;
+            return reader.read().then(function next(chunk) {
+                if (chunk.done) return new Blob(parts).arrayBuffer();
+                parts.push(chunk.value); got += chunk.value.length; report(Math.min(1, got / size));
+                return reader.read().then(next);
+            });
+        });
+    }
     function build(buf) {
         var meshes = {};
         var hl = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), o = 4 + hl;
@@ -323,20 +336,28 @@
     }
     // the house and each apartment are separate downloads; only the last one opened stays in memory
     var scenes = {}, wanted = '';
-    function open(key) {
+    function open(key, report) {
         if (scenes[key]) return Promise.resolve(scenes[key]);
         var pre = key === 'casa' ? '' : key + '-', m = small ? '-m' : '';
-        return load(key + '.bin').then(build).then(function (sc) {
+        return load(key + '.bin', function (p) { report(p * .6); }).then(build).then(function (sc) {
+            report(.6);
             var j = [image(pre + (pre ? 'luz' : 'casa-luz') + m + '.webp', sc.meshes.arch), image(pre + 'suelo.webp', sc.meshes.ground)];
             if (!pre) j.push(image('lejos.webp', sc.meshes.far));
+            var ready = 0; j.forEach(function (one) { one.then(function () { report(.6 + .4 * ++ready / j.length); }, function () {}); });
             return Promise.all(j).then(function () { return sc; });
         });
     }
     function drop(sc) { Object.keys(sc.meshes).forEach(function (k) { var m = sc.meshes[k]; if (m.tex) gl.deleteTexture(m.tex); m.buf.forEach(function (b) { gl.deleteBuffer(b); }); gl.deleteVertexArray(m.vao); }); }
     function start(name) {
-        var key = TOURS[name].scene || 'casa'; wanted = name; $('.tour-status').textContent = scenes[key] ? '' : (key === 'casa' ? T.loading : T.loadingApt);
+        var key = TOURS[name].scene || 'casa'; wanted = name; var box = $('.tour-status'), steps = key === 'casa' ? T.steps : T.stepsApt;
+        function report(p) {
+            if (wanted !== name) return;
+            var text = steps[Math.min(steps.length - 1, Math.floor(p * steps.length))];
+            box.style.setProperty('--done', p); if (box.textContent !== text) box.textContent = text;
+        }
+        if (scenes[key]) box.textContent = ''; else report(0);
         root.classList.toggle('is-loading', !scenes[key]);
-        return open(key).then(function (sc) {
+        return open(key, report).then(function (sc) {
             if (wanted !== name) { if (!scenes[key]) drop(sc); return; }
             Object.keys(scenes).forEach(function (k) { if (k !== key) { drop(scenes[k]); delete scenes[k]; } });
             scenes[key] = sc; meshes = sc.meshes; area = sc.walk; root.classList.remove('is-loading'); $('.tour-status').textContent = ''; begin(name);
